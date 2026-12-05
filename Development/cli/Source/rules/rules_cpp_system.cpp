@@ -31,7 +31,7 @@
 #include "rules.hpp"
 #include "system_rules.hpp"
 
-namespace mind_the_ast
+namespace envy_ast
 {
     namespace
     {
@@ -212,7 +212,7 @@ namespace mind_the_ast
         // written before the qualified-id is looked up in the enclosing scope, so
         // 'MacroIdentifier' in the class must be written 'PreprocessorRules::
         // MacroIdentifier' outside it. Comparing the two strings reported four
-        // declarations in mind-the-ast's own source that cannot be written any other way.
+        // declarations in envy-ast's own source that cannot be written any other way.
         //
         // Two aliases that genuinely differ still differ once the scopes are off, and
         // two declarations whose *types* differ are Rule 6.2.2's business, which reads
@@ -1104,4 +1104,4 @@ namespace mind_the_ast
         // R368 · 8.2.10, the half that reaches through other functions (rules_system.cpp).
         report_indirect_recursion(facts, "R368", catalog, out);
     }
-} // namespace mind_the_ast
+} // namespace envy_ast

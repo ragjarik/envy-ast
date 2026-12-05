@@ -7,29 +7,29 @@
 # in it and is placed in Development/third_party/clang/ separately.
 #
 # Included by Development/cli/CMakeLists.txt and Development/gui/CMakeLists.txt
-# once MIND_THE_AST_REPO_ROOT is set.
+# once ENVY_AST_REPO_ROOT is set.
 ################################################################################
 
-set(MIND_THE_AST_THIRD_PARTY_ZIP   "${MIND_THE_AST_REPO_ROOT}/Release/third_party.zip")
-set(MIND_THE_AST_THIRD_PARTY_STAMP "${MIND_THE_AST_REPO_ROOT}/Development/third_party/.unpacked")
+set(ENVY_AST_THIRD_PARTY_ZIP   "${ENVY_AST_REPO_ROOT}/Release/third_party.zip")
+set(ENVY_AST_THIRD_PARTY_STAMP "${ENVY_AST_REPO_ROOT}/Development/third_party/.unpacked")
 
-if(NOT EXISTS "${MIND_THE_AST_THIRD_PARTY_ZIP}")
-    message(FATAL_ERROR "The vendored dependencies are missing: expected\n  ${MIND_THE_AST_THIRD_PARTY_ZIP}")
+if(NOT EXISTS "${ENVY_AST_THIRD_PARTY_ZIP}")
+    message(FATAL_ERROR "The vendored dependencies are missing: expected\n  ${ENVY_AST_THIRD_PARTY_ZIP}")
 endif()
 
-file(SHA256 "${MIND_THE_AST_THIRD_PARTY_ZIP}" mind_the_ast_zip_hash)
+file(SHA256 "${ENVY_AST_THIRD_PARTY_ZIP}" envy_ast_zip_hash)
 
-set(mind_the_ast_unpacked_hash "")
-if(EXISTS "${MIND_THE_AST_THIRD_PARTY_STAMP}")
-    file(READ "${MIND_THE_AST_THIRD_PARTY_STAMP}" mind_the_ast_unpacked_hash)
-    string(STRIP "${mind_the_ast_unpacked_hash}" mind_the_ast_unpacked_hash)
+set(envy_ast_unpacked_hash "")
+if(EXISTS "${ENVY_AST_THIRD_PARTY_STAMP}")
+    file(READ "${ENVY_AST_THIRD_PARTY_STAMP}" envy_ast_unpacked_hash)
+    string(STRIP "${envy_ast_unpacked_hash}" envy_ast_unpacked_hash)
 endif()
 
-if(NOT mind_the_ast_unpacked_hash STREQUAL mind_the_ast_zip_hash)
-    message(STATUS "mind-the-ast: unpacking Release/third_party.zip into Development/third_party/")
-    file(ARCHIVE_EXTRACT INPUT "${MIND_THE_AST_THIRD_PARTY_ZIP}" DESTINATION "${MIND_THE_AST_REPO_ROOT}/Development")
-    file(WRITE "${MIND_THE_AST_THIRD_PARTY_STAMP}" "${mind_the_ast_zip_hash}\n")
+if(NOT envy_ast_unpacked_hash STREQUAL envy_ast_zip_hash)
+    message(STATUS "envy-ast: unpacking Release/third_party.zip into Development/third_party/")
+    file(ARCHIVE_EXTRACT INPUT "${ENVY_AST_THIRD_PARTY_ZIP}" DESTINATION "${ENVY_AST_REPO_ROOT}/Development")
+    file(WRITE "${ENVY_AST_THIRD_PARTY_STAMP}" "${envy_ast_zip_hash}\n")
 endif()
 
 # A changed archive re-runs the configure step, and so the unpack.
-set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${MIND_THE_AST_THIRD_PARTY_ZIP}")
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${ENVY_AST_THIRD_PARTY_ZIP}")

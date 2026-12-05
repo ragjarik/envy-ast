@@ -10,8 +10,8 @@
 /* R041 non-compliant: calc is declared here, and the file that defines it
    includes this header and then declares calc again -- MISRA's own example for
    Rule 8.5. One declaration, in one file, is what the rule asks for. */
-#ifndef MIND_THE_AST_CORPUS_API3_H
-#define MIND_THE_AST_CORPUS_API3_H
+#ifndef ENVY_AST_CORPUS_API3_H
+#define ENVY_AST_CORPUS_API3_H
 
 #include <stdint.h>
 

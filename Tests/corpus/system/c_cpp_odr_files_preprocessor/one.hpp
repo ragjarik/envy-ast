@@ -16,8 +16,8 @@
    which it did -- or a name it pasted together from '__COUNTER__', which counts the
    uses before it in each unit. The bodies are the same; until 2026-10-18 the two
    string literals were read as a difference. */
-#ifndef MIND_THE_AST_C_CPP_ODR_FILES_PREPROCESSOR_ONE_H
-#define MIND_THE_AST_C_CPP_ODR_FILES_PREPROCESSOR_ONE_H
+#ifndef ENVY_AST_C_CPP_ODR_FILES_PREPROCESSOR_ONE_H
+#define ENVY_AST_C_CPP_ODR_FILES_PREPROCESSOR_ONE_H
 
 #include <cstdint>
 
@@ -66,4 +66,4 @@ namespace corpus
     std::int32_t use_two();
 } // namespace corpus
 
-#endif /* MIND_THE_AST_C_CPP_ODR_FILES_PREPROCESSOR_ONE_H */
+#endif /* ENVY_AST_C_CPP_ODR_FILES_PREPROCESSOR_ONE_H */

@@ -11,7 +11,7 @@
  * Compliant for R306, and a permanent regression case.
  *
  * MISRA C++ Rule 0.2.3 counts an enumeration as used when *any of its enumerators*
- * is — the rule says so, and mind-the-ast's own catalog entry for R306 said so while the
+ * is — the rule says so, and envy-ast's own catalog entry for R306 said so while the
  * detector did not look at enumerators at all. An enumeration whose constants were
  * used throughout the unit was still reported unused.
  *

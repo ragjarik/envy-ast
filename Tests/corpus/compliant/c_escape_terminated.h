@@ -13,8 +13,8 @@
    written into the source file that uses it -- a local copy of an interface can
    drift from the real definition with nothing to notice. Rule 8.4 still wants the
    declaration visible, and including this file is how both are satisfied. */
-#ifndef MIND_THE_AST_CORPUS_C_ESCAPE_TERMINATED_H
-#define MIND_THE_AST_CORPUS_C_ESCAPE_TERMINATED_H
+#ifndef ENVY_AST_CORPUS_C_ESCAPE_TERMINATED_H
+#define ENVY_AST_CORPUS_C_ESCAPE_TERMINATED_H
 
 extern void take(const char *text);
 /* A character parameter, because the arguments are character constants: passing

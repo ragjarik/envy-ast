@@ -3,7 +3,7 @@
 * © Iaroslav Zaikin, 2026
 *
 * Name: main.cpp
-* Description: Application entry point of mind-the-ast-ui.
+* Description: Application entry point of envy-ast-ui.
 *
 * Comment:
 *   The program is built for the WINDOWS subsystem, so no console appears behind
@@ -27,21 +27,21 @@
 
 namespace
 {
-    using mind_the_ast::ui::StartupFault;
+    using envy_ast::ui::StartupFault;
 
     /** @brief What --help puts in front of the reader; there is no console for it. */
     std::string usage()
     {
-        std::string text = mind_the_ast::ui::build::app_title;
+        std::string text = envy_ast::ui::build::app_title;
 
         text += " ";
-        text += mind_the_ast::ui::build::version;
+        text += envy_ast::ui::build::version;
         text += "\n\n";
-        text += "    mind-the-ast-ui                 open the interface\n";
-        text += "    mind-the-ast-ui <path>          open the interface on a project\n";
-        text += "    mind-the-ast-ui <path> --run    ... and analyse it at once\n\n";
+        text += "    envy-ast-ui                 open the interface\n";
+        text += "    envy-ast-ui <path>          open the interface on a project\n";
+        text += "    envy-ast-ui <path> --run    ... and analyse it at once\n\n";
         text += "A project is a folder, a .sln, a .vcxproj or a compile_commands.json.\n\n";
-        text += "Everything this interface reports is produced by running mind-the-ast.exe as a\n";
+        text += "Everything this interface reports is produced by running envy-ast.exe as a\n";
         text += "separate process; it analyses nothing itself. Every capability it offers\n";
         text += "is reachable from that command line.";
 
@@ -66,16 +66,16 @@ namespace
         switch (fault)
         {
         case StartupFault::NoVulkan:
-            body = "mind-the-ast's interface needs a Vulkan-capable display driver, and this "
+            body = "envy-ast's interface needs a Vulkan-capable display driver, and this "
                    "machine does not appear to have one.\n\n"
-                   "Vulkan comes from the graphics driver, not from mind-the-ast. Installing or "
+                   "Vulkan comes from the graphics driver, not from envy-ast. Installing or "
                    "updating the driver for this machine's display adapter usually resolves "
                    "it. On a virtual machine, or over a Remote Desktop session, there may be "
                    "no such driver available at all.";
             break;
 
         case StartupFault::NoDevice:
-            body = "mind-the-ast's interface found a Vulkan driver on this machine but no graphics "
+            body = "envy-ast's interface found a Vulkan driver on this machine but no graphics "
                    "device it can draw with.\n\n"
                    "That usually means the display adapter does not support Vulkan, or that "
                    "this session has no adapter of its own - a Remote Desktop connection or a "
@@ -83,7 +83,7 @@ namespace
             break;
 
         case StartupFault::WindowSystem:
-            body = "mind-the-ast's interface could not open a window on this machine.\n\n"
+            body = "envy-ast's interface could not open a window on this machine.\n\n"
                    "This is a failure of the window system itself rather than of graphics, "
                    "which usually means the session has no desktop to draw on - a service "
                    "account, or a session that has been disconnected.";
@@ -92,7 +92,7 @@ namespace
 
         body += "\n\nNothing is wrong with your project and no analysis has been lost. "
                 "Everything this interface does is also available from the command line:\n\n"
-                "    mind-the-ast --help\n\n"
+                "    envy-ast --help\n\n"
                 "Detail for a support request: ";
         body += detail;
 
@@ -114,7 +114,7 @@ int main(int argc, char** argv)
        out of main and a process that vanished with no window and no message —
        the exact failure mode the viewer's design exists to prevent, arriving
        through a door nobody was watching. */
-    const std::vector<std::string> arguments = mind_the_ast::ui::Platform::CommandLine(argc, argv);
+    const std::vector<std::string> arguments = envy_ast::ui::Platform::CommandLine(argc, argv);
 
     std::string opening;
     bool        at_once = false;
@@ -125,7 +125,7 @@ int main(int argc, char** argv)
 
         if (argument == "--help" || argument == "-h")
         {
-            mind_the_ast::ui::Platform::ReportNotice(mind_the_ast::ui::build::app_title, usage());
+            envy_ast::ui::Platform::ReportNotice(envy_ast::ui::build::app_title, usage());
 
             return 0;
         }
@@ -144,7 +144,7 @@ int main(int argc, char** argv)
 
         if (!argument.empty() && argument.front() == '-')
         {
-            mind_the_ast::ui::Platform::ReportFatal(mind_the_ast::ui::build::app_title,
+            envy_ast::ui::Platform::ReportFatal(envy_ast::ui::build::app_title,
                                               "Unknown option \"" + argument + "\".\n\n" +
                                                   usage());
 
@@ -154,7 +154,7 @@ int main(int argc, char** argv)
         opening = argument;
     }
 
-    std::optional<mind_the_ast::ui::App> app;
+    std::optional<envy_ast::ui::App> app;
 
     try
     {
@@ -168,15 +168,15 @@ int main(int argc, char** argv)
            under it are added below the drop zone, and the sentence fell off the
            bottom edge. A screen has to be sized for its tallest state, which is
            the one the reader spends the run looking at. */
-        app.emplace(mind_the_ast::ui::build::app_title, 1180, 790);
+        app.emplace(envy_ast::ui::build::app_title, 1180, 790);
     }
-    catch (const mind_the_ast::ui::StartupError& failure)
+    catch (const envy_ast::ui::StartupError& failure)
     {
         /* Nothing here may assume a window, a Vulkan loader or a graphics
            driver: by definition one of those is what did not work. Window has
            already torn down whatever it built, so this dialog is the only
            thing on screen. */
-        mind_the_ast::ui::Platform::ReportFatal(std::string(mind_the_ast::ui::build::app_title) +
+        envy_ast::ui::Platform::ReportFatal(std::string(envy_ast::ui::build::app_title) +
                                               " - cannot start the interface",
                                           failure_text(failure.Fault(), failure.what()));
 
@@ -184,8 +184,8 @@ int main(int argc, char** argv)
     }
     catch (const std::exception& failure)
     {
-        mind_the_ast::ui::Platform::ReportFatal(
-            std::string(mind_the_ast::ui::build::app_title) + " - cannot start the interface",
+        envy_ast::ui::Platform::ReportFatal(
+            std::string(envy_ast::ui::build::app_title) + " - cannot start the interface",
             std::string("The interface could not start.\n\nDetail for a support request: ") +
                 failure.what());
 

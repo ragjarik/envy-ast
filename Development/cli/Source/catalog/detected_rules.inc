@@ -3,7 +3,7 @@
 * © Iaroslav Zaikin, 2026
 *
 * Name: detected_rules.inc
-* Description: The rule IDs mind-the-ast has a detector for. GENERATED — do not edit.
+* Description: The rule IDs envy-ast has a detector for. GENERATED — do not edit.
 ********************************************************************************
 */
 

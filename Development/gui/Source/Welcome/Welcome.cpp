@@ -42,7 +42,7 @@
 #include <utility>
 #include <vector>
 
-namespace mind_the_ast::ui
+namespace envy_ast::ui
 {
     namespace
     {
@@ -702,7 +702,7 @@ namespace mind_the_ast::ui
             ImGui::PushFont(window->FontHead(), Window::kHeadSize);
         }
 
-        ImGui::TextUnformatted("Point mind-the-ast at a project");
+        ImGui::TextUnformatted("Point envy-ast at a project");
 
         if (window != nullptr)
         {
@@ -738,7 +738,7 @@ namespace mind_the_ast::ui
            instruction of 2026-09-10 — the start window carries the drop zone and
            the choice of plan, and nothing else — and the design says the same of
            the running screen: it *told a reader nothing they could act on*.
-           Where mind-the-ast.exe cannot be found at all it is a different sentence,
+           Where envy-ast.exe cannot be found at all it is a different sentence,
            because then there is something to act on and nothing else works. */
         if (analyser.origin == AnalyserOrigin::Missing)
         {
@@ -1106,7 +1106,7 @@ namespace mind_the_ast::ui
         const std::filesystem::path home = database.parent_path();
 
         /* 1. A project configured beside its database keeps its home. Three
-              reference builds are this shape: `.mind-the-ast/config.json` beside the
+              reference builds are this shape: `.envy-ast/config.json` beside the
               database carries `boolean_type`, and a run started anywhere else
               reads none of it and reports as though the project had no Boolean
               type (measured once already). A file test and only that: this
@@ -1269,7 +1269,7 @@ namespace mind_the_ast::ui
         const std::filesystem::path marks[] = {
             Plan::FileIn(directory),
             Deviations::FileIn(directory),
-            directory / ".mind-the-ast" / "config.json",
+            directory / ".envy-ast" / "config.json",
         };
 
         std::error_code error;
@@ -1493,9 +1493,9 @@ namespace mind_the_ast::ui
             note = "The directory holding every source the database names, as the analyser "
                    "reports it — not the one the database sits in, which a build usually owns "
                    "and a clean build removes. The analyser is started here: "
-                   "mind-the-ast-deviations.json is kept here, every record names its file "
+                   "envy-ast-deviations.json is kept here, every record names its file "
                    "relative "
-                   "to it, and this window's reports go to .mind-the-ast/ui/ beneath it.";
+                   "to it, and this window's reports go to .envy-ast/ui/ beneath it.";
             break;
 
         case RootReason::Enclosing:
@@ -1512,17 +1512,17 @@ namespace mind_the_ast::ui
                    offer.holds +
                    " — a project's records belong with its version control, not inside its "
                    "sources or in a directory a build owns. The analyser is started here: "
-                   "mind-the-ast-deviations.json is kept here, every record names its file "
+                   "envy-ast-deviations.json is kept here, every record names its file "
                    "relative "
-                   "to it, and this window's reports go to .mind-the-ast/ui/ beneath it.";
+                   "to it, and this window's reports go to .envy-ast/ui/ beneath it.";
             break;
 
         case RootReason::Meeting:
             note = "The deepest directory holding both every source the database names and the "
                    "database itself. The analyser is started here: "
-                   "mind-the-ast-deviations.json is "
+                   "envy-ast-deviations.json is "
                    "kept here, every record names its file relative to it, and this window's "
-                   "reports go to .mind-the-ast/ui/ beneath it.";
+                   "reports go to .envy-ast/ui/ beneath it.";
             break;
 
         case RootReason::NoCommon:
@@ -1604,7 +1604,7 @@ namespace mind_the_ast::ui
 
         const std::string line =
             where + " holds " + what +
-            ". mind-the-ast reads such a name correctly; another tool in your "
+            ". envy-ast reads such a name correctly; another tool in your "
             "build may not.";
 
         ImGui::Dummy(ImVec2(width, 6.0f));
@@ -1819,7 +1819,7 @@ namespace mind_the_ast::ui
             ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + width);
             ImGui::PushStyleColor(ImGuiCol_Text, Palette::Color(Accent::Idle, dark));
             ImGui::TextWrapped(
-                "'mind-the-ast import' reads %s and writes a compilation database, which is "
+                "'envy-ast import' reads %s and writes a compilation database, which is "
                 "then "
                 "analysed. It is a reader of MSBuild rather than an evaluator: whatever it "
                 "could not follow is named in its output below, and that list is the "
@@ -2053,13 +2053,13 @@ namespace mind_the_ast::ui
         {
         case AnalyserOrigin::Installed:
             accented(Palette::Color(Accent::Ok, dark),
-                     "mind-the-ast.exe is beside this window.");
+                     "envy-ast.exe is beside this window.");
             break;
 
         case AnalyserOrigin::BuildTree:
         {
             accented(Palette::Color(Accent::Advisory, dark),
-                     "mind-the-ast.exe was found in the build tree, not beside this window.");
+                     "envy-ast.exe was found in the build tree, not beside this window.");
 
             const std::string where = Platform::ToUtf8(analyser.path);
 
@@ -2082,7 +2082,7 @@ namespace mind_the_ast::ui
             ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + width);
             ImGui::PushStyleColor(ImGuiCol_Text, Palette::Color(Accent::Mandatory, dark));
             ImGui::TextWrapped(
-                "mind-the-ast.exe was not found beside this window. Nothing can be analysed "
+                "envy-ast.exe was not found beside this window. Nothing can be analysed "
                 "until "
                 "it is there: this interface runs the analyser as a separate process and "
                 "links none of it.");
@@ -2091,4 +2091,4 @@ namespace mind_the_ast::ui
             break;
         }
     }
-} // namespace mind_the_ast::ui
+} // namespace envy_ast::ui

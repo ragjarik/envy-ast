@@ -15,7 +15,7 @@
    disagreeing with itself: R096, R097 and R099 all list the compound opcodes and only
    R098's gate did not. The change routes a new syntactic form into an existing judgement
    rather than adding a new one, which is why it moved +226 on the reference set without a
-   single new class of finding — every one is a shape mind-the-ast already reported for
+   single new class of finding — every one is a shape envy-ast already reported for
    `x = x op y`.
 
    c_compound_assign_essential.c holds the half that must stay silent, and `cha += 1`

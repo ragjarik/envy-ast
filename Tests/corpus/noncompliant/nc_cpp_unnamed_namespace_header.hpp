@@ -17,8 +17,8 @@
  * violates it too. The third shows that nesting inside a named namespace does not
  * take it out of the rule — the guideline names no scope.
  */
-#ifndef MIND_THE_AST_CORPUS_NC_CPP_UNNAMED_NAMESPACE_HEADER_HPP
-#define MIND_THE_AST_CORPUS_NC_CPP_UNNAMED_NAMESPACE_HEADER_HPP
+#ifndef ENVY_AST_CORPUS_NC_CPP_UNNAMED_NAMESPACE_HEADER_HPP
+#define ENVY_AST_CORPUS_NC_CPP_UNNAMED_NAMESPACE_HEADER_HPP
 
 #include <cstdint>
 

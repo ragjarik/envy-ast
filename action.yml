@@ -1,5 +1,5 @@
-name: mind-the-ast
-description: Analyse a compilation database with mind-the-ast on Windows x64
+name: envy-ast
+description: Analyse a compilation database with envy-ast on Windows x64
 author: Iaroslav Zaikin
 branding:
   icon: check-circle
@@ -46,5 +46,5 @@ runs:
         INPUT_OUT: ${{ inputs.out }}
         INPUT_ARGS: ${{ inputs.args }}
       run: |
-        & "${{ github.action_path }}/Release/Invoke-MindTheAstAction.ps1"
+        & "${{ github.action_path }}/Release/Invoke-EnvyAstAction.ps1"
         exit $LASTEXITCODE

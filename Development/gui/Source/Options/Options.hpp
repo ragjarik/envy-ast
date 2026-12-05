@@ -24,7 +24,7 @@
 #include <string>
 #include <vector>
 
-namespace mind_the_ast::ui
+namespace envy_ast::ui
 {
     /*
      *   The full set of flags a raw-source run needs.
@@ -125,4 +125,4 @@ namespace mind_the_ast::ui
         std::string typed_include; ///< The include path being typed.
         std::string typed_target;  ///< A triple typed rather than picked.
     };
-} // namespace mind_the_ast::ui
+} // namespace envy_ast::ui

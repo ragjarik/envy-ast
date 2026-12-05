@@ -9,8 +9,8 @@
 
 /* Declarations for nc_for_cached_bound.c, kept in a header as Rule 8.4 and Rule 8.19
    ask. */
-#ifndef MIND_THE_AST_CORPUS_NC_FOR_CACHED_BOUND_H
-#define MIND_THE_AST_CORPUS_NC_FOR_CACHED_BOUND_H
+#ifndef ENVY_AST_CORPUS_NC_FOR_CACHED_BOUND_H
+#define ENVY_AST_CORPUS_NC_FOR_CACHED_BOUND_H
 
 #include <stdint.h>
 

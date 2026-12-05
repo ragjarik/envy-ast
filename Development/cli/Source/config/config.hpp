@@ -3,10 +3,10 @@
 * © Iaroslav Zaikin, 2026
 *
 * Name: config.hpp
-* Description: Local .mind-the-ast configuration: path exclusions and the project's
+* Description: Local .envy-ast configuration: path exclusions and the project's
 *              Boolean type.
 *
-* Comment: The config file is the one stable part of .mind-the-ast.
+* Comment: The config file is the one stable part of .envy-ast.
 ********************************************************************************
 */
 
@@ -15,14 +15,14 @@
 #include <string>
 #include <vector>
 
-namespace mind_the_ast
+namespace envy_ast
 {
     /*
-     *   Local project configuration stored in .mind-the-ast/config.json.
+     *   Local project configuration stored in .envy-ast/config.json.
      *
      *   **Nothing here decides which guidelines apply.** That is the guideline
      *   re-categorization plan's job and only its job: a `disabled_rules` list
-     *   lived here until 2026-09-03 and was withdrawn with `.mind-the-astignore`, for the
+     *   lived here until 2026-09-03 and was withdrawn with `.envy-astignore`, for the
      *   same reason — a plan may Disapply only an Advisory guideline, while a list
      *   of rule IDs could silence a Required one with no rationale recorded
      *   anywhere.
@@ -43,25 +43,25 @@ namespace mind_the_ast
     };
 
     /**
-     * @brief  The default configuration written by `mind-the-ast init`.
+     * @brief  The default configuration written by `envy-ast init`.
      * @return An empty exclusion set (nothing excluded).
      */
     Config default_config();
 
     /**
-     * @brief  Write configuration to <mind_the_ast_dir>/config.json.
-     * @param  mind_the_ast_dir Path to the .mind-the-ast directory.
+     * @brief  Write configuration to <envy_ast_dir>/config.json.
+     * @param  envy_ast_dir Path to the .envy-ast directory.
      * @param  config     Configuration to serialise (glaze).
      * @return true on success.
      */
-    bool write_config(const std::string& mind_the_ast_dir, const Config& config);
+    bool write_config(const std::string& envy_ast_dir, const Config& config);
 
     /**
-     * @brief  Read configuration from <mind_the_ast_dir>/config.json.
-     * @param  mind_the_ast_dir Path to the .mind-the-ast directory.
+     * @brief  Read configuration from <envy_ast_dir>/config.json.
+     * @param  envy_ast_dir Path to the .envy-ast directory.
      * @return Parsed configuration, or the default if the file is absent/invalid.
      */
-    Config read_config(const std::string& mind_the_ast_dir, std::string& problem);
+    Config read_config(const std::string& envy_ast_dir, std::string& problem);
 
     /**
      * @brief  Match text against a simple wildcard glob supporting '*' and '?'.
@@ -82,4 +82,4 @@ namespace mind_the_ast
      * vendor tree must not mean repeating the flag once per file.
      */
     std::string path_filter_to_glob(const std::string& argument);
-} // namespace mind_the_ast
+} // namespace envy_ast

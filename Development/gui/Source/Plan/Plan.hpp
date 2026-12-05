@@ -28,7 +28,7 @@
 #include <string>
 #include <vector>
 
-namespace mind_the_ast::ui
+namespace envy_ast::ui
 {
     /*
      *   One guideline the plan judges at a category other than the standard's.
@@ -150,7 +150,7 @@ namespace mind_the_ast::ui
          *
          * A plan may hold records as well as moves — the shipped `embedded` one
          * holds twelve — and they are the project's records exactly as the ones
-         * in `mind-the-ast-deviations.json` are. They are kept here so that writing
+         * in `envy-ast-deviations.json` are. They are kept here so that writing
          * the plan does not lose them; this is how a page that reads them all
          * gets at them.
          */
@@ -297,7 +297,7 @@ namespace mind_the_ast::ui
          * and this window needs no edit. Where that directory cannot be found
          * none are offered rather than invented, and the caller says so.
          *
-         * @param analyser_dir Where `mind-the-ast.exe` is; its `profiles` directory is
+         * @param analyser_dir Where `envy-ast.exe` is; its `profiles` directory is
          *                     tried first, exactly as the analyser tries it.
          * @param project_root The project root, whose own plan is offered first.
          * @return The plans; empty only with no root and no shipped plans.
@@ -307,7 +307,7 @@ namespace mind_the_ast::ui
 
         /**
          * @brief Where this installation keeps the plans it ships.
-         * @param analyser_dir Where `mind-the-ast.exe` is.
+         * @param analyser_dir Where `envy-ast.exe` is.
          * @return The directory, or empty when there is none to be found.
          */
         static std::filesystem::path
@@ -333,7 +333,7 @@ namespace mind_the_ast::ui
          * itself, and reads "embedded (extends x)" where it extends one — a
          * label for a reader rather than something that resolves to a file.
          *
-         * @param analyser_dir Where `mind-the-ast.exe` is.
+         * @param analyser_dir Where `envy-ast.exe` is.
          * @param argument     What `--profile=` was given; may be empty.
          * @return The file, or empty when nothing was named or this
          *         installation has no shipped plans to look in.
@@ -350,7 +350,7 @@ namespace mind_the_ast::ui
         static std::filesystem::path FileIn(const std::filesystem::path& project_root);
 
         /** @brief The file name the analyser auto-loads from a project root. */
-        static constexpr const char* kFileName = "mind-the-ast-profile.json";
+        static constexpr const char* kFileName = "envy-ast-profile.json";
 
         /** @brief The word the standard uses for a guideline a project withdraws. */
         static constexpr const char* kDisapplied = "Disapplied";
@@ -420,4 +420,4 @@ namespace mind_the_ast::ui
            and a second flattening of it is a second thing to keep in step. */
         std::vector<Record> carried; ///< Its deviation records, kept untouched.
     };
-} // namespace mind_the_ast::ui
+} // namespace envy_ast::ui

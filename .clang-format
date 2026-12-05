@@ -1,4 +1,4 @@
-# mind-the-ast house style. clang-format handles brace style, namespace indentation,
+# envy-ast house style. clang-format handles brace style, namespace indentation,
 # column alignment and short-block expansion; the <>/"" include rule, the
 # hpp/cpp split and the no-variable-in-loop rule are conventions clang-format
 # cannot express and are applied by hand (see CLAUDE.md).

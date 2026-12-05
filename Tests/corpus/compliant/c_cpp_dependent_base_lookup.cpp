@@ -9,7 +9,7 @@
 
 /*
  * R336 compliant — MISRA C++:2023 Rule 6.4.3, the compliant forms the standard's own
- * example gives, in mind-the-ast's code: the namespace's names written qualified, the base's
+ * example gives, in envy-ast's code: the namespace's names written qualified, the base's
  * named through its own name or through this->, and a base name a using-declaration
  * brings into the class. Then a dependent base that declares none of the names used,
  * and a base that is not dependent, whose members lookup does find where the template

@@ -21,7 +21,7 @@
 #include <clang/AST/Type.h>
 #include <llvm/Support/Casting.h>
 
-namespace mind_the_ast
+namespace envy_ast
 {
     namespace detail
     {
@@ -355,4 +355,4 @@ namespace mind_the_ast
         clang::QualType usual_arithmetic_type(clang::QualType left, clang::QualType right,
                                               const clang::ASTContext& context);
     } // namespace detail
-} // namespace mind_the_ast
+} // namespace envy_ast

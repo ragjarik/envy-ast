@@ -14,8 +14,8 @@
    instantiates it for a std::string as well, which is not an object this rule tracks, so
    its instantiations disagree and it says nothing. The finding at the template's place
    is one.cpp's -- which units a run holds decides it. */
-#ifndef MIND_THE_AST_NC_CPP_UNNECESSARY_WRITE_UNITS_SHARED_H
-#define MIND_THE_AST_NC_CPP_UNNECESSARY_WRITE_UNITS_SHARED_H
+#ifndef ENVY_AST_NC_CPP_UNNECESSARY_WRITE_UNITS_SHARED_H
+#define ENVY_AST_NC_CPP_UNNECESSARY_WRITE_UNITS_SHARED_H
 
 #include <cstdint>
 

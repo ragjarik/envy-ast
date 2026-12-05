@@ -9,8 +9,8 @@
 
 /* The second copy of each definition in one.hpp, written apart from it. two.cpp
    uses '__COUNTER__' once before it gets here. */
-#ifndef MIND_THE_AST_C_CPP_ODR_FILES_PREPROCESSOR_TWO_H
-#define MIND_THE_AST_C_CPP_ODR_FILES_PREPROCESSOR_TWO_H
+#ifndef ENVY_AST_C_CPP_ODR_FILES_PREPROCESSOR_TWO_H
+#define ENVY_AST_C_CPP_ODR_FILES_PREPROCESSOR_TWO_H
 
 #include <cstdint>
 
@@ -64,4 +64,4 @@ namespace corpus
     std::int32_t use_two();
 } // namespace corpus
 
-#endif /* MIND_THE_AST_C_CPP_ODR_FILES_PREPROCESSOR_TWO_H */
+#endif /* ENVY_AST_C_CPP_ODR_FILES_PREPROCESSOR_TWO_H */

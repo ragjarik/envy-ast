@@ -19,7 +19,7 @@
 #include <clang/AST/Expr.h>
 #include <clang/AST/Type.h>
 
-namespace mind_the_ast
+namespace envy_ast
 {
     namespace detail
     {
@@ -201,4 +201,4 @@ namespace mind_the_ast
          */
         bool is_composite_expression(const clang::Expr* expr, clang::ASTContext& context);
     } // namespace detail
-} // namespace mind_the_ast
+} // namespace envy_ast

@@ -14,7 +14,7 @@
 
 #include "rule_visitor.hpp"
 
-namespace mind_the_ast
+namespace envy_ast
 {
     namespace detail
     {
@@ -5192,4 +5192,4 @@ namespace mind_the_ast
                    "storage duration, or allocate it where it will outlive every user.";
         }
     } // namespace detail
-} // namespace mind_the_ast
+} // namespace envy_ast

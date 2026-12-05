@@ -15,7 +15,7 @@
 
    The rule was filed as undetectable for the whole of this project's life on the grounds
    that C99 makes this a hard error. It does — but Clang recovers, builds the declaration
-   the language would have supplied, and carries on producing a tree, and mind-the-ast already
+   the language would have supplied, and carries on producing a tree, and envy-ast already
    analyses a unit whose parse reported errors. **This file therefore does not compile
    cleanly, and that is the point of it.** */
 

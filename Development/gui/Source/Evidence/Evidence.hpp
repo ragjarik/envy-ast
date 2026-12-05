@@ -26,7 +26,7 @@
 #include <filesystem>
 #include <string>
 
-namespace mind_the_ast::ui
+namespace envy_ast::ui
 {
     /*
      *   The evidence report's two dialogs.
@@ -194,4 +194,4 @@ namespace mind_the_ast::ui
         uint32_t      approved  = 0U;       ///< Of those, how many are approved.
         uint32_t      proposed  = 0U;       ///< And how many are proposals.
     };
-} // namespace mind_the_ast::ui
+} // namespace envy_ast::ui

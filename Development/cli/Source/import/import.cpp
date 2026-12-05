@@ -28,7 +28,7 @@
 
 namespace fs = std::filesystem;
 
-namespace mind_the_ast
+namespace envy_ast
 {
     namespace
     {
@@ -918,7 +918,7 @@ namespace mind_the_ast
             // code page throw on bytes that are not UTF-8.
             if (!is_valid_utf8(text))
             {
-                give_up("not UTF-8, which is how mind-the-ast reads a property sheet");
+                give_up("not UTF-8, which is how envy-ast reads a property sheet");
                 return;
             }
 
@@ -1528,4 +1528,4 @@ namespace mind_the_ast
 
         return stream.good();
     }
-} // namespace mind_the_ast
+} // namespace envy_ast

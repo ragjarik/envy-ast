@@ -14,8 +14,8 @@
  * to disagree as well. So the shape below is the one that used to draw BOTH, and
  * a fixture whose two classes were identical would pin only half of the defect.
  */
-#ifndef MIND_THE_AST_C_CPP_LOCAL_ENTITIES_BETA_H
-#define MIND_THE_AST_C_CPP_LOCAL_ENTITIES_BETA_H
+#ifndef ENVY_AST_C_CPP_LOCAL_ENTITIES_BETA_H
+#define ENVY_AST_C_CPP_LOCAL_ENTITIES_BETA_H
 
 #include <cstdint>
 
@@ -41,4 +41,4 @@ namespace corpus
     }
 } // namespace corpus
 
-#endif /* MIND_THE_AST_C_CPP_LOCAL_ENTITIES_BETA_H */
+#endif /* ENVY_AST_C_CPP_LOCAL_ENTITIES_BETA_H */

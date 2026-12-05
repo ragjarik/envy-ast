@@ -20,7 +20,7 @@
 #include <cstdint>
 #include <fstream>
 
-namespace mind_the_ast::ui
+namespace envy_ast::ui
 {
     float FrameTimer::Mark()
     {
@@ -43,7 +43,7 @@ namespace mind_the_ast::ui
 
     int App::Run()
     {
-        const std::string probe = Platform::Environment("MIND_THE_AST_UI_PROBE");
+        const std::string probe = Platform::Environment("ENVY_AST_UI_PROBE");
         uint32_t          frame = 0U;
 
         while (window.PumpMessages())
@@ -63,7 +63,7 @@ namespace mind_the_ast::ui
 
             screen.Render(dt);
 
-            /* MIND_THE_AST_UI_PROBE=<file>: every frame, overwrite the file with the
+            /* ENVY_AST_UI_PROBE=<file>: every frame, overwrite the file with the
                type scale the interface actually resolved to — before the screen
                drew and after it. A window cannot be asked what size it is
                drawing at from outside, and a capture cannot be measured with
@@ -97,4 +97,4 @@ namespace mind_the_ast::ui
 
         return 0;
     }
-} // namespace mind_the_ast::ui
+} // namespace envy_ast::ui

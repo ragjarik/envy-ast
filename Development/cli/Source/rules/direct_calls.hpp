@@ -21,7 +21,7 @@
 #include <clang/AST/ExprConcepts.h>
 #include <clang/AST/RecursiveASTVisitor.h>
 
-namespace mind_the_ast
+namespace envy_ast
 {
     namespace detail
     {
@@ -154,4 +154,4 @@ namespace mind_the_ast
             uint32_t nested = 0U;
         };
     } // namespace detail
-} // namespace mind_the_ast
+} // namespace envy_ast

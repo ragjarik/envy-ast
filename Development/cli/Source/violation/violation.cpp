@@ -3,7 +3,7 @@
 * © Iaroslav Zaikin, 2026
 *
 * Name: violation.cpp
-* Description: Deterministic ordering for mind_the_ast::Violation collections.
+* Description: Deterministic ordering for envy_ast::Violation collections.
 ********************************************************************************
 */
 
@@ -12,7 +12,7 @@
 #include <algorithm>
 #include <tuple>
 
-namespace mind_the_ast
+namespace envy_ast
 {
     bool violation_precedes(const Violation& lhs, const Violation& rhs)
     {
@@ -74,4 +74,4 @@ namespace mind_the_ast
          */
         std::sort(violations.begin(), violations.end(), violation_precedes);
     }
-} // namespace mind_the_ast
+} // namespace envy_ast

@@ -17,13 +17,13 @@
 #include <filesystem>
 #include <functional>
 
-namespace mind_the_ast
+namespace envy_ast
 {
     /**
      * @brief  The full path of the running executable.
      * @return The path, or an empty path if the system would not say.
      *
-     * Needed because a shipped mind-the-ast has to find the files delivered beside it
+     * Needed because a shipped envy-ast has to find the files delivered beside it
      * — the rule catalogs, the profiles, Clang's resource headers — and the
      * working directory is the user's project, not the installation. Argv[0] is
      * not a substitute: it is whatever the caller chose to put there.
@@ -72,14 +72,14 @@ namespace mind_the_ast
      * @brief  Whether this process reads and writes its narrow strings as UTF-8.
      * @return true when the process code page is UTF-8.
      *
-     * Every narrow string in mind-the-ast is UTF-8 — a path built from one, the
+     * Every narrow string in envy-ast is UTF-8 — a path built from one, the
      * compilation database, a record, what Clang is given — and on Windows that
      * holds for the command line, the working directory, the installation path
      * and every std::filesystem::path only because the executable declares UTF-8
      * as its process code page (platform_win32.manifest). A Windows older than 10
      * version 1903 ignores that declaration, and then ANY name that is not ASCII
      * may be misread or stop the process — an argument, the directory the run is
-     * started in, the directory mind-the-ast is installed in, a path inside the
+     * started in, the directory envy-ast is installed in, a path inside the
      * compilation database. The command line alone cannot say which of those a
      * run will meet, so the answer is about the process and not about argv: asked
      * by the command line, which stops at once when the executable's path -- its
@@ -109,11 +109,11 @@ namespace mind_the_ast
      * `--help` -- through LLVM's own stream on stdout, and constructing that stream
      * sets the C runtime's stdout to binary on a platform that translates line ends,
      * for the rest of the process. Measured on Windows: a run one of whose commands
-     * the driver answered printed every line of mind-the-ast's own stdout after it with a
+     * the driver answered printed every line of envy-ast's own stdout after it with a
      * bare line feed, where every other run prints CR LF. Called once the units have
      * been read, before the run prints anything of its own. Nothing is flushed, so
      * that what is still buffered is written translated; a stdout the process was
      * not given is left alone. Where line ends are not translated it does nothing.
      */
     void restore_text_stdout();
-} // namespace mind_the_ast
+} // namespace envy_ast

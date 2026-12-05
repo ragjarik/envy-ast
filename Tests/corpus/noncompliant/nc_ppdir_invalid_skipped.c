@@ -15,17 +15,17 @@
 
    This is the standard's own example: the '#else' was mistyped, so everything down
    to the '#endif' is excluded rather than just the first branch. */
-#define MIND_THE_AST_DEFINED 2
+#define ENVY_AST_DEFINED 2
 
 static int pick(void);                      //@ R207
 static int pick(void)                       //@ R207
 {
     int x = 0;                              //@ R207
 
-#ifndef MIND_THE_AST_DEFINED
+#ifndef ENVY_AST_DEFINED
     x = 1;
 #else1        //@ R147
-    x = MIND_THE_AST_DEFINED;
+    x = ENVY_AST_DEFINED;
 #endif
 
     return x;

@@ -5,7 +5,7 @@
 * Name: analyzer.hpp
 * Description: Clang tooling driver — parse translation units and run rules.
 *
-* Comment: All compile flags come from the compilation database; mind-the-ast never
+* Comment: All compile flags come from the compilation database; envy-ast never
 *          infers them by scanning the filesystem.
 ********************************************************************************
 */
@@ -23,7 +23,7 @@
 #include <metrics/metrics.hpp>
 #include <violation/violation.hpp>
 
-namespace mind_the_ast
+namespace envy_ast
 {
     /*
      *   The outcome of one analysis run: the collected violations plus enough
@@ -148,7 +148,7 @@ namespace mind_the_ast
         // evidence states the guideline checked in part.
         uint32_t lifetime_partial_cpp_units = 0U;
 
-        // Why the database could not be read, when mind-the-ast can say; empty otherwise.
+        // Why the database could not be read, when envy-ast can say; empty otherwise.
         std::string database_problem;
 
         // Whole-program rules that had findings but were withheld, because the run held
@@ -249,7 +249,7 @@ namespace mind_the_ast
      * is gained by oversubscribing, so the default is the right one and this exists to
      * let a caller ask for *less*: a run inside `make -jN`, or a shared CI runner where
      * taking every core is antisocial.
-     * @param  cache_dir       The .mind-the-ast directory to cache per-unit results in, or
+     * @param  cache_dir       The .envy-ast directory to cache per-unit results in, or
      *                         empty to analyse every unit afresh. What is cached is
      *                         each unit's findings *and* its whole-program facts --
      *                         Rule 2.5's header facts among them under
@@ -293,7 +293,7 @@ namespace mind_the_ast
 
     /*
      *   A rule of incomplete_program_rules() that one unit answers in part, and the part
-     *   it answers -- in mind-the-ast's own words, as the evidence states it.
+     *   it answers -- in envy-ast's own words, as the evidence states it.
      */
     struct PartlyAnsweredRule
     {
@@ -385,7 +385,7 @@ namespace mind_the_ast
      * @param  no_report_globs Path globs that are analysed but not reported on.
      * @return Violations and run statistics, as the database entry point returns.
      *
-     * The convenience path behind `mind-the-ast analyse <path>...`. It runs the identical
+     * The convenience path behind `envy-ast analyse <path>...`. It runs the identical
      * pipeline — parallel per-unit parsing, then the whole-program phase over the
      * merged facts — so passing several files here analyses them as one program,
      * exactly as a compilation database listing them would.
@@ -467,7 +467,7 @@ namespace mind_the_ast
      *   build states one and otherwise by Clang's own driver table — so a build that
      *   compiles a `.c` as C++ is read correctly, which no extension test would manage.
      *
-     *   It is what `mind-the-ast describe` reports, and the reason that command exists: the
+     *   It is what `envy-ast describe` reports, and the reason that command exists: the
      *   viewer must not open a compilation database to count it, nor adopt this module's
      *   idea of which extensions name a translation unit. A wrong file list does not
      *   degrade the whole-program rules, it inverts them, so the file list is not a
@@ -478,7 +478,7 @@ namespace mind_the_ast
         bool        readable = false; ///< Whether the input could be read at all.
         std::string problem;          ///< Why not, when it could not.
 
-        uint32_t total   = 0U; ///< Units mind-the-ast would analyse.
+        uint32_t total   = 0U; ///< Units envy-ast would analyse.
         uint32_t c       = 0U; ///< Of those, written in C.
         uint32_t cpp     = 0U; ///< Of those, written in C++.
         uint32_t skipped = 0U; ///< Units in neither language: assembly, a resource script.
@@ -513,4 +513,4 @@ namespace mind_the_ast
      * on: a file named on a command line carries no compile command to state a `-x`.
      */
     UnitSurvey survey_sources(const std::vector<std::string>& paths);
-} // namespace mind_the_ast
+} // namespace envy_ast

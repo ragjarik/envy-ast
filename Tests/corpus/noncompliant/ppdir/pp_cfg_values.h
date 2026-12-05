@@ -9,10 +9,10 @@
 
 /* Support file for nc_dir_guard_not_taken.c: guarded correctly, by its own identifier,
    and the place two configuration values are set. */
-#ifndef MIND_THE_AST_CORPUS_PP_CFG_VALUES_H
-#define MIND_THE_AST_CORPUS_PP_CFG_VALUES_H
+#ifndef ENVY_AST_CORPUS_PP_CFG_VALUES_H
+#define ENVY_AST_CORPUS_PP_CFG_VALUES_H
 
-#define MIND_THE_AST_CORPUS_RETRY_COUNT 5U
-#define MIND_THE_AST_CORPUS_FEATURE 1U
+#define ENVY_AST_CORPUS_RETRY_COUNT 5U
+#define ENVY_AST_CORPUS_FEATURE 1U
 
 #endif

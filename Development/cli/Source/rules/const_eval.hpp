@@ -21,7 +21,7 @@
 
 #include <optional>
 
-namespace mind_the_ast
+namespace envy_ast
 {
     /**
      * @brief The width of a type in bits, safely.
@@ -141,4 +141,4 @@ namespace mind_the_ast
 
         return expr->getIntegerConstantExpr(context);
     }
-} // namespace mind_the_ast
+} // namespace envy_ast

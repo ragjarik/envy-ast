@@ -35,7 +35,7 @@
 #include <string>
 #include <utility>
 
-namespace mind_the_ast::ui
+namespace envy_ast::ui
 {
     namespace
     {
@@ -365,7 +365,7 @@ namespace mind_the_ast::ui
            analyser writes the file exactly as the compilation database named it,
            and a database whose command says `clang -c sensor.c` leaves a relative
            name in the SARIF. There is no base in the document to resolve it
-           against — SARIF would carry a uriBaseId and mind-the-ast writes none — so the
+           against — SARIF would carry a uriBaseId and envy-ast writes none — so the
            project root is the only anchor this window has. It is tried second,
            never first, so a genuine absolute path is never re-rooted; and where
            the guess is wrong the extract simply says the file is not there,
@@ -1597,7 +1597,7 @@ namespace mind_the_ast::ui
         }
 
         ImGui::SetItemTooltip(
-            "Puts a complete report on the clipboard. mind-the-ast reaches no "
+            "Puts a complete report on the clipboard. envy-ast reaches no "
             "network, so nothing is sent from here.");
 
         ImGui::SameLine(0.0f, 10.0f);
@@ -1900,7 +1900,7 @@ namespace mind_the_ast::ui
 
         std::string text;
 
-        text += "mind-the-ast — suspected defect in the analyser\n\n";
+        text += "envy-ast — suspected defect in the analyser\n\n";
         text += "Guideline: ";
         text += (guideline != nullptr) ? guideline->reference : std::string("(not catalogued)");
         text += "  [" + entry.rule_id + "]\n";
@@ -2422,4 +2422,4 @@ namespace mind_the_ast::ui
         ImGui::PopTextWrapPos();
     }
 
-} // namespace mind_the_ast::ui
+} // namespace envy_ast::ui

@@ -11,12 +11,12 @@
 
 #include <glaze/glaze.hpp>
 
-namespace mind_the_ast::ui
+namespace envy_ast::ui
 {
     namespace wire
     {
         /*
-         *   The parts of mind-the-ast-describe/1 this screen shows.
+         *   The parts of envy-ast-describe/1 this screen shows.
          *
          *   Named for the document rather than for the screen, and read leniently:
          *   a field the analyser adds later must not stop this window reading the
@@ -190,13 +190,13 @@ namespace mind_the_ast::ui
 
         if (!readable)
         {
-            return problem.empty() ? std::string("Nothing here mind-the-ast can read.") : problem;
+            return problem.empty() ? std::string("Nothing here envy-ast can read.") : problem;
         }
 
         if (units.total == 0U)
         {
             /* Worth saying plainly rather than as a zero. A project with sources but
-               none mind-the-ast reads is one this tool is the wrong instrument for, and the
+               none envy-ast reads is one this tool is the wrong instrument for, and the
                reader should hear that before a run, not after an empty report. */
             return (units.skipped == 0U)
                        ? std::string("No translation units.")
@@ -234,4 +234,4 @@ namespace mind_the_ast::ui
 
         return line;
     }
-} // namespace mind_the_ast::ui
+} // namespace envy_ast::ui

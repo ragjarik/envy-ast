@@ -16,7 +16,7 @@
 
 namespace fs = std::filesystem;
 
-namespace mind_the_ast
+namespace envy_ast
 {
     std::string installation_directory()
     {
@@ -67,4 +67,4 @@ namespace mind_the_ast
 
         return answer(std::string(), InstallOrigin::Missing);
     }
-} // namespace mind_the_ast
+} // namespace envy_ast

@@ -12,7 +12,7 @@
 #include "const_eval.hpp"
 #include "rule_visitor.hpp"
 
-namespace mind_the_ast
+namespace envy_ast
 {
     namespace detail
     {
@@ -700,4 +700,4 @@ namespace mind_the_ast
                    "is being tested rather than relying on it being read as a truth value.";
         }
     } // namespace detail
-} // namespace mind_the_ast
+} // namespace envy_ast

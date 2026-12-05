@@ -16,7 +16,7 @@
 #include <string>
 #include <string_view>
 
-namespace mind_the_ast
+namespace envy_ast
 {
     /**
      * @brief  The SHA-256 of a run of bytes.
@@ -32,4 +32,4 @@ namespace mind_the_ast
      * @return false when the file cannot be read, leaving @p hex empty.
      */
     bool sha256_hex_of_file(const std::string& path, std::string& hex);
-} // namespace mind_the_ast
+} // namespace envy_ast

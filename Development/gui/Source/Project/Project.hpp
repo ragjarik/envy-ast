@@ -23,7 +23,7 @@
 #include <string>
 #include <vector>
 
-namespace mind_the_ast::ui
+namespace envy_ast::ui
 {
     /** @brief What was dropped, or chosen from the dialog. */
     enum class IntakeKind
@@ -33,7 +33,7 @@ namespace mind_the_ast::ui
         Solution,        ///< A Visual Studio solution.
         VcxProject,      ///< A Visual Studio C/C++ project.
         CompileDatabase, ///< A compile_commands.json.
-        Unusable         ///< Something mind-the-ast cannot start from.
+        Unusable         ///< Something envy-ast cannot start from.
     };
 
     /** @brief One candidate found inside a folder. */
@@ -80,7 +80,7 @@ namespace mind_the_ast::ui
         static Intake Classify(const std::string& utf8_path);
 
         /**
-         * @brief Whether an intake is something mind-the-ast could be pointed at.
+         * @brief Whether an intake is something envy-ast could be pointed at.
          * @param intake The classification.
          * @return true when the CLI has something to start from.
          */
@@ -115,4 +115,4 @@ namespace mind_the_ast::ui
         /** @brief How many subdirectories the sweep will open before stopping. */
         static constexpr int kSweepDirectories = 256;
     };
-} // namespace mind_the_ast::ui
+} // namespace envy_ast::ui

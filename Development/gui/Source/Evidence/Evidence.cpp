@@ -30,10 +30,10 @@
 #include <system_error>
 #include <vector>
 
-namespace mind_the_ast::ui
+namespace envy_ast::ui
 {
     /*
-     *   The few fields of `mind-the-ast-evidence.json` the answer states, as they
+     *   The few fields of `envy-ast-evidence.json` the answer states, as they
      *   are on the wire; everything else in the document is skipped.
      *
      *   NOT inside an anonymous namespace, for the reason `Report.cpp` gives
@@ -293,8 +293,8 @@ namespace mind_the_ast::ui
         ImGui::TextDisabled(
             "The analyser runs this project again, configured as the run on screen was and "
             "reading the deviation records the project holds now, and writes the compliance "
-            "evidence beside its reports: mind-the-ast-evidence.pdf, the "
-            "document for signature, and mind-the-ast-evidence.json. It is a new run, not an "
+            "evidence beside its reports: envy-ast-evidence.pdf, the "
+            "document for signature, and envy-ast-evidence.json. It is a new run, not an "
             "export "
             "of this one — the page is reloaded from what it writes, so the figures on "
             "screen are the ones the document states.");
@@ -401,7 +401,7 @@ namespace mind_the_ast::ui
         ImGui::InputTextWithHint("##revision", "not stated", &typed.revision);
 
         /* The database the document digests is the one this window derived, in
-           its own `.mind-the-ast/ui/`, and it names this machine's paths — so the
+           its own `.envy-ast/ui/`, and it names this machine's paths — so the
            document identifies a file no pipeline has. */
         if (imports)
         {
@@ -410,10 +410,10 @@ namespace mind_the_ast::ui
             ImGui::PushStyleColor(ImGuiCol_Text, Palette::Color(Accent::Required, dark));
             ImGui::TextWrapped(
                 "%s was taken in as a Visual Studio file, so the compilation database this "
-                "document identifies is one this window generated, in .mind-the-ast/ui/. A "
+                "document identifies is one this window generated, in .envy-ast/ui/. A "
                 "pipeline "
                 "reproduces the document only from a compilation database written by "
-                "'mind-the-ast import' and committed with the project.",
+                "'envy-ast import' and committed with the project.",
                 subject.c_str());
             ImGui::PopStyleColor();
             ImGui::PopTextWrapPos();
@@ -1114,4 +1114,4 @@ namespace mind_the_ast::ui
 
         ImGui::EndPopup();
     }
-} // namespace mind_the_ast::ui
+} // namespace envy_ast::ui

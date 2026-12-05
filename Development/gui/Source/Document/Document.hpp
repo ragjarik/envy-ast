@@ -24,7 +24,7 @@
 
 #include <string>
 
-namespace mind_the_ast::ui
+namespace envy_ast::ui
 {
     /*
      *   How this window spells the things a compliance document carries.
@@ -122,4 +122,4 @@ namespace mind_the_ast::ui
          */
         static std::string Relative(const std::string& root, const std::string& path);
     };
-} // namespace mind_the_ast::ui
+} // namespace envy_ast::ui

@@ -24,7 +24,7 @@
 #include <rules/rules.hpp>
 #include <violation/violation.hpp>
 
-namespace mind_the_ast
+namespace envy_ast
 {
     /*
      *   A header a translation unit read, and what it held when it was read.
@@ -90,11 +90,11 @@ namespace mind_the_ast
     public:
         /**
          * @brief Open the cache for one run.
-         * @param mind_the_ast_dir      The project's .mind-the-ast directory.
+         * @param envy_ast_dir      The project's .envy-ast directory.
          * @param run_fingerprint What is common to every unit of this run — see
          *                        fingerprint_of_run().
          */
-        void open(const std::string& mind_the_ast_dir, const std::string& run_fingerprint);
+        void open(const std::string& envy_ast_dir, const std::string& run_fingerprint);
 
         /**
          * @brief Whether entries will actually be looked up and written.
@@ -168,4 +168,4 @@ namespace mind_the_ast
      */
     std::string fingerprint_of_run(const Catalog& catalog, const std::string& boolean_type,
                                    bool unused_header_macros);
-} // namespace mind_the_ast
+} // namespace envy_ast

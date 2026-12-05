@@ -25,7 +25,7 @@
 #include <filesystem>
 #include <string>
 
-namespace mind_the_ast::ui
+namespace envy_ast::ui
 {
     namespace
     {
@@ -326,4 +326,4 @@ namespace mind_the_ast::ui
 
         return forward_slashed(near);
     }
-} // namespace mind_the_ast::ui
+} // namespace envy_ast::ui

@@ -26,7 +26,7 @@
 #include <algorithm>
 #include <cstdio>
 
-namespace mind_the_ast::ui
+namespace envy_ast::ui
 {
     namespace
     {
@@ -53,7 +53,7 @@ namespace mind_the_ast::ui
          *
          *   Only MISRA is carried, and the other one is named because a reader
          *   asking about it should find the answer here. They are product
-         *   facts — what mind-the-ast checks — rather than anything read out of a
+         *   facts — what envy-ast checks — rather than anything read out of a
          *   catalog, and they are the same facts `Docs/Rules/`
          *   records.
          */
@@ -762,4 +762,4 @@ namespace mind_the_ast::ui
 
         return accepted;
     }
-} // namespace mind_the_ast::ui
+} // namespace envy_ast::ui

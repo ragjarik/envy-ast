@@ -9,8 +9,8 @@
 
 /* The second copy, written apart from the first: no unit includes both, which would
    not compile, so only the whole program sees the pair. Each body differs. */
-#ifndef MIND_THE_AST_NC_CPP_ODR_INLINE_BODIES_TWO_H
-#define MIND_THE_AST_NC_CPP_ODR_INLINE_BODIES_TWO_H
+#ifndef ENVY_AST_NC_CPP_ODR_INLINE_BODIES_TWO_H
+#define ENVY_AST_NC_CPP_ODR_INLINE_BODIES_TWO_H
 
 #include <cstdint>
 
@@ -43,4 +43,4 @@ namespace corpus
     std::int32_t use_two();
 } // namespace corpus
 
-#endif /* MIND_THE_AST_NC_CPP_ODR_INLINE_BODIES_TWO_H */
+#endif /* ENVY_AST_NC_CPP_ODR_INLINE_BODIES_TWO_H */

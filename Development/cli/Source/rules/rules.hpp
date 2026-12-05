@@ -35,7 +35,7 @@ namespace clang
     class Preprocessor;
 } // namespace clang
 
-namespace mind_the_ast
+namespace envy_ast
 {
     /*
      *   What the preprocessor layer saw, for the rules the AST layer cannot answer
@@ -853,4 +853,4 @@ namespace mind_the_ast
      */
     void run_system_rules(const SymbolFacts& facts, const UsageFacts& usage,
                           const Catalog& catalog, Violations& out);
-} // namespace mind_the_ast
+} // namespace envy_ast

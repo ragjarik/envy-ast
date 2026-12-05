@@ -22,7 +22,7 @@
 #include <string>
 #include <vector>
 
-namespace mind_the_ast::ui
+namespace envy_ast::ui
 {
     /*
      *   One run of characters within a line, and what it is.
@@ -159,4 +159,4 @@ namespace mind_the_ast::ui
         uint32_t                focus  = 0U; ///< The 1-based line it is on.
         uint32_t                digits = 1U; ///< Width of the widest line number.
     };
-} // namespace mind_the_ast::ui
+} // namespace envy_ast::ui

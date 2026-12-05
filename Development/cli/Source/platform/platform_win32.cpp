@@ -26,7 +26,7 @@
 #define NOMINMAX
 #include <windows.h>
 
-namespace mind_the_ast
+namespace envy_ast
 {
     std::filesystem::path executable_path()
     {
@@ -186,4 +186,4 @@ namespace mind_the_ast
             static_cast<void>(_setmode(descriptor, _O_TEXT));
         }
     }
-} // namespace mind_the_ast
+} // namespace envy_ast

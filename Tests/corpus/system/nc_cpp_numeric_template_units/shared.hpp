@@ -15,8 +15,8 @@
    review's amendment 6). The narrowing return is reported once, though one unit narrows
    a signed value and the other an unsigned one; each operand of the sum once, though one
    unit promotes a uint8_t and the other a uint16_t. */
-#ifndef MIND_THE_AST_NC_CPP_NUMERIC_TEMPLATE_UNITS_SHARED_H
-#define MIND_THE_AST_NC_CPP_NUMERIC_TEMPLATE_UNITS_SHARED_H
+#ifndef ENVY_AST_NC_CPP_NUMERIC_TEMPLATE_UNITS_SHARED_H
+#define ENVY_AST_NC_CPP_NUMERIC_TEMPLATE_UNITS_SHARED_H
 
 #include <cstdint>
 

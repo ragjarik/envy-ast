@@ -15,7 +15,7 @@
 #include "const_eval.hpp"
 #include "rule_visitor.hpp"
 
-namespace mind_the_ast
+namespace envy_ast
 {
     namespace detail
     {
@@ -81,7 +81,7 @@ namespace mind_the_ast
         // turned out to be wrong.** Implicit int is a hard error in C99 and later, and the
         // register recorded that and stopped there. Clang *recovers*: it builds the
         // declaration with the int the language would have supplied and carries on, and
-        // mind-the-ast already analyses a unit whose parse reported errors. So the declaration
+        // envy-ast already analyses a unit whose parse reported errors. So the declaration
         // is in the tree — what distinguishes it is that **nothing was written where the
         // type goes**, which is exactly what the record of the written type says.
         //
@@ -2658,4 +2658,4 @@ namespace mind_the_ast
             return finder.found;
         }
     } // namespace detail
-} // namespace mind_the_ast
+} // namespace envy_ast

@@ -25,7 +25,7 @@
 #include <string>
 #include <vector>
 
-namespace mind_the_ast::ui
+namespace envy_ast::ui
 {
     /*
      *   What a run is judged against.
@@ -54,7 +54,7 @@ namespace mind_the_ast::ui
     public: // Opening
         /**
          * @brief Open the window on a project.
-         * @param analyser_dir Where `mind-the-ast.exe` is, for finding the shipped plans.
+         * @param analyser_dir Where `envy-ast.exe` is, for finding the shipped plans.
          * @param project_root The project root, as UTF-8; may be empty.
          */
         void Open(const std::filesystem::path& analyser_dir, const std::string& project_root);
@@ -65,7 +65,7 @@ namespace mind_the_ast::ui
          * For a root decided after the window opened: what is selected and
          * whether the window is up are left as they are, only the list changes.
          *
-         * @param analyser_dir Where `mind-the-ast.exe` is, for finding the shipped plans.
+         * @param analyser_dir Where `envy-ast.exe` is, for finding the shipped plans.
          * @param project_root The project root, as UTF-8; may be empty.
          */
         void Retarget(const std::filesystem::path& analyser_dir,
@@ -172,4 +172,4 @@ namespace mind_the_ast::ui
 
         float natural = 0.0f; ///< The height its columns asked for, last drawn.
     };
-} // namespace mind_the_ast::ui
+} // namespace envy_ast::ui

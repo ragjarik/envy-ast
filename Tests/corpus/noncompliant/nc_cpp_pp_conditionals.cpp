@@ -16,16 +16,16 @@
  * like a directive inside a macro argument are undefined behaviour (19.3.5).
  */
 #include <cstdint>
-#define MIND_THE_AST_FEATURE_ENABLED 1
+#define ENVY_AST_FEATURE_ENABLED 1
 #define SELECT(a, b) ((a) + (b))         //@ R436
 
 namespace corpus
 {
-#if MIND_THE_AST_FEATURE_ENABLD                   //@ R441
+#if ENVY_AST_FEATURE_ENABLD                   //@ R441
 std::int32_t misspelled();
 #endif
 
-#if MIND_THE_AST_FEATURE_ENABLED && MIND_THE_AST_MISSING_LIMIT      //@ R441
+#if ENVY_AST_FEATURE_ENABLED && ENVY_AST_MISSING_LIMIT      //@ R441
 std::int32_t partly_known();
 #endif
 
@@ -33,10 +33,10 @@ std::int32_t pick()
 {
     std::int32_t x = 0;
 
-#ifndef MIND_THE_AST_FEATURE_ENABLED
+#ifndef ENVY_AST_FEATURE_ENABLED
     x = 1;
 #else1                                      //@ R435
-    x = MIND_THE_AST_FEATURE_ENABLED;
+    x = ENVY_AST_FEATURE_ENABLED;
 #endif
 
     return x;
@@ -45,7 +45,7 @@ std::int32_t pick()
 std::int32_t choose()
 {
     return SELECT(1,
-#if MIND_THE_AST_FEATURE_ENABLED                  //@ R449
+#if ENVY_AST_FEATURE_ENABLED                  //@ R449
                   32
 #else
                   16

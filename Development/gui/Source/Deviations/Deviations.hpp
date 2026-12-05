@@ -23,7 +23,7 @@
 #include <string>
 #include <vector>
 
-namespace mind_the_ast::ui
+namespace envy_ast::ui
 {
     /*
      *   One deviation record, in the shape the analyser reads.
@@ -214,8 +214,8 @@ namespace mind_the_ast::ui
          */
         static std::filesystem::path FileIn(const std::filesystem::path& project_root);
 
-        /** @brief The file name, beside `mind-the-ast-profile.json` and named to match. */
-        static constexpr const char* kFileName = "mind-the-ast-deviations.json";
+        /** @brief The file name, beside `envy-ast-profile.json` and named to match. */
+        static constexpr const char* kFileName = "envy-ast-deviations.json";
 
     private: // Writing
         /**
@@ -270,4 +270,4 @@ namespace mind_the_ast::ui
         std::vector<Recategorized> moved;   ///< Its re-categorizations, carried untouched.
         std::vector<Record>        records; ///< What it holds.
     };
-} // namespace mind_the_ast::ui
+} // namespace envy_ast::ui

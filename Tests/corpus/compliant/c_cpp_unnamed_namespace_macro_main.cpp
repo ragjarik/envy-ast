@@ -19,7 +19,7 @@
 
 #include <cstdint>
 
-MIND_THE_AST_CORPUS_LOCAL_BLOCK
+ENVY_AST_CORPUS_LOCAL_BLOCK
 
 namespace corpus_macro_main
 {

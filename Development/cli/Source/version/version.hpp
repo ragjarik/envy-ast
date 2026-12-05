@@ -16,7 +16,7 @@
 
 #include <string>
 
-namespace mind_the_ast
+namespace envy_ast
 {
     namespace version
     {
@@ -27,7 +27,7 @@ namespace mind_the_ast
         std::string product();
 
         /**
-         * @brief  The version of this build of mind-the-ast.
+         * @brief  The version of this build of envy-ast.
          * @return The project version, as CMake's project() states it.
          */
         std::string tool();
@@ -64,4 +64,4 @@ namespace mind_the_ast
          */
         std::string compiler();
     } // namespace version
-} // namespace mind_the_ast
+} // namespace envy_ast

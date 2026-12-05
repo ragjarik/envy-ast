@@ -25,7 +25,7 @@
 
 namespace fs = std::filesystem;
 
-namespace mind_the_ast
+namespace envy_ast
 {
     // Named rather than anonymous: glaze reflects only a type with linkage.
     namespace pathcheck_in
@@ -65,7 +65,7 @@ namespace mind_the_ast
         // name included, now stops the run before this is printed
         // (refuse_unreadable_installation), so the path it is printed from is plain.
         constexpr const char* legacy_only =
-            "warning: this Windows does not run mind-the-ast in UTF-8, which it does from Windows "
+            "warning: this Windows does not run envy-ast in UTF-8, which it does from Windows "
             "10\n"
             "         version 1903; a path or a value that is not ASCII -- an argument, the\n"
             "         working directory or a path in the compilation database -- may be read\n"
@@ -290,7 +290,7 @@ namespace mind_the_ast
          *   page cannot spell the name. Whether this code page could spell it does
          *   not matter: on code page 1251 a Cyrillic directory converts, and the
          *   bytes it converts to are still not UTF-8, which every narrow string in
-         *   mind-the-ast is read as -- measured, Clang handed the resource directory in
+         *   envy-ast is read as -- measured, Clang handed the resource directory in
          *   those bytes could not open it and parsed against the host's headers, a
          *   run that ends with findings and no error. A space alone is ASCII, and is
          *   read on every code page.
@@ -312,21 +312,21 @@ namespace mind_the_ast
             // directory above the installation -- a user's own, named in Cyrillic --
             // and not the installation directory's or the executable's own name.
             append_wrapped(text,
-                           "mind-the-ast cannot run from where it is installed: the path of its "
+                           "envy-ast cannot run from where it is installed: the path of its "
                            "executable holds a character outside ASCII:",
                            error_opening, error_indent);
 
             text += path_indent + ascii_spelling(executable) + "\n";
 
             append_wrapped(text,
-                           "This Windows does not run mind-the-ast in UTF-8, which it does from "
+                           "This Windows does not run envy-ast in UTF-8, which it does from "
                            "Windows 10 version 1903, so a character outside ASCII in that path "
                            "-- the executable's file name or a directory above it -- cannot be "
                            "read, and no command can run.",
                            error_indent, error_indent);
 
             append_wrapped(text,
-                           "install mind-the-ast under a path of ASCII characters, its file name "
+                           "install envy-ast under a path of ASCII characters, its file name "
                            "included, or run it on Windows 10 version 1903 or later. Each "
                            "character outside ASCII is written above as its code point, "
                            "<U+XXXX>.",
@@ -545,20 +545,20 @@ namespace mind_the_ast
 
         if (utf8_process)
         {
-            prose += "mind-the-ast reads such a name correctly; " + other_tools;
+            prose += "envy-ast reads such a name correctly; " + other_tools;
         }
         else if (outside_ascii)
         {
-            prose += "This Windows does not run mind-the-ast in UTF-8, which it does from Windows 10 "
-                     "version 1903, so a name outside ASCII will fail here. mind-the-ast reads a "
+            prose += "This Windows does not run envy-ast in UTF-8, which it does from Windows 10 "
+                     "version 1903, so a name outside ASCII will fail here. envy-ast reads a "
                      "space correctly; " +
                      other_tools;
         }
         else
         {
             prose +=
-                "mind-the-ast reads such a name correctly; " + other_tools +
-                " This Windows does not run mind-the-ast in UTF-8, which it does from Windows 10 "
+                "envy-ast reads such a name correctly; " + other_tools +
+                " This Windows does not run envy-ast in UTF-8, which it does from Windows 10 "
                 "version 1903, so a name outside ASCII anywhere else -- an argument, the "
                 "working directory or a path in the compilation database -- may be read "
                 "wrongly or stop the run.";
@@ -575,4 +575,4 @@ namespace mind_the_ast
     {
         return flagged.size();
     }
-} // namespace mind_the_ast
+} // namespace envy_ast

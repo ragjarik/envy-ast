@@ -15,8 +15,8 @@
    instantiation is the compiler's rather than a definition anyone wrote; a template's
    pattern is the same in both units. Nothing here is a second definition of
    anything. */
-#ifndef MIND_THE_AST_C_CPP_ODR_UNITS_TEMPLATE_SHARED_H
-#define MIND_THE_AST_C_CPP_ODR_UNITS_TEMPLATE_SHARED_H
+#ifndef ENVY_AST_C_CPP_ODR_UNITS_TEMPLATE_SHARED_H
+#define ENVY_AST_C_CPP_ODR_UNITS_TEMPLATE_SHARED_H
 
 #include <cstdint>
 
@@ -49,4 +49,4 @@ namespace corpus
     std::int64_t use_two();
 } // namespace corpus
 
-#endif /* MIND_THE_AST_C_CPP_ODR_UNITS_TEMPLATE_SHARED_H */
+#endif /* ENVY_AST_C_CPP_ODR_UNITS_TEMPLATE_SHARED_H */

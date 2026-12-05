@@ -3,7 +3,7 @@
 * © Iaroslav Zaikin, 2026
 *
 * Name: pdf.hpp
-* Description: mind-the-ast's own PDF writer: pages of drawing operators, embedded
+* Description: envy-ast's own PDF writer: pages of drawing operators, embedded
 *              subset fonts, outlines and internal links, written as PDF/A-2b.
 ********************************************************************************
 */
@@ -22,7 +22,7 @@
 #include <date/date.hpp>
 #include <truetype/truetype.hpp>
 
-namespace mind_the_ast::pdf
+namespace envy_ast::pdf
 {
     /*
      *   A length in thousandths of a point. Integer on purpose: see the banner.
@@ -320,4 +320,4 @@ namespace mind_the_ast::pdf
      * @return Its shortest exact decimal spelling.
      */
     std::string number(int64_t thousandths);
-} // namespace mind_the_ast::pdf
+} // namespace envy_ast::pdf

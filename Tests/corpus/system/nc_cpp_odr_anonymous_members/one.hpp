@@ -16,8 +16,8 @@
    the unnamed enumeration of Level another enumerator -- which the review of the batch
    added, the enumerators having been left out when the place was taken out of the
    spelling. Each is reported with the repetition (R332). */
-#ifndef MIND_THE_AST_NC_CPP_ODR_ANONYMOUS_MEMBERS_ONE_H
-#define MIND_THE_AST_NC_CPP_ODR_ANONYMOUS_MEMBERS_ONE_H
+#ifndef ENVY_AST_NC_CPP_ODR_ANONYMOUS_MEMBERS_ONE_H
+#define ENVY_AST_NC_CPP_ODR_ANONYMOUS_MEMBERS_ONE_H
 
 #include <cstdint>
 
@@ -64,4 +64,4 @@ namespace corpus
     std::int32_t use_two();
 } // namespace corpus
 
-#endif /* MIND_THE_AST_NC_CPP_ODR_ANONYMOUS_MEMBERS_ONE_H */
+#endif /* ENVY_AST_NC_CPP_ODR_ANONYMOUS_MEMBERS_ONE_H */

@@ -10,7 +10,7 @@
 #include "const_eval.hpp"
 #include "rule_visitor.hpp"
 
-namespace mind_the_ast
+namespace envy_ast
 {
     namespace detail
     {
@@ -301,7 +301,7 @@ namespace mind_the_ast
         // the premise was wrong.** Calling an undeclared function is a hard error in C99
         // and later, and the register recorded that and stopped. But Clang *recovers*: it
         // builds the declaration the language would have invented, marks it implicit, and
-        // carries on producing a tree — and mind-the-ast already analyses a unit whose parse
+        // carries on producing a tree — and envy-ast already analyses a unit whose parse
         // reported errors. So the construct is in the tree after all, reachable from the
         // reference that caused it.
         //
@@ -1417,4 +1417,4 @@ namespace mind_the_ast
                    "be used.";
         }
     } // namespace detail
-} // namespace mind_the_ast
+} // namespace envy_ast

@@ -20,7 +20,7 @@
 #include <string_view>
 #include <vector>
 
-namespace mind_the_ast
+namespace envy_ast
 {
     /*
      *   What a name holds that another tool may misread.
@@ -59,7 +59,7 @@ namespace mind_the_ast
 
     /**
      * @brief  Whether the run must stop before it reads anything, because the path
-     *         mind-the-ast is installed at cannot be read; if so, say why.
+     *         envy-ast is installed at cannot be read; if so, say why.
      * @param  out          Where: stderr, so that stdout stays empty.
      * @param  executable   The running executable's path, file name included, as the
      *                      system spells it; empty when the system would not say.
@@ -174,4 +174,4 @@ namespace mind_the_ast
         std::vector<std::string>                     excludes; // what the run excludes
         bool                                         done = false; // printed, or none was owed
     };
-} // namespace mind_the_ast
+} // namespace envy_ast

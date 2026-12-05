@@ -50,7 +50,7 @@ static int32_t work(int32_t input)
     extern int32_t g_elsewhere;   //@ R088
     static int32_t s_pinned __attribute__((used));   //@ R202
     static int32_t s_retained __attribute__((used, retain));   //@ R202 R202
-    static int32_t s_placed __attribute__((section(".mind_the_ast_keep")));   //@ R202
+    static int32_t s_placed __attribute__((section(".envy_ast_keep")));   //@ R202
     VENDOR_DECLARE_SCRATCH();
 
     written = input;

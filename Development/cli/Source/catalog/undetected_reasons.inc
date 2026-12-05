@@ -3,8 +3,8 @@
 * © Iaroslav Zaikin, 2026
 *
 * Name: undetected_reasons.inc
-* Description: Why each catalogued guideline mind-the-ast has no detector for is not
-*              checked. Hand-written, in mind-the-ast's own words.
+* Description: Why each catalogued guideline envy-ast has no detector for is not
+*              checked. Hand-written, in envy-ast's own words.
 *
 * Comment: One row per catalogued guideline that detected_rules.inc does not
 *          list, sorted by ID: { id, class, reason }.
@@ -22,7 +22,7 @@
     { "R170", NotCheckedClass::Unreachable,
       "No detector. On the Microsoft C runtime <tgmath.h> does not compile, so no unit including it is analysed there; on a target where it compiles, this guideline is not checked. Rule 21.11 reports any inclusion of that header." },
     { "R203", NotCheckedClass::Declined,
-      "Declined: mind-the-ast is an analyser, not a compiler. Whether the build succeeds is the compiler's report, and repeating it adds nothing." },
+      "Declined: envy-ast is an analyser, not a compiler. Whether the build succeeds is the compiler's report, and repeating it adds nothing." },
     { "R205", NotCheckedClass::Declined,
       "Declined: telling code from prose inside a comment is a heuristic, and a detector would trade real findings for false ones." },
     { "R206", NotCheckedClass::Declined,

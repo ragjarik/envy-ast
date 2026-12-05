@@ -8,7 +8,7 @@
 */
 
 /*
- * R342 compliant — MISRA C++:2023 Rule 6.8.2, an address moved by an amount mind-the-ast cannot
+ * R342 compliant — MISRA C++:2023 Rule 6.8.2, an address moved by an amount envy-ast cannot
  * compute where the address is not the frame's: a pointer parameter, a static array, a
  * static local array, a local pointer variable's value, a member array of the object a
  * member function is called on, an array a pointer parameter reaches, a reference to the

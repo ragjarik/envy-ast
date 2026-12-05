@@ -27,16 +27,16 @@
 #include <cstdint>
 #include <system_error>
 
-namespace mind_the_ast::ui
+namespace envy_ast::ui
 {
     namespace
     {
-        /** @brief The compilation database mind-the-ast reads, by name. */
+        /** @brief The compilation database envy-ast reads, by name. */
         constexpr const char* kDatabaseName = "compile_commands.json";
 
         /** @brief Directories a sweep does not open, whatever they contain. */
         const char* const kSkipped[] = {
-            ".git", ".svn",  ".hg", ".vs", ".vscode", ".idea", ".mind-the-ast", "node_modules",
+            ".git", ".svn",  ".hg", ".vs", ".vscode", ".idea", ".envy-ast", "node_modules",
             "out",  "build", "bin", "obj", "x64",     "Debug", "Release"
         };
 
@@ -179,7 +179,7 @@ namespace mind_the_ast::ui
         }
 
         /**
-         * @brief Sweep a folder for the things mind-the-ast can start from.
+         * @brief Sweep a folder for the things envy-ast can start from.
          * @param intake The result being built; `root` must already be set.
          */
         void sweep(Intake& intake)
@@ -222,7 +222,7 @@ namespace mind_the_ast::ui
         std::error_code error;
 
         /* Absolute from here on. A drop always arrives absolute, but a path on
-           the command line (`mind-the-ast-ui proj --run`) is relative to this
+           the command line (`envy-ast-ui proj --run`) is relative to this
            window's working directory — and the analyser is started in the
            project root, not there, so every path this window hands it
            afterwards (`--deviations=`, `--out=`) would name a directory inside
@@ -258,7 +258,7 @@ namespace mind_the_ast::ui
             {
                 intake.problem =
                     "No compile_commands.json, .sln or .vcxproj in this folder or "
-                    "one level below it. mind-the-ast can still be pointed at the sources "
+                    "one level below it. envy-ast can still be pointed at the sources "
                     "directly, but it will have to be told the compile flags.";
             }
 
@@ -289,13 +289,13 @@ namespace mind_the_ast::ui
         }
 
         intake.kind    = IntakeKind::Unusable;
-        intake.problem = "mind-the-ast starts from a folder, a .sln, a .vcxproj or a "
+        intake.problem = "envy-ast starts from a folder, a .sln, a .vcxproj or a "
                          "compile_commands.json. That is a " +
                          Platform::ToUtf8(intake.root.extension()) + " file.";
 
         if (intake.root.extension().empty())
         {
-            intake.problem = "mind-the-ast starts from a folder, a .sln, a .vcxproj or a "
+            intake.problem = "envy-ast starts from a folder, a .sln, a .vcxproj or a "
                              "compile_commands.json. That file is none of them.";
         }
 
@@ -382,4 +382,4 @@ namespace mind_the_ast::ui
 
         return non_ascii ? "a character outside ASCII" : std::string();
     }
-} // namespace mind_the_ast::ui
+} // namespace envy_ast::ui

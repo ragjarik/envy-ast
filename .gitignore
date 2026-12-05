@@ -1,5 +1,5 @@
 ################################################################################
-# mind-the-ast .gitignore
+# envy-ast .gitignore
 #
 # The first two entries are legal and size constraints, not tidiness:
 #   Development/third_party/ : the vendored dependencies, unpacked from
@@ -27,7 +27,7 @@
 /Tests/Stages/
 
 # --- Project state directory (internal, per project) ---------------------------
-.mind-the-ast/
+.envy-ast/
 
 # --- Keys, backstop only --------------------------------------------------------
 *.key

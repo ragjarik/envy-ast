@@ -20,7 +20,7 @@
 
 namespace fs = std::filesystem;
 
-namespace mind_the_ast::layout
+namespace envy_ast::layout
 {
     namespace
     {
@@ -264,7 +264,7 @@ namespace mind_the_ast::layout
         switch (role)
         {
         case FaceRole::Title:
-            // Bricolage has no Cyrillic and fills no gap: it sets mind-the-ast's own
+            // Bricolage has no Cyrillic and fills no gap: it sets envy-ast's own
             // English titles and nothing else.
             return { FaceRole::Title };
         case FaceRole::Body:
@@ -423,7 +423,7 @@ namespace mind_the_ast::layout
                 {
                     if (span.origin == Origin::Own)
                     {
-                        problem = "mind-the-ast's own text for " + field + " is not UTF-8";
+                        problem = "envy-ast's own text for " + field + " is not UTF-8";
                         return false;
                     }
 
@@ -446,7 +446,7 @@ namespace mind_the_ast::layout
                 {
                     if (span.origin == Origin::Own)
                     {
-                        problem = "mind-the-ast's own text for " + field + " needs U+" +
+                        problem = "envy-ast's own text for " + field + " needs U+" +
                                   hex_digits(code_point, (code_point > 0xFFFFU) ? 6U : 4U) +
                                   ", which no font of its role carries";
                         return false;
@@ -1001,7 +1001,7 @@ namespace mind_the_ast::layout
         {
             run = &registry[i];
 
-            /* MIND_THE_AST'S OWN WORDING IS NEVER CUT SHORT. place() ends any run that
+            /* ENVY_AST'S OWN WORDING IS NEVER CUT SHORT. place() ends any run that
                does not fit in an ellipsis, which is right for a customer's text
                and a defect in ours: the verdict sentence carries the exit code
                last, so an incomplete run with a long list of reasons would lose
@@ -1010,7 +1010,7 @@ namespace mind_the_ast::layout
             if (run->own && run->truncated)
             {
                 problem = "on page " + std::to_string(run->page + 1U) + ", the text of " +
-                          run->field + " is mind-the-ast's own wording and does not fit: '" +
+                          run->field + " is envy-ast's own wording and does not fit: '" +
                           run->text + "'";
                 return false;
             }
@@ -1050,4 +1050,4 @@ namespace mind_the_ast::layout
         return true;
     }
 
-} // namespace mind_the_ast::layout
+} // namespace envy_ast::layout

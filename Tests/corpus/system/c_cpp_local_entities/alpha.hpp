@@ -28,8 +28,8 @@
  * fixture and leaves the real defect exactly where it was. Only
  * getFormalLinkage() folds VisibleNone to None, and only this shape can tell.
  */
-#ifndef MIND_THE_AST_C_CPP_LOCAL_ENTITIES_ALPHA_H
-#define MIND_THE_AST_C_CPP_LOCAL_ENTITIES_ALPHA_H
+#ifndef ENVY_AST_C_CPP_LOCAL_ENTITIES_ALPHA_H
+#define ENVY_AST_C_CPP_LOCAL_ENTITIES_ALPHA_H
 
 #include <cstdint>
 
@@ -53,4 +53,4 @@ namespace corpus
     }
 } // namespace corpus
 
-#endif /* MIND_THE_AST_C_CPP_LOCAL_ENTITIES_ALPHA_H */
+#endif /* ENVY_AST_C_CPP_LOCAL_ENTITIES_ALPHA_H */

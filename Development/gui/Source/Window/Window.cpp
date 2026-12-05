@@ -9,7 +9,7 @@
 * Change history:
 * Date        | Author             | Change
 * 07.09.2026    Zaikin I.            Draft
-* 17.09.2026    Zaikin I.            MIND_THE_AST_UI_SCALE, so the interface can be
+* 17.09.2026    Zaikin I.            ENVY_AST_UI_SCALE, so the interface can be
 *                                    photographed at a size the screen cannot
 *                                    otherwise give it
 * 29.11.2026    Zaikin I.            Opens at its content's height; a caret in both themes
@@ -47,7 +47,7 @@
 #undef IsMaximized            /* winuser.h macro collides with Window::IsMaximized() */
 #undef IsMinimized
 
-namespace mind_the_ast::ui
+namespace envy_ast::ui
 {
     namespace
     {
@@ -544,7 +544,7 @@ namespace mind_the_ast::ui
          * @param lparam Message lparam.
          * @return The message result.
          */
-        LRESULT CALLBACK mind_the_ast_wnd_proc(HWND hwnd, UINT msg, WPARAM wparam,
+        LRESULT CALLBACK envy_ast_wnd_proc(HWND hwnd, UINT msg, WPARAM wparam,
                                                LPARAM lparam)
         {
             switch (msg)
@@ -664,7 +664,7 @@ namespace mind_the_ast::ui
             }
 
             g_glfwWndProc = reinterpret_cast<WNDPROC>(SetWindowLongPtrW(
-                hwnd, GWLP_WNDPROC, reinterpret_cast<LONG_PTR>(mind_the_ast_wnd_proc)));
+                hwnd, GWLP_WNDPROC, reinterpret_cast<LONG_PTR>(envy_ast_wnd_proc)));
 
             /* A 1px frame extension keeps the DWM drop shadow and rounded corners. */
             const MARGINS margins = { 0, 0, 0, 1 };
@@ -1364,8 +1364,8 @@ namespace mind_the_ast::ui
             return;
         }
 
-        /* MIND_THE_AST_UI_SCALE=<factor> overrides what the monitor reports, in the
-           same family as MIND_THE_AST_UI_PROBE and answering the same kind of
+        /* ENVY_AST_UI_SCALE=<factor> overrides what the monitor reports, in the
+           same family as ENVY_AST_UI_PROBE and answering the same kind of
            question from outside the process. A capture cannot be made larger
            than the screen -- Windows caps a window's track size to the primary
            monitor, measured -- so the only way to photograph this interface at
@@ -1383,7 +1383,7 @@ namespace mind_the_ast::ui
         {
             override_read = true;
 
-            const std::string asked = Platform::Environment("MIND_THE_AST_UI_SCALE");
+            const std::string asked = Platform::Environment("ENVY_AST_UI_SCALE");
 
             if (!asked.empty())
             {
@@ -1848,4 +1848,4 @@ namespace mind_the_ast::ui
             g_clear[3] = 1.0f;
         }
     }
-} // namespace mind_the_ast::ui
+} // namespace envy_ast::ui

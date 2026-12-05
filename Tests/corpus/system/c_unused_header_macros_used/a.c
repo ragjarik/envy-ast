@@ -8,7 +8,7 @@
 */
 
 /* R055 (2.5) compliant, asked of the program's headers -- the directive below asks for
-   it, as 'mind-the-ast analyse --unused-header-macros' does.
+   it, as 'envy-ast analyse --unused-header-macros' does.
 
    Every macro cfg.h, other.h and the vendor header define is used somewhere in the
    program, in each of the senses the rule counts and matched by name across the units:

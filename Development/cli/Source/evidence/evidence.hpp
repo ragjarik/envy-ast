@@ -5,7 +5,7 @@
 * Name: evidence.hpp
 * Description: The compliance evidence model — every figure the evidence report
 *              states, computed once and verified before anything is written —
-*              and its machine rendering, mind-the-ast-evidence.json.
+*              and its machine rendering, envy-ast-evidence.json.
 ********************************************************************************
 */
 
@@ -24,13 +24,13 @@
 #include <report/report.hpp>
 #include <violation/violation.hpp>
 
-namespace mind_the_ast
+namespace envy_ast
 {
     /*
      *   One file the evidence rests on, before it is named for the document.
      *
      *   `path` is how the run reached it; the evidence names it relative to the
-     *   working directory, and a plan shipped with mind-the-ast by `shipped:<name>`
+     *   working directory, and a plan shipped with envy-ast by `shipped:<name>`
      *   rather than by where it is installed.
      */
     struct InputFile
@@ -66,7 +66,7 @@ namespace mind_the_ast
 
     /*
      *   A guideline the run checked, and gives a level, over only part of what it
-     *   covers -- in mind-the-ast's own words, as the evidence states it.
+     *   covers -- in envy-ast's own words, as the evidence states it.
      *
      *   Not a withheld guideline: that is Not checked (withheld_in_part, below). This
      *   one stands at its level, and the evidence says what the level is a statement
@@ -193,7 +193,7 @@ namespace mind_the_ast
         GuidelineLevel  level       = GuidelineLevel::Compliant;
         NotCheckedCause not_checked = NotCheckedCause::None;
         std::string     reason_class; // for an undetected guideline
-        std::string     reason;       // mind-the-ast's words, for an undetected guideline, one
+        std::string     reason;       // envy-ast's words, for an undetected guideline, one
                                       // withheld only in part, or one checked only in part
 
         // Withheld only in part: its findings are those of the part the run answered,
@@ -577,7 +577,7 @@ namespace mind_the_ast
     std::tuple<int32_t, std::vector<uint32_t>> guideline_sort_key(const std::string& guideline);
 
     /**
-     * @brief  Whether a document the evidence names is one mind-the-ast ships.
+     * @brief  Whether a document the evidence names is one envy-ast ships.
      * @param  document A relative path, or shipped:<name>.
      * @return true for shipped:<name>.
      */
@@ -605,7 +605,7 @@ namespace mind_the_ast
     /**
      * @brief  Add the SARIF's digest and derive the document ID.
      * @param  evidence     The model, as build_evidence left it.
-     * @param  sarif_digest SHA-256 of the mind-the-ast.sarif the run wrote.
+     * @param  sarif_digest SHA-256 of the envy-ast.sarif the run wrote.
      *
      * The ID is `CE-` and the first twelve hexadecimal digits, upper case, of a
      * SHA-256 over one "role<TAB>name<TAB>sha256<LF>" line per digest, in E.2
@@ -615,7 +615,7 @@ namespace mind_the_ast
     void finalize_evidence(ComplianceEvidence& evidence, const std::string& sarif_digest);
 
     /**
-     * @brief  The model as mind-the-ast-evidence.json, schema `mind-the-ast-evidence/1` first.
+     * @brief  The model as envy-ast-evidence.json, schema `envy-ast-evidence/1` first.
      * @param  evidence The finalized model.
      * @return The document, or an empty string when it could not be serialised.
      */
@@ -627,4 +627,4 @@ namespace mind_the_ast
      * @return "Compliant", "Deviations", "Violations", "Disapplied" or "".
      */
     const char* level_word(GuidelineLevel level);
-} // namespace mind_the_ast
+} // namespace envy_ast

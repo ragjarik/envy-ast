@@ -33,7 +33,7 @@ namespace fs = std::filesystem;
 
 #include <glaze/glaze.hpp>
 
-namespace mind_the_ast
+namespace envy_ast
 {
     namespace
     {
@@ -175,7 +175,7 @@ namespace mind_the_ast
             return nullptr;
         }
 
-        // A mind-the-ast rule ID first: it is exact, and it is what a profile and
+        // A envy-ast rule ID first: it is exact, and it is what a profile and
         // a profile already speaks, so a plan may use one without a second syntax
         // to learn.
         const RuleInfo* by_id = find(reference);
@@ -238,7 +238,7 @@ namespace mind_the_ast
         }
 
         // "Disapplied" is a C:2025 category for a guideline the standard no longer
-        // expects to be enforced (Rule 15.5). mind-the-ast still ships the detector — it
+        // expects to be enforced (Rule 15.5). envy-ast still ships the detector — it
         // remains valuable for embedded work — but reports it at the lowest level.
         if (category == "Disapplied")
         {
@@ -256,8 +256,8 @@ namespace mind_the_ast
      */
     std::string default_catalog_path()
     {
-#ifdef MIND_THE_AST_RULES_CATALOG
-        return shipped_path("rules.json", MIND_THE_AST_RULES_CATALOG);
+#ifdef ENVY_AST_RULES_CATALOG
+        return shipped_path("rules.json", ENVY_AST_RULES_CATALOG);
 #else
         return shipped_path("rules.json", std::string());
 #endif
@@ -265,8 +265,8 @@ namespace mind_the_ast
 
     std::string default_cpp_catalog_path()
     {
-#ifdef MIND_THE_AST_RULES_CATALOG_CPP
-        return shipped_path("rules_cpp.json", MIND_THE_AST_RULES_CATALOG_CPP);
+#ifdef ENVY_AST_RULES_CATALOG_CPP
+        return shipped_path("rules_cpp.json", ENVY_AST_RULES_CATALOG_CPP);
 #else
         return shipped_path("rules_cpp.json", std::string());
 #endif
@@ -445,4 +445,4 @@ namespace mind_the_ast
         return nullptr;
     }
 
-} // namespace mind_the_ast
+} // namespace envy_ast

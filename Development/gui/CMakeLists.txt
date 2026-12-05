@@ -1,5 +1,5 @@
 ################################################################################
-# CMakeLists.txt — mind-the-ast-ui
+# CMakeLists.txt — envy-ast-ui
 #
 # Single source of truth for the GUI build. Generated Visual Studio solution /
 # project files are never hand-edited.
@@ -7,12 +7,12 @@
 # A tree of its own, and the decision was taken deliberately. In the analyser's tree the
 # viewer would be built and tested with everything else and could not rot; out
 # of it, building the analyser stays cheap and needs no window libraries — and,
-# more to the point, `mind_the_ast_core` is not even reachable from here. The GUI
-# obtains every analysis result by running mind-the-ast.exe as a
+# more to the point, `envy_ast_core` is not even reachable from here. The GUI
+# obtains every analysis result by running envy-ast.exe as a
 # separate process and shall not link the analysis library; a separate tree
 # turns that from a rule somebody has to obey into a property of the build.
 #
-# So the absence of find_package(Clang) and of mind_the_ast_core below is the design,
+# So the absence of find_package(Clang) and of envy_ast_core below is the design,
 # not an omission. Nothing in this file may add either.
 ################################################################################
 
@@ -28,18 +28,18 @@ cmake_policy(SET CMP0091 NEW)
 # The viewer ships in the same package, so it reads that line instead of
 # stating a second number. A second number is how the viewer came to say 0.1.0
 # beside an analyser saying 0.0.0.
-set(MIND_THE_AST_CLI_LISTS "${CMAKE_CURRENT_LIST_DIR}/../cli/CMakeLists.txt")
-file(STRINGS "${MIND_THE_AST_CLI_LISTS}" MIND_THE_AST_VERSION_LINE
+set(ENVY_AST_CLI_LISTS "${CMAKE_CURRENT_LIST_DIR}/../cli/CMakeLists.txt")
+file(STRINGS "${ENVY_AST_CLI_LISTS}" ENVY_AST_VERSION_LINE
      REGEX "^[ \t]*VERSION[ \t]+[0-9]+\\.[0-9]+\\.[0-9]+" LIMIT_COUNT 1)
-string(REGEX MATCH "[0-9]+\\.[0-9]+\\.[0-9]+" MIND_THE_AST_PRODUCT_VERSION "${MIND_THE_AST_VERSION_LINE}")
-if(NOT MIND_THE_AST_PRODUCT_VERSION)
-    message(FATAL_ERROR "Cannot read the product version from ${MIND_THE_AST_CLI_LISTS}: "
+string(REGEX MATCH "[0-9]+\\.[0-9]+\\.[0-9]+" ENVY_AST_PRODUCT_VERSION "${ENVY_AST_VERSION_LINE}")
+if(NOT ENVY_AST_PRODUCT_VERSION)
+    message(FATAL_ERROR "Cannot read the product version from ${ENVY_AST_CLI_LISTS}: "
                         "the viewer takes its version from the analyser's project() line.")
 endif()
-set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${MIND_THE_AST_CLI_LISTS}")
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${ENVY_AST_CLI_LISTS}")
 
-project(mind-the-ast-ui
-    VERSION   ${MIND_THE_AST_PRODUCT_VERSION}
+project(envy-ast-ui
+    VERSION   ${ENVY_AST_PRODUCT_VERSION}
     # C is enabled for the same reason the CLI enables it: volk.c is C, and with
     # CXX alone CMake ignores a .c source **silently** — no warning, no object,
     # and a link error naming volkInitialize whose source is right there in the
@@ -50,24 +50,24 @@ project(mind-the-ast-ui
 # Build configuration: Release-family only, as the CLI.
 #
 # The CLI refuses Debug because the prebuilt Clang libraries are release/static;
-# mind-the-ast-ui links none of them. It refuses Debug anyway, because it ships beside
-# mind-the-ast.exe and is built the same way — and because refusing Debug is what
+# envy-ast-ui links none of them. It refuses Debug anyway, because it ships beside
+# envy-ast.exe and is built the same way — and because refusing Debug is what
 # makes the plain "MultiThreaded" spelling below sufficient.
 # -----------------------------------------------------------------------------
-set(MIND_THE_AST_UI_ALLOWED_CONFIGS Release RelWithDebInfo)
+set(ENVY_AST_UI_ALLOWED_CONFIGS Release RelWithDebInfo)
 
-get_property(mind_the_ast_ui_multi_config GLOBAL PROPERTY GENERATOR_IS_MULTI_CONFIG)
-if(mind_the_ast_ui_multi_config)
-    set(CMAKE_CONFIGURATION_TYPES ${MIND_THE_AST_UI_ALLOWED_CONFIGS} CACHE STRING
-        "mind-the-ast-ui build configurations" FORCE)
+get_property(envy_ast_ui_multi_config GLOBAL PROPERTY GENERATOR_IS_MULTI_CONFIG)
+if(envy_ast_ui_multi_config)
+    set(CMAKE_CONFIGURATION_TYPES ${ENVY_AST_UI_ALLOWED_CONFIGS} CACHE STRING
+        "envy-ast-ui build configurations" FORCE)
 else()
     if(NOT CMAKE_BUILD_TYPE)
         set(CMAKE_BUILD_TYPE RelWithDebInfo CACHE STRING
-            "mind-the-ast-ui build configuration" FORCE)
+            "envy-ast-ui build configuration" FORCE)
     endif()
-    if(NOT CMAKE_BUILD_TYPE IN_LIST MIND_THE_AST_UI_ALLOWED_CONFIGS)
+    if(NOT CMAKE_BUILD_TYPE IN_LIST ENVY_AST_UI_ALLOWED_CONFIGS)
         message(FATAL_ERROR
-            "mind-the-ast-ui must be built Release or RelWithDebInfo, not "
+            "envy-ast-ui must be built Release or RelWithDebInfo, not "
             "'${CMAKE_BUILD_TYPE}' (ASM-05).")
     endif()
 endif()
@@ -75,7 +75,7 @@ endif()
 # -----------------------------------------------------------------------------
 # C runtime: static release (/MT).
 #
-# Not forced by a prebuilt library the way the CLI is — mind-the-ast-ui links no
+# Not forced by a prebuilt library the way the CLI is — envy-ast-ui links no
 # analysis library at all — but the same product property is wanted: an
 # executable that runs on a customer machine with no MSVC Redistributable
 # installed. GLFW is compiled into this executable, so it must be /MT with it.
@@ -91,7 +91,7 @@ set(CMAKE_CXX_EXTENSIONS        OFF)
 
 # Source files carry a UTF-8 banner (© ...); tell MSVC the source is UTF-8.
 # Directory scope, so the vendored subdirectory inherits it — harmless for C.
-# Anything stricter (/W4) belongs on target_compile_options(mind-the-ast-ui ...) and
+# Anything stricter (/W4) belongs on target_compile_options(envy-ast-ui ...) and
 # never here, or it lands on GLFW's sources, which are not ours to fix.
 add_compile_options($<$<C_COMPILER_ID:MSVC>:/utf-8> $<$<CXX_COMPILER_ID:MSVC>:/utf-8>)
 
@@ -102,36 +102,36 @@ add_compile_options($<$<C_COMPILER_ID:MSVC>:/utf-8> $<$<CXX_COMPILER_ID:MSVC>:/u
 # Development/gui/ and nothing above it. Everything it needs from outside is
 # reached through this one variable, so that moving the tree again is one edit.
 # -----------------------------------------------------------------------------
-get_filename_component(MIND_THE_AST_REPO_ROOT "${CMAKE_SOURCE_DIR}/../.." ABSOLUTE)
+get_filename_component(ENVY_AST_REPO_ROOT "${CMAKE_SOURCE_DIR}/../.." ABSOLUTE)
 
-if(NOT EXISTS "${MIND_THE_AST_REPO_ROOT}/LICENSE")
+if(NOT EXISTS "${ENVY_AST_REPO_ROOT}/LICENSE")
     message(FATAL_ERROR
         "Expected the repository root two levels above this file, but "
-        "${MIND_THE_AST_REPO_ROOT} does not look like one. If Development/gui/ has "
+        "${ENVY_AST_REPO_ROOT} does not look like one. If Development/gui/ has "
         "moved, this is the line to fix.")
 endif()
 
 # The vendored dependencies, unpacked from Release/third_party.zip.
-include("${MIND_THE_AST_REPO_ROOT}/Development/unpack_third_party.cmake")
+include("${ENVY_AST_REPO_ROOT}/Development/unpack_third_party.cmake")
 
-set(MIND_THE_AST_UI_THIRD_PARTY "${MIND_THE_AST_REPO_ROOT}/Development/third_party")
+set(ENVY_AST_UI_THIRD_PARTY "${ENVY_AST_REPO_ROOT}/Development/third_party")
 
 foreach(dependency glfw volk vulkan imgui glaze)
-    if(NOT IS_DIRECTORY "${MIND_THE_AST_UI_THIRD_PARTY}/${dependency}")
+    if(NOT IS_DIRECTORY "${ENVY_AST_UI_THIRD_PARTY}/${dependency}")
         message(FATAL_ERROR
             "Vendored dependency '${dependency}' not found under\n"
-            "  ${MIND_THE_AST_UI_THIRD_PARTY}/\n"
-            "mind-the-ast-ui is built from GLFW, volk, the Vulkan headers, Dear ImGui and glaze, "
+            "  ${ENVY_AST_UI_THIRD_PARTY}/\n"
+            "envy-ast-ui is built from GLFW, volk, the Vulkan headers, Dear ImGui and glaze, "
             "all vendored in the repository. None of them is downloaded at build time.")
     endif()
 endforeach()
 
 # glaze is header-only, and is used for one thing: reading the reports
-# mind-the-ast.exe writes. Its own INTERFACE target is deliberately not used -- the
+# envy-ast.exe writes. Its own INTERFACE target is deliberately not used -- the
 # CLI does not use it either -- because that target adds /Zc:preprocessor,
 # /permissive- and /Zc:lambda to whoever links it, which is a change to how OUR
 # code compiles made by a dependency's build file rather than by this one.
-set(MIND_THE_AST_UI_GLAZE_INCLUDE "${MIND_THE_AST_UI_THIRD_PARTY}/glaze/include")
+set(ENVY_AST_UI_GLAZE_INCLUDE "${ENVY_AST_UI_THIRD_PARTY}/glaze/include")
 
 # -----------------------------------------------------------------------------
 # Generated from the project version and CMake's own detection.
@@ -141,26 +141,26 @@ set(MIND_THE_AST_UI_GLAZE_INCLUDE "${MIND_THE_AST_UI_THIRD_PARTY}/glaze/include"
 # to arrive as text the build already knows.
 # -----------------------------------------------------------------------------
 if(WIN32)
-    set(MIND_THE_AST_UI_PLATFORM "windows")
-    set(MIND_THE_AST_UI_PLATFORM_NAME "Windows")
+    set(ENVY_AST_UI_PLATFORM "windows")
+    set(ENVY_AST_UI_PLATFORM_NAME "Windows")
 elseif(APPLE)
-    set(MIND_THE_AST_UI_PLATFORM "macos")
-    set(MIND_THE_AST_UI_PLATFORM_NAME "macOS")
+    set(ENVY_AST_UI_PLATFORM "macos")
+    set(ENVY_AST_UI_PLATFORM_NAME "macOS")
 else()
-    set(MIND_THE_AST_UI_PLATFORM "linux")
-    set(MIND_THE_AST_UI_PLATFORM_NAME "Linux")
+    set(ENVY_AST_UI_PLATFORM "linux")
+    set(ENVY_AST_UI_PLATFORM_NAME "Linux")
 endif()
 
 if(CMAKE_SIZEOF_VOID_P EQUAL 8)
-    set(MIND_THE_AST_UI_ARCH_NAME "x64")
+    set(ENVY_AST_UI_ARCH_NAME "x64")
 else()
-    set(MIND_THE_AST_UI_ARCH_NAME "x86")
+    set(ENVY_AST_UI_ARCH_NAME "x86")
 endif()
 
-set(MIND_THE_AST_UI_GENERATED_DIR "${CMAKE_BINARY_DIR}/generated")
+set(ENVY_AST_UI_GENERATED_DIR "${CMAKE_BINARY_DIR}/generated")
 
 configure_file("${CMAKE_SOURCE_DIR}/Source/Platform/Version.hpp.in"
-               "${MIND_THE_AST_UI_GENERATED_DIR}/Version.hpp" @ONLY)
+               "${ENVY_AST_UI_GENERATED_DIR}/Version.hpp" @ONLY)
 
 # -----------------------------------------------------------------------------
 # The viewer's own build date and commit, stamped by every build.
@@ -176,19 +176,19 @@ configure_file("${CMAKE_SOURCE_DIR}/Source/Platform/Version.hpp.in"
 # -----------------------------------------------------------------------------
 find_package(Git QUIET)
 
-set(MIND_THE_AST_UI_STAMP_HEADER "${MIND_THE_AST_UI_GENERATED_DIR}/BuildStamp.hpp")
-set(MIND_THE_AST_UI_STAMP_GIT    "${GIT_EXECUTABLE}")
-set(MIND_THE_AST_UI_STAMP_REPO   "${MIND_THE_AST_REPO_ROOT}")
+set(ENVY_AST_UI_STAMP_HEADER "${ENVY_AST_UI_GENERATED_DIR}/BuildStamp.hpp")
+set(ENVY_AST_UI_STAMP_GIT    "${GIT_EXECUTABLE}")
+set(ENVY_AST_UI_STAMP_REPO   "${ENVY_AST_REPO_ROOT}")
 include("${CMAKE_SOURCE_DIR}/Source/Platform/BuildStamp.cmake")
 
-add_custom_target(mind_the_ast_ui_build_stamp
+add_custom_target(envy_ast_ui_build_stamp
     COMMAND "${CMAKE_COMMAND}"
-            "-DMIND_THE_AST_UI_STAMP_HEADER=${MIND_THE_AST_UI_STAMP_HEADER}"
-            "-DMIND_THE_AST_UI_STAMP_GIT=${MIND_THE_AST_UI_STAMP_GIT}"
-            "-DMIND_THE_AST_UI_STAMP_REPO=${MIND_THE_AST_UI_STAMP_REPO}"
+            "-DENVY_AST_UI_STAMP_HEADER=${ENVY_AST_UI_STAMP_HEADER}"
+            "-DENVY_AST_UI_STAMP_GIT=${ENVY_AST_UI_STAMP_GIT}"
+            "-DENVY_AST_UI_STAMP_REPO=${ENVY_AST_UI_STAMP_REPO}"
             -P "${CMAKE_SOURCE_DIR}/Source/Platform/BuildStamp.cmake"
-    BYPRODUCTS "${MIND_THE_AST_UI_STAMP_HEADER}"
-    COMMENT "Stamping mind-the-ast-ui's build date and commit"
+    BYPRODUCTS "${ENVY_AST_UI_STAMP_HEADER}"
+    COMMENT "Stamping envy-ast-ui's build date and commit"
     VERBATIM)
 
 # -----------------------------------------------------------------------------
@@ -200,7 +200,7 @@ add_custom_target(mind_the_ast_ui_build_stamp
 # -----------------------------------------------------------------------------
 if(WIN32)
     configure_file("${CMAKE_SOURCE_DIR}/Source/Platform/Platform_win32.rc.in"
-                   "${MIND_THE_AST_UI_GENERATED_DIR}/Platform_win32.rc" @ONLY)
+                   "${ENVY_AST_UI_GENERATED_DIR}/Platform_win32.rc" @ONLY)
 endif()
 
 # -----------------------------------------------------------------------------
@@ -246,17 +246,17 @@ set(USE_MSVC_RUNTIME_LIBRARY_DLL OFF)
 # project's tree, and the one-argument form is a hard configure error for an
 # out-of-tree directory. SYSTEM marks glfw's include directory external, so
 # diagnostics raised inside <GLFW/glfw3.h> are not ours to fix.
-add_subdirectory("${MIND_THE_AST_UI_THIRD_PARTY}/glfw"
+add_subdirectory("${ENVY_AST_UI_THIRD_PARTY}/glfw"
                  "${CMAKE_BINARY_DIR}/third_party/glfw"
                  SYSTEM)
 
 # -----------------------------------------------------------------------------
 # Dear ImGui (core + the GLFW and Vulkan backends) and the volk loader.
 #
-# Compiled into mind-the-ast-ui rather than made a library of their own, because the
+# Compiled into envy-ast-ui rather than made a library of their own, because the
 # compile definitions below have to reach imgui_impl_vulkan.cpp itself — not
 # only its consumers. Built as a separate target with the definitions PRIVATE to
-# mind-the-ast-ui, that translation unit would compile against <vulkan/vulkan.h> while
+# envy-ast-ui, that translation unit would compile against <vulkan/vulkan.h> while
 # Window.cpp compiled against <volk.h>: mismatched declarations, and a link
 # failure against static Vulkan symbols that volk deliberately does not provide.
 #
@@ -264,30 +264,30 @@ add_subdirectory("${MIND_THE_AST_UI_THIRD_PARTY}/glfw"
 # full upstream drop, and backends/ holds 46 entries — DirectX, Metal, SDL,
 # OpenGL and more. A glob would compile all of them.
 # -----------------------------------------------------------------------------
-set(MIND_THE_AST_UI_IMGUI "${MIND_THE_AST_UI_THIRD_PARTY}/imgui")
+set(ENVY_AST_UI_IMGUI "${ENVY_AST_UI_THIRD_PARTY}/imgui")
 
-set(MIND_THE_AST_UI_THIRD_PARTY_SOURCES
-    "${MIND_THE_AST_UI_IMGUI}/imgui.cpp"
-    "${MIND_THE_AST_UI_IMGUI}/imgui_draw.cpp"
-    "${MIND_THE_AST_UI_IMGUI}/imgui_tables.cpp"
-    "${MIND_THE_AST_UI_IMGUI}/imgui_widgets.cpp"
-    "${MIND_THE_AST_UI_IMGUI}/backends/imgui_impl_glfw.cpp"
-    "${MIND_THE_AST_UI_IMGUI}/backends/imgui_impl_vulkan.cpp"
+set(ENVY_AST_UI_THIRD_PARTY_SOURCES
+    "${ENVY_AST_UI_IMGUI}/imgui.cpp"
+    "${ENVY_AST_UI_IMGUI}/imgui_draw.cpp"
+    "${ENVY_AST_UI_IMGUI}/imgui_tables.cpp"
+    "${ENVY_AST_UI_IMGUI}/imgui_widgets.cpp"
+    "${ENVY_AST_UI_IMGUI}/backends/imgui_impl_glfw.cpp"
+    "${ENVY_AST_UI_IMGUI}/backends/imgui_impl_vulkan.cpp"
     # The std::string overloads of InputText. Upstream ships it under misc/
     # rather than in the core, and it is the difference between a form built
     # from std::string and one built from hand-sized char buffers.
-    "${MIND_THE_AST_UI_IMGUI}/misc/cpp/imgui_stdlib.cpp"
-    "${MIND_THE_AST_UI_THIRD_PARTY}/volk/volk.c")
+    "${ENVY_AST_UI_IMGUI}/misc/cpp/imgui_stdlib.cpp"
+    "${ENVY_AST_UI_THIRD_PARTY}/volk/volk.c")
 
 # -----------------------------------------------------------------------------
-# mind-the-ast-ui.exe — the viewer. One directory per module.
+# envy-ast-ui.exe — the viewer. One directory per module.
 #
 # One platform implementation, chosen by CMake rather than by #ifdef: the rule
 # in CLAUDE.md is that conditional compilation on the OS lives only inside a
 # Platform module, and the cleanest way to keep it there is to let the build
 # decide which file exists at all.
 # -----------------------------------------------------------------------------
-set(MIND_THE_AST_UI_SOURCES
+set(ENVY_AST_UI_SOURCES
     Source/main.cpp
     Source/App/App.cpp
     Source/Window/Window.cpp
@@ -311,17 +311,17 @@ set(MIND_THE_AST_UI_SOURCES
     Source/Evidence/Evidence.cpp
     Source/Palette/Palette.cpp
     $<$<PLATFORM_ID:Windows>:Source/Platform/Platform_win32.cpp>
-    $<$<PLATFORM_ID:Windows>:${MIND_THE_AST_UI_GENERATED_DIR}/Platform_win32.rc>)
+    $<$<PLATFORM_ID:Windows>:${ENVY_AST_UI_GENERATED_DIR}/Platform_win32.rc>)
 
-add_executable(mind-the-ast-ui ${MIND_THE_AST_UI_SOURCES} ${MIND_THE_AST_UI_THIRD_PARTY_SOURCES})
+add_executable(envy-ast-ui ${ENVY_AST_UI_SOURCES} ${ENVY_AST_UI_THIRD_PARTY_SOURCES})
 
-add_dependencies(mind-the-ast-ui mind_the_ast_ui_build_stamp)
+add_dependencies(envy-ast-ui envy_ast_ui_build_stamp)
 
 # Each module directory is on the include path, so headers are referenced by
 # short unqualified names (#include <Window.hpp>) and a file in its own module
 # uses "" with no path, exactly as the CLI does.
-target_include_directories(mind-the-ast-ui PRIVATE
-    "${MIND_THE_AST_UI_GENERATED_DIR}"
+target_include_directories(envy-ast-ui PRIVATE
+    "${ENVY_AST_UI_GENERATED_DIR}"
     "${CMAKE_SOURCE_DIR}/Source"
     "${CMAKE_SOURCE_DIR}/Source/App"
     "${CMAKE_SOURCE_DIR}/Source/Window"
@@ -346,12 +346,12 @@ target_include_directories(mind-the-ast-ui PRIVATE
     "${CMAKE_SOURCE_DIR}/Source/Palette"
     "${CMAKE_SOURCE_DIR}/Source/Platform")
 
-target_include_directories(mind-the-ast-ui SYSTEM PRIVATE
-    "${MIND_THE_AST_UI_IMGUI}"
-    "${MIND_THE_AST_UI_IMGUI}/backends"
-    "${MIND_THE_AST_UI_THIRD_PARTY}/volk"
-    "${MIND_THE_AST_UI_THIRD_PARTY}/vulkan/include"
-    "${MIND_THE_AST_UI_GLAZE_INCLUDE}")
+target_include_directories(envy-ast-ui SYSTEM PRIVATE
+    "${ENVY_AST_UI_IMGUI}"
+    "${ENVY_AST_UI_IMGUI}/backends"
+    "${ENVY_AST_UI_THIRD_PARTY}/volk"
+    "${ENVY_AST_UI_THIRD_PARTY}/vulkan/include"
+    "${ENVY_AST_UI_GLAZE_INCLUDE}")
 
 # IMGUI_IMPL_VULKAN_USE_VOLK  -> the ImGui backend includes <volk.h> and calls
 #                                through volk's function pointers rather than
@@ -361,17 +361,17 @@ target_include_directories(mind-the-ast-ui SYSTEM PRIVATE
 #                                Vulkan SDK from the build requirements.
 # GLFW_INCLUDE_NONE           -> glfw3.h must not drag in any GL headers.
 # _WIN32_WINNT 0x0601         -> the shell item API behind the folder dialog.
-target_compile_definitions(mind-the-ast-ui PRIVATE
+target_compile_definitions(envy-ast-ui PRIVATE
     IMGUI_IMPL_VULKAN_USE_VOLK
     VK_NO_PROTOTYPES
     GLFW_INCLUDE_NONE
     NOMINMAX
     WIN32_LEAN_AND_MEAN
     _WIN32_WINNT=0x0601
-    "MIND_THE_AST_UI_BUILD_NAME=\"$<CONFIG>\"")
+    "ENVY_AST_UI_BUILD_NAME=\"$<CONFIG>\"")
 
 # -----------------------------------------------------------------------------
-# Where mind-the-ast.exe is, for a development tree only.
+# Where envy-ast.exe is, for a development tree only.
 #
 # The viewer looks beside itself first and at this path second — the same order,
 # and for the same two reasons, as the CLI's own install module: a delivered
@@ -380,31 +380,31 @@ target_compile_definitions(mind-the-ast-ui PRIVATE
 # The two components ship into the same directory, so in a package the first
 # lookup is the one that answers.
 # -----------------------------------------------------------------------------
-set(MIND_THE_AST_UI_ANALYSER_PATH
-    "${MIND_THE_AST_REPO_ROOT}/Development/cli/build/${MIND_THE_AST_UI_PLATFORM}/mind-the-ast.exe")
+set(ENVY_AST_UI_ANALYSER_PATH
+    "${ENVY_AST_REPO_ROOT}/Development/cli/build/${ENVY_AST_UI_PLATFORM}/envy-ast.exe")
 
 # The shipped guideline re-categorization plans, found the same way and for the
 # same reason. In a package they sit in "profiles" beside the executables and
 # the first lookup answers; in a development tree nothing is beside either exe,
 # and this is where they actually are. The CLI records the identical fallback as
-# MIND_THE_AST_PROFILES_DIR -- the viewer cannot read that one, because it is compiled
-# into mind_the_ast_core, which this build does not link.
-set(MIND_THE_AST_UI_PROFILES_DIR "${MIND_THE_AST_REPO_ROOT}/Docs/Profiles")
+# ENVY_AST_PROFILES_DIR -- the viewer cannot read that one, because it is compiled
+# into envy_ast_core, which this build does not link.
+set(ENVY_AST_UI_PROFILES_DIR "${ENVY_AST_REPO_ROOT}/Docs/Profiles")
 
 set_source_files_properties("${CMAKE_SOURCE_DIR}/Source/Platform/Platform_win32.cpp"
     PROPERTIES COMPILE_DEFINITIONS
-    "MIND_THE_AST_UI_ANALYSER_PATH=\"${MIND_THE_AST_UI_ANALYSER_PATH}\"")
+    "ENVY_AST_UI_ANALYSER_PATH=\"${ENVY_AST_UI_ANALYSER_PATH}\"")
 
 set_source_files_properties("${CMAKE_SOURCE_DIR}/Source/Plan/Plan.cpp"
     PROPERTIES COMPILE_DEFINITIONS
-    "MIND_THE_AST_UI_PROFILES_DIR=\"${MIND_THE_AST_UI_PROFILES_DIR}\"")
+    "ENVY_AST_UI_PROFILES_DIR=\"${ENVY_AST_UI_PROFILES_DIR}\"")
 
 find_package(Threads REQUIRED)
 
 # dwmapi         -> the drop shadow behind the custom frame
 # ole32 / uuid   -> the shell folder dialog
 # shell32        -> SHGetKnownFolderPath, for the system font directory
-target_link_libraries(mind-the-ast-ui PRIVATE
+target_link_libraries(envy-ast-ui PRIVATE
     glfw
     Threads::Threads
     dwmapi
@@ -415,14 +415,14 @@ target_link_libraries(mind-the-ast-ui PRIVATE
 # Warnings on our own code only. GLFW and ImGui are compiled as they were
 # written; the ImGui and volk translation units are part of this target, so the
 # suppressions below are what keep a third-party warning from reading as ours.
-target_compile_options(mind-the-ast-ui PRIVATE
+target_compile_options(envy-ast-ui PRIVATE
     $<$<CXX_COMPILER_ID:MSVC>:/W4>
     # /bigobj: glaze instantiates enough template code to exceed the default
     # COFF section limit in one object file. The CLI needs it for the same
     # reason and says so in its own CMakeLists.
     $<$<CXX_COMPILER_ID:MSVC>:/bigobj>)
 
-set_source_files_properties(${MIND_THE_AST_UI_THIRD_PARTY_SOURCES}
+set_source_files_properties(${ENVY_AST_UI_THIRD_PARTY_SOURCES}
     PROPERTIES COMPILE_OPTIONS "$<$<COMPILE_LANGUAGE:C,CXX>:/W0>")
 
 # -----------------------------------------------------------------------------
@@ -438,27 +438,27 @@ set_source_files_properties(${MIND_THE_AST_UI_THIRD_PARTY_SOURCES}
 #
 # Set as a TARGET property and never as the CMAKE_WIN32_EXECUTABLE variable —
 # if this component were ever merged into the analyser's tree, the variable
-# would quietly make mind-the-ast.exe a windowed program with no stdout, which would
+# would quietly make envy-ast.exe a windowed program with no stdout, which would
 # break every CI consumer of its SARIF.
 # -----------------------------------------------------------------------------
-set_target_properties(mind-the-ast-ui PROPERTIES WIN32_EXECUTABLE TRUE)
+set_target_properties(envy-ast-ui PROPERTIES WIN32_EXECUTABLE TRUE)
 
 if(MSVC)
-    target_link_options(mind-the-ast-ui PRIVATE "/ENTRY:mainCRTStartup")
+    target_link_options(envy-ast-ui PRIVATE "/ENTRY:mainCRTStartup")
 endif()
 
 # -----------------------------------------------------------------------------
-# Ship location: build/<platform>/mind-the-ast-ui.exe, so that build/ holds the
+# Ship location: build/<platform>/envy-ast-ui.exe, so that build/ holds the
 # deliverable and nothing else — the CMake tree itself is generated elsewhere
 # (configure with `-B out`). The .pdb stays in the build tree.
 # -----------------------------------------------------------------------------
-set(MIND_THE_AST_UI_SHIP_DIR "${CMAKE_SOURCE_DIR}/build/${MIND_THE_AST_UI_PLATFORM}")
+set(ENVY_AST_UI_SHIP_DIR "${CMAKE_SOURCE_DIR}/build/${ENVY_AST_UI_PLATFORM}")
 
-set_target_properties(mind-the-ast-ui PROPERTIES
-    RUNTIME_OUTPUT_DIRECTORY                "${MIND_THE_AST_UI_SHIP_DIR}"
-    RUNTIME_OUTPUT_DIRECTORY_RELEASE        "${MIND_THE_AST_UI_SHIP_DIR}"
-    RUNTIME_OUTPUT_DIRECTORY_RELWITHDEBINFO "${MIND_THE_AST_UI_SHIP_DIR}"
+set_target_properties(envy-ast-ui PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY                "${ENVY_AST_UI_SHIP_DIR}"
+    RUNTIME_OUTPUT_DIRECTORY_RELEASE        "${ENVY_AST_UI_SHIP_DIR}"
+    RUNTIME_OUTPUT_DIRECTORY_RELWITHDEBINFO "${ENVY_AST_UI_SHIP_DIR}"
     PDB_OUTPUT_DIRECTORY                    "${CMAKE_BINARY_DIR}/pdb")
 
-message(STATUS "mind-the-ast-ui: ${MIND_THE_AST_UI_PLATFORM_NAME} ${MIND_THE_AST_UI_ARCH_NAME}, "
+message(STATUS "envy-ast-ui: ${ENVY_AST_UI_PLATFORM_NAME} ${ENVY_AST_UI_ARCH_NAME}, "
                "static CRT, no analysis library linked")

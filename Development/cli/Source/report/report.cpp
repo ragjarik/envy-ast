@@ -35,10 +35,10 @@
 
 namespace fs = std::filesystem;
 
-namespace mind_the_ast
+namespace envy_ast
 {
     /*
-     *   SARIF 2.1.0 data-transfer objects (the subset mind-the-ast emits). Member names
+     *   SARIF 2.1.0 data-transfer objects (the subset envy-ast emits). Member names
      *   deliberately match SARIF's JSON keys, including camelCase, because this is
      *   the serialization boundary. The optional "$schema" key is omitted.
      *
@@ -100,7 +100,7 @@ namespace mind_the_ast
         // "accepted" for an agreed deviation and "underReview" for a record nobody
         // has signed yet. The vocabulary is SARIF's own and maps cleanly onto what
         // Compliance 2020 means by a deviation, which is why the format is used
-        // rather than a mind-the-ast property bag.
+        // rather than a envy-ast property bag.
         struct SarifSuppression
         {
             std::string kind;
@@ -145,7 +145,7 @@ namespace mind_the_ast
             std::string level; // default severity: "error" | "warning" | "note"
         };
 
-        // mind-the-ast-specific rule metadata. Carries only facts and the original mind-the-ast
+        // envy-ast-specific rule metadata. Carries only facts and the original envy-ast
         // description (never MISRA prose); the standard is referenced by number.
         struct SarifRuleProperties
         {
@@ -187,7 +187,7 @@ namespace mind_the_ast
         };
 
         // One input the run read. `uriBaseId` is present only for a plan shipped
-        // with mind-the-ast, named under MIND_THE_AST_PROFILES so that the installation's
+        // with envy-ast, named under ENVY_AST_PROFILES so that the installation's
         // path stays out of the report and out of its digest.
         struct SarifInputLocation
         {
@@ -228,16 +228,16 @@ namespace mind_the_ast
             std::vector<SarifRun> runs;
         };
     } // namespace sarif
-} // namespace mind_the_ast
+} // namespace envy_ast
 
-template <> struct glz::meta<mind_the_ast::sarif::SarifArtifactHashes>
+template <> struct glz::meta<envy_ast::sarif::SarifArtifactHashes>
 {
-    using T = mind_the_ast::sarif::SarifArtifactHashes;
+    using T = envy_ast::sarif::SarifArtifactHashes;
 
     static constexpr auto value = object("sha-256", &T::sha256);
 };
 
-namespace mind_the_ast
+namespace envy_ast
 {
     namespace
     {
@@ -714,7 +714,7 @@ namespace mind_the_ast
         {
             return false;
         }
-        return write_text_file(out_dir, "mind-the-ast.sarif", buffer);
+        return write_text_file(out_dir, "envy-ast.sarif", buffer);
     }
 
     // Named, not anonymous: glaze reflects on the type, which requires external
@@ -762,7 +762,7 @@ namespace mind_the_ast
 
         struct MetricsOut
         {
-            std::string                     schema = "mind-the-ast-metrics/1";
+            std::string                     schema = "envy-ast-metrics/1";
             MetricsSummaryOut               summary;
             std::vector<MetricsFileOut>     files;
             std::vector<MetricsFunctionOut> functions;
@@ -829,7 +829,7 @@ namespace mind_the_ast
             return false;
         }
 
-        return write_text_file(out_dir, "mind-the-ast-metrics.json", buffer);
+        return write_text_file(out_dir, "envy-ast-metrics.json", buffer);
     }
 
     bool write_html(const Violations& violations, const Catalog& catalog,
@@ -857,7 +857,7 @@ namespace mind_the_ast
 
         body += "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"
                 "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
-                "<title>mind-the-ast Compliance Report</title>\n<style>\n";
+                "<title>envy-ast Compliance Report</title>\n<style>\n";
         body += R"CSS(:root{
   --bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--border:#3d444d;--subtle:#161b22;--accent:#4493f8;
   --err-fg:#ff7b72;--err-bg:#25171c;--warn-fg:#d29922;--warn-bg:#221c10;--note-fg:#79c0ff;--note-bg:#12233b;--ok:#3fb950;
@@ -957,13 +957,13 @@ footer{margin-top:52px;color:var(--muted);font-size:12px;}
 )CSS";
         body += "</style>\n";
         body += "<script>(function(){var r=document.documentElement;try{var "
-                "t=localStorage.getItem('mind-the-ast-theme');"
+                "t=localStorage.getItem('envy-ast-theme');"
                 "if(t==='light'||t==='dark'){r.setAttribute('data-theme',t);}}catch(e){}})();</"
                 "script>\n";
         body += "</head>\n<body>\n<div class=\"wrap\">\n";
 
         body += "<header>\n<div class=\"htop\">\n"
-                "<div class=\"brand\"><span class=\"dot\"></span>mind-the-ast</div>\n";
+                "<div class=\"brand\"><span class=\"dot\"></span>envy-ast</div>\n";
         body +=
             "<button id=\"tt\" class=\"tt\" type=\"button\" aria-label=\"Toggle color theme\" "
             "title=\"Toggle light / dark\">"
@@ -1230,7 +1230,7 @@ footer{margin-top:52px;color:var(--muted);font-size:12px;}
                 "if(b){b.addEventListener('click',function(){"
                 "var cur=r.getAttribute('data-theme')==='light'?'light':'dark';"
                 "var next=cur==='light'?'dark':'light';r.setAttribute('data-theme',next);"
-                "try{localStorage.setItem('mind-the-ast-theme',next);}catch(e){}});}"
+                "try{localStorage.setItem('envy-ast-theme',next);}catch(e){}});}"
                 "document.addEventListener('click',function(e){"
                 "var t=e.target.closest?e.target.closest('.cp'):null;if(!t){return;}"
                 "e.preventDefault();e.stopPropagation();var p=t.getAttribute('data-path');"
@@ -1247,6 +1247,6 @@ footer{margin-top:52px;color:var(--muted);font-size:12px;}
                 "});})();</script>\n";
         body += "</body>\n</html>\n";
 
-        return write_text_file(out_dir, "mind-the-ast.html", body);
+        return write_text_file(out_dir, "envy-ast.html", body);
     }
-} // namespace mind_the_ast
+} // namespace envy_ast

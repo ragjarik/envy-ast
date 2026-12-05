@@ -11,8 +11,8 @@
    files are registered as cases. Its C++ neighbour pp_inner.h declares the same name
    with a using-declaration, which a C translation unit cannot read. Guarded with an
    identifier of its own, which is what Dir 4.10 asks for. */
-#ifndef MIND_THE_AST_CORPUS_COMPLIANT_PP_C_INNER_H
-#define MIND_THE_AST_CORPUS_COMPLIANT_PP_C_INNER_H
+#ifndef ENVY_AST_CORPUS_COMPLIANT_PP_C_INNER_H
+#define ENVY_AST_CORPUS_COMPLIANT_PP_C_INNER_H
 
 #include <stdint.h>
 

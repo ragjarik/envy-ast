@@ -18,7 +18,7 @@
 
 #include "const_eval.hpp"
 
-namespace mind_the_ast
+namespace envy_ast
 {
     namespace detail
     {
@@ -238,4 +238,4 @@ namespace mind_the_ast
             return spelled;
         }
     } // namespace detail
-} // namespace mind_the_ast
+} // namespace envy_ast

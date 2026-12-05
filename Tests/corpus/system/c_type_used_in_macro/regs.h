@@ -18,8 +18,8 @@
    macro.
 
    A name written into a macro's replacement list is written in the program. */
-#ifndef MIND_THE_AST_CORPUS_REGS_H
-#define MIND_THE_AST_CORPUS_REGS_H
+#ifndef ENVY_AST_CORPUS_REGS_H
+#define ENVY_AST_CORPUS_REGS_H
 
 #define CAN_MSG_BASE_ADDR 0x40000000U
 

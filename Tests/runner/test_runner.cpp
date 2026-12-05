@@ -3,7 +3,7 @@
 * © Iaroslav Zaikin, 2026
 *
 * Name: test_runner.cpp
-* Description: Data-driven corpus test runner for mind-the-ast rules.
+* Description: Data-driven corpus test runner for envy-ast rules.
 *
 * Comment: For each corpus .c or .cpp, the expected violations are declared
 *          inline with '//@ R###' markers on the offending line. A database case
@@ -53,7 +53,7 @@ namespace
     }
 
     // A fixture that emulates a Boolean type says so with '//@boolean-type <name>',
-    // the same thing 'mind-the-ast analyse --boolean-type' says. Without it only _Bool is
+    // the same thing 'envy-ast analyse --boolean-type' says. Without it only _Bool is
     // essentially Boolean, which is what every other fixture assumes.
     std::string parse_boolean_type(const fs::path& file)
     {
@@ -79,7 +79,7 @@ namespace
     }
 
     // A whole-program group that asks Rule 2.5 of its headers' macros says so with
-    // '//@unused-header-macros' in any of its files -- the same thing 'mind-the-ast analyse
+    // '//@unused-header-macros' in any of its files -- the same thing 'envy-ast analyse
     // --unused-header-macros' says. Without it a group is analysed as an ordinary run
     // is, the main files' macros answered per unit and the headers' not asked at all.
     bool asks_unused_header_macros(const fs::path& file)
@@ -144,7 +144,7 @@ namespace
     // the corpus tree are left out — a finding in one would be a defect in the runner's
     // setup rather than something a marker should paper over.
     std::vector<fs::path> expectation_files(const fs::path&           fixture,
-                                            const mind_the_ast::Violations& violations)
+                                            const envy_ast::Violations& violations)
     {
         std::vector<fs::path> files;
 
@@ -161,7 +161,7 @@ namespace
 
         const fs::path directory = fixture.parent_path();
 
-        for (const mind_the_ast::Violation& violation : violations)
+        for (const envy_ast::Violation& violation : violations)
         {
             // Asking whether the file exists beside the fixture, rather than comparing
             // parent paths — the fixture may have been named relatively and a finding
@@ -280,13 +280,13 @@ namespace
     // describing nothing.
     std::string related_defect(const std::vector<RelatedExpectation>& expected,
                                const std::string&                     file_name,
-                               const mind_the_ast::Violations&        violations)
+                               const envy_ast::Violations&        violations)
     {
         for (const RelatedExpectation& entry : expected)
         {
             bool found = false;
 
-            for (const mind_the_ast::Violation& v : violations)
+            for (const envy_ast::Violation& v : violations)
             {
                 if ((v.rule_id != entry.rule_id) || (v.line != entry.line) ||
                     (fs::path(v.file).filename().string() != file_name))
@@ -298,7 +298,7 @@ namespace
 
                 const bool named = std::any_of(
                     v.related.begin(), v.related.end(),
-                    [&entry](const mind_the_ast::RelatedLocation& place)
+                    [&entry](const envy_ast::RelatedLocation& place)
                     {
                         return (place.line == entry.related_line) &&
                                (fs::path(place.file).filename().string() == entry.file);
@@ -307,7 +307,7 @@ namespace
                 if (!named)
                 {
                     std::string listed;
-                    for (const mind_the_ast::RelatedLocation& place : v.related)
+                    for (const envy_ast::RelatedLocation& place : v.related)
                     {
                         listed += " " + fs::path(place.file).filename().string() + ":" +
                                   std::to_string(place.line);
@@ -337,9 +337,9 @@ namespace
     // the stored violation still matches an '//@ R###' marker, so the ordinary
     // (line, rule_id) comparison would pass while the report ships blank fields.
     // Returns a description of the first such defect, or empty if metadata is sound.
-    std::string metadata_defect(const mind_the_ast::Violations& violations)
+    std::string metadata_defect(const envy_ast::Violations& violations)
     {
-        for (const mind_the_ast::Violation& v : violations)
+        for (const envy_ast::Violation& v : violations)
         {
             if (v.standard_ref.empty() || v.category.empty())
             {
@@ -449,7 +449,7 @@ namespace
 
         std::error_code ec;
         const fs::path  folder = fs::temp_directory_path(ec) /
-                                 ("mind_the_ast_tests-" + case_dir.filename().string());
+                                 ("envy_ast_tests-" + case_dir.filename().string());
 
         fs::create_directories(folder, ec);
 
@@ -480,7 +480,7 @@ int main(int argc, char** argv)
 {
     if (argc < 2)
     {
-        std::cerr << "usage: mind_the_ast_tests <file-or-dir> ...\n";
+        std::cerr << "usage: envy_ast_tests <file-or-dir> ...\n";
         return 2;
     }
 
@@ -554,8 +554,8 @@ int main(int argc, char** argv)
     std::sort(system_groups.begin(), system_groups.end());
     std::sort(database_cases.begin(), database_cases.end());
 
-    mind_the_ast::Catalog catalog;
-    if (!catalog.load_from_file(mind_the_ast::default_catalog_path()))
+    envy_ast::Catalog catalog;
+    if (!catalog.load_from_file(envy_ast::default_catalog_path()))
     {
         std::cerr << "error: the rule catalog (rules.json) could not be loaded.\n";
         return 3;
@@ -565,7 +565,7 @@ int main(int argc, char** argv)
     // absence is a C-only entitlement: a .cpp fixture's findings would otherwise
     // carry no metadata and the metadata check below would report the fixture as
     // broken rather than the catalog as missing.
-    if (!catalog.append_from_file(mind_the_ast::default_cpp_catalog_path()))
+    if (!catalog.append_from_file(envy_ast::default_cpp_catalog_path()))
     {
         std::cerr << "error: the C++ rule catalog (rules_cpp.json) could not be loaded.\n";
         return 3;
@@ -576,7 +576,7 @@ int main(int argc, char** argv)
 
     for (const fs::path& file : files)
     {
-        const mind_the_ast::Violations violations = mind_the_ast::analyze_source_file(
+        const envy_ast::Violations violations = envy_ast::analyze_source_file(
             file.string(), compiler_args_for(file), catalog, parse_boolean_type(file));
 
         // A fixture is no longer only its own file. Reporting scope is every file the
@@ -615,7 +615,7 @@ int main(int argc, char** argv)
         }
 
         std::vector<SysExpected> got;
-        for (const mind_the_ast::Violation& v : violations)
+        for (const envy_ast::Violation& v : violations)
         {
             got.emplace_back(fs::path(v.file).filename().string(), v.line, v.rule_id);
         }
@@ -711,7 +711,7 @@ int main(int argc, char** argv)
             header_macros = header_macros || asks_unused_header_macros(file);
         }
 
-        const mind_the_ast::Violations violations = mind_the_ast::analyze_source_files(
+        const envy_ast::Violations violations = envy_ast::analyze_source_files(
             sources, std::vector<std::string>{ "-std=" + group_standard }, catalog,
             header_macros);
 
@@ -725,7 +725,7 @@ int main(int argc, char** argv)
             }
         }
         std::vector<SysExpected> got;
-        for (const mind_the_ast::Violation& v : violations)
+        for (const envy_ast::Violation& v : violations)
         {
             got.emplace_back(fs::path(v.file).filename().string(), v.line, v.rule_id);
         }
@@ -786,7 +786,7 @@ int main(int argc, char** argv)
         std::sort(case_files.begin(), case_files.end());
 
         std::vector<std::string>     problems;
-        mind_the_ast::AnalysisResult result;
+        envy_ast::AnalysisResult result;
 
         const fs::path database = write_case_database(case_dir);
         if (database.empty())
@@ -795,7 +795,7 @@ int main(int argc, char** argv)
         }
         else
         {
-            result = mind_the_ast::analyze_compilation_database(database.string(), catalog,
+            result = envy_ast::analyze_compilation_database(database.string(), catalog,
                                                                 std::vector<std::string>(),
                                                                 std::vector<std::string>());
 
@@ -827,7 +827,7 @@ int main(int argc, char** argv)
         }
 
         std::vector<SysExpected> got;
-        for (const mind_the_ast::Violation& v : result.violations)
+        for (const envy_ast::Violation& v : result.violations)
         {
             got.emplace_back(fs::path(v.file).filename().string(), v.line, v.rule_id);
         }
@@ -835,7 +835,7 @@ int main(int argc, char** argv)
         std::sort(got.begin(), got.end());
 
         std::set<std::string> refused_seen;
-        for (const mind_the_ast::RefusedUnit& unit : result.refused_units)
+        for (const envy_ast::RefusedUnit& unit : result.refused_units)
         {
             const std::string base = fs::path(unit.file).filename().string();
             std::string       said;

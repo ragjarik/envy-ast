@@ -20,7 +20,7 @@
 
 #include <llvm/ADT/StringRef.h>
 
-namespace mind_the_ast
+namespace envy_ast
 {
     namespace detail
     {
@@ -58,4 +58,4 @@ namespace mind_the_ast
             return name.substr(0U, limit).str();
         }
     } // namespace detail
-} // namespace mind_the_ast
+} // namespace envy_ast

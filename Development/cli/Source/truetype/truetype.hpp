@@ -18,7 +18,7 @@
 #include <string_view>
 #include <vector>
 
-namespace mind_the_ast::truetype
+namespace envy_ast::truetype
 {
     /*
      *   Where one table sits in the file.
@@ -268,4 +268,4 @@ namespace mind_the_ast::truetype
      * @return The checksum.
      */
     uint32_t table_checksum(std::string_view data);
-} // namespace mind_the_ast::truetype
+} // namespace envy_ast::truetype

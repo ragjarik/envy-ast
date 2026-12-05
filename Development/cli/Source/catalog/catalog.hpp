@@ -3,7 +3,7 @@
 * © Iaroslav Zaikin, 2026
 *
 * Name: catalog.hpp
-* Description: The rule catalog — the facts mind-the-ast knows about each rule.
+* Description: The rule catalog — the facts envy-ast knows about each rule.
 *
 * Comment: Rules are C++ code, not data; this catalog is only the metadata about
 *          them.
@@ -18,10 +18,10 @@
 #include <string>
 #include <vector>
 
-namespace mind_the_ast
+namespace envy_ast
 {
     /*
-     *   Which standard a catalog entry states. mind-the-ast runs one rule set per
+     *   Which standard a catalog entry states. envy-ast runs one rule set per
      *   translation unit — the C rules were written against a C syntax tree and say
      *   nothing true about a C++ one — so every finding is checked against the
      *   language of the unit it was found in (see RuleReporter).
@@ -33,7 +33,7 @@ namespace mind_the_ast
     };
 
     /*
-     *   One entry of the rule catalog. `description` is authored for mind-the-ast from
+     *   One entry of the rule catalog. `description` is authored for envy-ast from
      *   an understanding of the rule; it is never copied or closely paraphrased
      *   from the standard. The member names are the JSON keys glaze reads from
      *   rules.json, so they must not be renamed casually.
@@ -45,7 +45,7 @@ namespace mind_the_ast
         std::string              category;     // "Required" | "Advisory" | …
         std::string              analysis;     // "Decidable, Single Translation Unit" | …
         std::vector<std::string> editions;     // e.g. { "C:2012", "C:2025" }
-        std::string              description;  // Original mind-the-ast wording
+        std::string              description;  // Original envy-ast wording
 
         // The category the standard itself assigns, kept only when a guideline
         // re-categorization plan has moved `category` away from it; empty otherwise.
@@ -58,8 +58,8 @@ namespace mind_the_ast
     };
 
     /**
-     * @brief  Whether mind-the-ast has a detector for this guideline.
-     * @param  rule_id A mind-the-ast rule ID, e.g. "R042".
+     * @brief  Whether envy-ast has a detector for this guideline.
+     * @param  rule_id A envy-ast rule ID, e.g. "R042".
      * @return true when some detector reports it.
      *
      * **The catalog and the detectors are different sets, and the difference is the
@@ -118,18 +118,18 @@ namespace mind_the_ast
 
     /*
      *   One row of undetected_reasons.inc: why a guideline is not checked, in
-     *   mind-the-ast's own words. Never the guideline's wording.
+     *   envy-ast's own words. Never the guideline's wording.
      */
     struct UndetectedReason
     {
         const char*     id;           // "R203"
         NotCheckedClass reason_class; // whose question it is
-        const char*     reason;       // one or two sentences, mind-the-ast's wording
+        const char*     reason;       // one or two sentences, envy-ast's wording
     };
 
     /**
      * @brief  The reason a guideline is not checked by this installation.
-     * @param  id A mind-the-ast rule ID, e.g. "R203".
+     * @param  id A envy-ast rule ID, e.g. "R203".
      * @return The row for @p id, or nullptr when it has none — which, for a
      *         catalogued guideline, means it is detected.
      *
@@ -179,7 +179,7 @@ namespace mind_the_ast
     {
         uint32_t                 published = 0U; // guidelines the standard publishes
         std::vector<std::string> uncatalogued;   // those not catalogued, as "Dir 1.1"
-        std::string              why;            // why not, in mind-the-ast's words
+        std::string              why;            // why not, in envy-ast's words
     };
 
     /**
@@ -211,13 +211,13 @@ namespace mind_the_ast
     bool chapter_of(const RuleInfo& rule, GuidelineChapter& chapter);
 
     /**
-     * @brief  mind-the-ast's own label for a chapter or directive group.
+     * @brief  envy-ast's own label for a chapter or directive group.
      * @param  standard Which standard the chapter is of.
      * @param  chapter  The chapter, as chapter_of gives it.
      * @return A two-word label, or nullptr when the table has none.
      *
      * **Never the standard's heading**: a label names what the chapter is about in
-     * mind-the-ast's words, and a heading copied or paraphrased would be the standard's
+     * envy-ast's words, and a heading copied or paraphrased would be the standard's
      * text in the evidence. The table is chapter_labels.inc.
      */
     const char* chapter_label(RuleLanguage standard, const GuidelineChapter& chapter);
@@ -304,7 +304,7 @@ namespace mind_the_ast
     };
 
     /*
-     *   The set of rules mind-the-ast knows. Loaded from JSON (rules.json / rules_cpp.json,
+     *   The set of rules envy-ast knows. Loaded from JSON (rules.json / rules_cpp.json,
      *   snapshot); load_from_file is the single seam through which the catalog
      *   enters the program.
      */
@@ -328,7 +328,7 @@ namespace mind_the_ast
          * @return true if the file parsed and yielded at least one rule.
          *
          * The second standard's catalog is a second file, one per standard. The
-         * mind-the-ast ID space is shared across them (C R001-R212, C++ from R300), because
+         * envy-ast ID space is shared across them (C R001-R212, C++ from R300), because
          * a rule ID is the public contract in SARIF and in a profile
          * and must mean one thing in a mixed C/C++ project. A missing file is not an
          * error here: it is a C-only installation.
@@ -353,7 +353,7 @@ namespace mind_the_ast
         const std::vector<CatalogSource>& sources() const;
 
         /**
-         * @brief  Look up a catalog entry by mind-the-ast rule ID.
+         * @brief  Look up a catalog entry by envy-ast rule ID.
          * @param  id A rule ID such as "R001".
          * @return The matching entry, or nullptr if the ID is not catalogued.
          */
@@ -365,7 +365,7 @@ namespace mind_the_ast
          * @return The matching entry, or nullptr if nothing is referenced.
          *
          * A guideline re-categorization plan is written for an auditor, so it names
-         * guidelines rather than mind-the-ast rule IDs; an ID is accepted too, because that
+         * guidelines rather than envy-ast rule IDs; an ID is accepted too, because that
          * is what a profile already speaks. The guideline part
          * is matched case-insensitively — the file is typed by a human.
          */
@@ -388,7 +388,7 @@ namespace mind_the_ast
         bool recategorize(const std::string& id, std::string category);
 
         /**
-         * @brief  Map a rule category to a mind-the-ast severity level.
+         * @brief  Map a rule category to a envy-ast severity level.
          * @param  category "Mandatory", "Required", "Advisory" or "Disapplied".
          * @return "error", "warning" or "note" (SARIF-compatible levels).
          */
@@ -410,4 +410,4 @@ namespace mind_the_ast
      * @return The path, or an empty string if no default was configured.
      */
     std::string default_cpp_catalog_path();
-} // namespace mind_the_ast
+} // namespace envy_ast

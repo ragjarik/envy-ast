@@ -19,8 +19,8 @@
    The struct below is the standard's headline example: one name, two definitions
    whose members are in a different order. Nothing is required to diagnose it, and
    the program reads one function's field out of another's. */
-#ifndef MIND_THE_AST_NC_CPP_ONE_DEFINITION_ONE_H
-#define MIND_THE_AST_NC_CPP_ONE_DEFINITION_ONE_H
+#ifndef ENVY_AST_NC_CPP_ONE_DEFINITION_ONE_H
+#define ENVY_AST_NC_CPP_ONE_DEFINITION_ONE_H
 
 #include <cstdint>
 
@@ -40,4 +40,4 @@ namespace corpus
     std::int32_t helper();
 } // namespace corpus
 
-#endif /* MIND_THE_AST_NC_CPP_ONE_DEFINITION_ONE_H */
+#endif /* ENVY_AST_NC_CPP_ONE_DEFINITION_ONE_H */

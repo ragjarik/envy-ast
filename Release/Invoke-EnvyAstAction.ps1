@@ -9,23 +9,23 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 if ($env:OS -ne 'Windows_NT') {
-    throw 'mind-the-ast currently runs only on Windows x64. Use a Windows GitHub Actions runner.'
+    throw 'envy-ast currently runs only on Windows x64. Use a Windows GitHub Actions runner.'
 }
 
 function Split-CommandLine {
     param([Parameter(Mandatory = $true)][string]$Text)
 
-    if (-not ('MindTheAstAction.NativeMethods' -as [type])) {
+    if (-not ('EnvyAstAction.NativeMethods' -as [type])) {
         $signature = @'
 [DllImport("shell32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
 public static extern IntPtr CommandLineToArgvW(string lpCmdLine, out int pNumArgs);
 [DllImport("kernel32.dll")]
 public static extern IntPtr LocalFree(IntPtr hMem);
 '@
-        Add-Type -Namespace 'MindTheAstAction' -Name 'NativeMethods' -MemberDefinition $signature
+        Add-Type -Namespace 'EnvyAstAction' -Name 'NativeMethods' -MemberDefinition $signature
     }
 
-    $native = 'MindTheAstAction.NativeMethods' -as [type]
+    $native = 'EnvyAstAction.NativeMethods' -as [type]
     $count = 0
     $pointer = $native::CommandLineToArgvW($Text, [ref]$count)
     if ($pointer -eq [IntPtr]::Zero) {
@@ -83,9 +83,9 @@ if ([string]::IsNullOrWhiteSpace($runnerTemp)) {
     $runnerTemp = [IO.Path]::GetTempPath()
 }
 
-$packageName = "mind-the-ast-$version-windows-x64"
-$installRoot = Join-Path $runnerTemp "mind-the-ast-action/$version"
-$cli = Join-Path $installRoot 'mind-the-ast.exe'
+$packageName = "envy-ast-$version-windows-x64"
+$installRoot = Join-Path $runnerTemp "envy-ast-action/$version"
+$cli = Join-Path $installRoot 'envy-ast.exe'
 
 if (-not (Test-Path -LiteralPath $cli -PathType Leaf)) {
     if (Test-Path -LiteralPath $installRoot) {
@@ -97,9 +97,9 @@ if (-not (Test-Path -LiteralPath $cli -PathType Leaf)) {
     $checksum = "$archive.sha256"
 
     if ([string]::IsNullOrWhiteSpace($ArchivePath)) {
-        $base = "https://github.com/ragjarik/mind-the-ast/releases/download/v$version/$packageName.zip"
-        Invoke-WebRequest -Uri $base -OutFile $archive -UseBasicParsing -Headers @{ 'User-Agent' = 'mind-the-ast-action' }
-        Invoke-WebRequest -Uri "$base.sha256" -OutFile $checksum -UseBasicParsing -Headers @{ 'User-Agent' = 'mind-the-ast-action' }
+        $base = "https://github.com/ragjarik/envy-ast/releases/download/v$version/$packageName.zip"
+        Invoke-WebRequest -Uri $base -OutFile $archive -UseBasicParsing -Headers @{ 'User-Agent' = 'envy-ast-action' }
+        Invoke-WebRequest -Uri "$base.sha256" -OutFile $checksum -UseBasicParsing -Headers @{ 'User-Agent' = 'envy-ast-action' }
     }
     else {
         $archive = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($ArchivePath)
@@ -121,13 +121,13 @@ if (-not (Test-Path -LiteralPath $cli -PathType Leaf)) {
         throw "SHA-256 mismatch for $archive"
     }
 
-    $extracted = Join-Path $runnerTemp "mind-the-ast-action/extract-$PID"
+    $extracted = Join-Path $runnerTemp "envy-ast-action/extract-$PID"
     if (Test-Path -LiteralPath $extracted) {
         Remove-Item -LiteralPath $extracted -Recurse -Force
     }
     Expand-Archive -LiteralPath $archive -DestinationPath $extracted -Force
-    if (-not (Test-Path -LiteralPath (Join-Path $extracted 'mind-the-ast.exe') -PathType Leaf)) {
-        throw "The release archive does not contain mind-the-ast.exe at its root."
+    if (-not (Test-Path -LiteralPath (Join-Path $extracted 'envy-ast.exe') -PathType Leaf)) {
+        throw "The release archive does not contain envy-ast.exe at its root."
     }
 
     Move-Item -LiteralPath $extracted -Destination $installRoot

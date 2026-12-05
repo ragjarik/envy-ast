@@ -10,8 +10,8 @@
 /* The second copy of each definition in one.hpp, written apart from it: no unit
    includes both. Every definition is the same; only where it was compiled
    differs, which is what the preprocessor's literals say. */
-#ifndef MIND_THE_AST_C_CPP_ODR_INLINE_ALIKE_TWO_H
-#define MIND_THE_AST_C_CPP_ODR_INLINE_ALIKE_TWO_H
+#ifndef ENVY_AST_C_CPP_ODR_INLINE_ALIKE_TWO_H
+#define ENVY_AST_C_CPP_ODR_INLINE_ALIKE_TWO_H
 
 #include <cassert>
 #include <cstdint>
@@ -63,4 +63,4 @@ namespace corpus
     std::int32_t use_two();
 } // namespace corpus
 
-#endif /* MIND_THE_AST_C_CPP_ODR_INLINE_ALIKE_TWO_H */
+#endif /* ENVY_AST_C_CPP_ODR_INLINE_ALIKE_TWO_H */

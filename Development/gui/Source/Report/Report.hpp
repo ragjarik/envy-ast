@@ -21,7 +21,7 @@
 #include <string>
 #include <vector>
 
-namespace mind_the_ast::ui
+namespace envy_ast::ui
 {
     /*
      *   How far a deviation record has got against one finding.
@@ -61,7 +61,7 @@ namespace mind_the_ast::ui
     {
         std::string id;                           ///< "R001".
         std::string reference;                    ///< "MISRA C:2025 Rule 15.6".
-        std::string description;                  ///< mind-the-ast's own wording.
+        std::string description;                  ///< envy-ast's own wording.
         Category    category = Category::Unknown; ///< As judged, after any plan.
         Category    original = Category::Unknown; ///< The standard's own, when a plan moved it.
         bool        recategorized = false;        ///< Whether `original` is meaningful.
@@ -145,7 +145,7 @@ namespace mind_the_ast::ui
     {
     public: // Reading
         /**
-         * @brief Read `mind-the-ast.sarif` and `mind-the-ast-metrics.json` from a directory.
+         * @brief Read `envy-ast.sarif` and `envy-ast-metrics.json` from a directory.
          * @param directory Where the run was told to write its reports.
          * @return true when the SARIF was read; metrics are optional and may be absent.
          */
@@ -256,10 +256,10 @@ namespace mind_the_ast::ui
 
     public: // The names the CLI writes
         /** @brief The SARIF document `analyse --format=sarif` writes. */
-        static constexpr const char* kSarifName = "mind-the-ast.sarif";
+        static constexpr const char* kSarifName = "envy-ast.sarif";
 
         /** @brief The metrics document `analyse --format=metrics` writes. */
-        static constexpr const char* kMetricsName = "mind-the-ast-metrics.json";
+        static constexpr const char* kMetricsName = "envy-ast-metrics.json";
 
     private: // Reading
         /**
@@ -297,4 +297,4 @@ namespace mind_the_ast::ui
         std::vector<FileMetrics>     files;     ///< Per file.
         std::vector<FunctionMetrics> functions; ///< Per function.
     };
-} // namespace mind_the_ast::ui
+} // namespace envy_ast::ui

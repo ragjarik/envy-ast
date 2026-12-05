@@ -16,8 +16,8 @@
    type was spelled with the place that type was written, so the two copies of each
    definition were "defined differently" for having been written in two files. The
    unnamed type's own members are compared now. */
-#ifndef MIND_THE_AST_C_CPP_ODR_ANONYMOUS_MEMBERS_ONE_H
-#define MIND_THE_AST_C_CPP_ODR_ANONYMOUS_MEMBERS_ONE_H
+#ifndef ENVY_AST_C_CPP_ODR_ANONYMOUS_MEMBERS_ONE_H
+#define ENVY_AST_C_CPP_ODR_ANONYMOUS_MEMBERS_ONE_H
 
 #include <cstdint>
 
@@ -64,4 +64,4 @@ namespace corpus
     std::int32_t use_two();
 } // namespace corpus
 
-#endif /* MIND_THE_AST_C_CPP_ODR_ANONYMOUS_MEMBERS_ONE_H */
+#endif /* ENVY_AST_C_CPP_ODR_ANONYMOUS_MEMBERS_ONE_H */

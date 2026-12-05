@@ -11,8 +11,8 @@
 // functions and no cycle; a lambda that names the function enclosing it is a function of its
 // own, never invoked here; and a pair of constexpr functions evaluated only during
 // translation is the rule's own exception.
-#ifndef MIND_THE_AST_CORPUS_EXEMPT_HPP
-#define MIND_THE_AST_CORPUS_EXEMPT_HPP
+#ifndef ENVY_AST_CORPUS_EXEMPT_HPP
+#define ENVY_AST_CORPUS_EXEMPT_HPP
 
 #include <cstdint>
 

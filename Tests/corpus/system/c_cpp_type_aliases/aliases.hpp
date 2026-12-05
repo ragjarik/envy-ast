@@ -10,8 +10,8 @@
 /* R345 (6.9.1) compliant: every declaration of an entity spells its types
    through the same alias, and the one pair that differs differs only by a
    top-level qualifier — which is not part of the type and not part of the rule. */
-#ifndef MIND_THE_AST_C_CPP_TYPE_ALIASES_ALIASES_H
-#define MIND_THE_AST_C_CPP_TYPE_ALIASES_ALIASES_H
+#ifndef ENVY_AST_C_CPP_TYPE_ALIASES_ALIASES_H
+#define ENVY_AST_C_CPP_TYPE_ALIASES_ALIASES_H
 
 #include <cstdint>
 #include <type_traits>
@@ -48,4 +48,4 @@ namespace corpus
     Count exercise(Index given);
 } // namespace corpus
 
-#endif /* MIND_THE_AST_C_CPP_TYPE_ALIASES_ALIASES_H */
+#endif /* ENVY_AST_C_CPP_TYPE_ALIASES_ALIASES_H */

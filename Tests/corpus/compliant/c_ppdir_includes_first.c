@@ -15,9 +15,9 @@
 /* A comment before an include is explicitly allowed. */
 #include <stddef.h>
 
-#define MIND_THE_AST_WANT_LIMITS 1
+#define ENVY_AST_WANT_LIMITS 1
 
-#if MIND_THE_AST_WANT_LIMITS
+#if ENVY_AST_WANT_LIMITS
 #include <limits.h>
 #endif
 

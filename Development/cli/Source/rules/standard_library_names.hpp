@@ -20,7 +20,7 @@
 #include <iterator>
 #include <string_view>
 
-namespace mind_the_ast
+namespace envy_ast
 {
     namespace detail
     {
@@ -1194,4 +1194,4 @@ namespace mind_the_ast
             return (entry->kind == LibraryNameKind::Tag) == is_tag;
         }
     } // namespace detail
-} // namespace mind_the_ast
+} // namespace envy_ast

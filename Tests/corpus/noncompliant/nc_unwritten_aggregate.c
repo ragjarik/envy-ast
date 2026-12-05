@@ -74,7 +74,7 @@ static int32_t read_variable_index(int32_t given)
 
 /* Juliet's CWE-457 struct family, verbatim in shape: the aggregate is declared,
    nothing is written, and a member is handed to a sink. Seventeen of that
-   family's twenty-two flow variants are this, and mind-the-ast reported none of them. */
+   family's twenty-two flow variants are this, and envy-ast reported none of them. */
 static void sink(int32_t value)
 {
     (void)value;

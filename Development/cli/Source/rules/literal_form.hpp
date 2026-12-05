@@ -17,7 +17,7 @@
 #include <string>
 #include <string_view>
 
-namespace mind_the_ast
+namespace envy_ast
 {
     namespace detail
     {
@@ -301,4 +301,4 @@ namespace mind_the_ast
                    "digit one in most typefaces; use the uppercase form.";
         }
     } // namespace detail
-} // namespace mind_the_ast
+} // namespace envy_ast

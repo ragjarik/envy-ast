@@ -16,7 +16,7 @@
 #include <string>
 #include <string_view>
 
-namespace mind_the_ast
+namespace envy_ast
 {
     /*
      *   A calendar date. Zero in every field until something has been read into it.
@@ -70,4 +70,4 @@ namespace mind_the_ast
      * @return `dd-mm-yyyy`, zero-padded.
      */
     std::string format_dmy(const Date& date);
-} // namespace mind_the_ast
+} // namespace envy_ast

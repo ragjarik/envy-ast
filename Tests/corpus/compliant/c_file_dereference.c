@@ -14,7 +14,7 @@
    The fixture declares its own FILE to have a stream type without the library, and that
    is a name the library declares at file scope: Rule 5.10 reports it. */
 
-typedef struct mind_the_ast_stream
+typedef struct envy_ast_stream
 {
     int handle;                             //@ R207
 } FILE;   //@ R072

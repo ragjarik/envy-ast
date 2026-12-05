@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "mind-the-ast plan",
-  "description": "A guideline re-categorization plan as mind-the-ast reads it: mind-the-ast-profile.json in a project, a file passed with --profile=<path> or --deviations=<path>, and the plans shipped beside the program. The analyser refuses a key it does not know, so this schema does too.",
+  "title": "envy-ast plan",
+  "description": "A guideline re-categorization plan as envy-ast reads it: envy-ast-profile.json in a project, a file passed with --profile=<path> or --deviations=<path>, and the plans shipped beside the program. The analyser refuses a key it does not know, so this schema does too.",
   "type": "object",
   "additionalProperties": false,
   "properties": {
@@ -16,7 +16,7 @@
     "extends": {
       "type": "string",
       "enum": ["", "strict", "embedded", "desktop"],
-      "description": "A plan shipped with mind-the-ast to start from. Its entries come first; an entry of this plan for the same guideline replaces the inherited one. Empty or absent means none."
+      "description": "A plan shipped with envy-ast to start from. Its entries come first; an entry of this plan for the same guideline replaces the inherited one. Empty or absent means none."
     },
     "standard": {
       "type": "string",
@@ -54,7 +54,7 @@
       "type": "string",
       "minLength": 1,
       "examples": ["Rule 15.5", "Dir 4.6", "Rule 8.2.7", "R207"],
-      "description": "A catalogued guideline, by its number in the standard or by mind-the-ast's identifier."
+      "description": "A catalogued guideline, by its number in the standard or by envy-ast's identifier."
     },
     "recategorization": {
       "type": "object",

@@ -12,7 +12,7 @@
 #include "rule_visitor.hpp"
 #include "system_rules.hpp"
 
-namespace mind_the_ast
+namespace envy_ast
 {
     namespace detail
     {
@@ -554,7 +554,7 @@ namespace mind_the_ast
 
         std::string RuleVisitor::union_keyword_message(const std::string& name)
         {
-            return mind_the_ast::union_keyword_message(name);
+            return envy_ast::union_keyword_message(name);
         }
 
         bool UnionAccessFinder::VisitMemberExpr(clang::MemberExpr* member)
@@ -962,4 +962,4 @@ namespace mind_the_ast
                "reading another member than the one last written gives an unspecified or "
                "implementation-defined value.";
     }
-} // namespace mind_the_ast
+} // namespace envy_ast

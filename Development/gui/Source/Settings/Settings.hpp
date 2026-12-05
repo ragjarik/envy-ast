@@ -24,7 +24,7 @@
 #include <string>
 #include <vector>
 
-namespace mind_the_ast::ui
+namespace envy_ast::ui
 {
     /*
      *   The settings page.
@@ -152,7 +152,7 @@ namespace mind_the_ast::ui
          *
          * Two blocks, kept apart because the two executables are built
          * separately and may differ. The viewer's are the values its own build
-         * generated; the analyser's are read from `mind-the-ast --version`
+         * generated; the analyser's are read from `envy-ast --version`
          * and never worked out here.
          *
          * @param dark Whether the dark theme is active.
@@ -230,7 +230,7 @@ namespace mind_the_ast::ui
 
     private: // The analyser's build
         /*
-         *   What `mind-the-ast --version` says about the build it belongs to.
+         *   What `envy-ast --version` says about the build it belongs to.
          *
          *   Each field is the rest of the line its prefix opens, exactly as the
          *   analyser printed it -- the format its global help states. Empty where
@@ -238,7 +238,7 @@ namespace mind_the_ast::ui
          */
         struct AnalyserBuild
         {
-            std::string version;  ///< "mind-the-ast <version>".
+            std::string version;  ///< "envy-ast <version>".
             std::string clang;    ///< "Clang/LLVM <version>".
             std::string built;    ///< "Built: <date>", in UTC.
             std::string commit;   ///< "Commit: <hash>[ (modified)]", or "unknown".
@@ -250,7 +250,7 @@ namespace mind_the_ast::ui
          * @brief Ask the analyser about its build, and collect the answer.
          *
          * Called once a frame while the page is drawn. The first call starts
-         * `mind-the-ast --version` with its two streams apart; the rest take
+         * `envy-ast --version` with its two streams apart; the rest take
          * what it wrote until it has exited, and then read it once.
          */
         void PumpInfo();
@@ -272,7 +272,7 @@ namespace mind_the_ast::ui
 
         bool evidence = false; ///< The evidence report was asked for.
 
-        Process       info_child;         ///< `mind-the-ast --version`, while it runs.
+        Process       info_child;         ///< `envy-ast --version`, while it runs.
         Analyser      info_analyser;      ///< The analyser it was asked of.
         bool          info_asked = false; ///< Whether it was started.
         bool          info_done  = false; ///< Whether the answer is in.
@@ -280,4 +280,4 @@ namespace mind_the_ast::ui
         std::string   info_problem;       ///< Why it could not be read; empty when it was.
         AnalyserBuild info_build;         ///< What it said.
     };
-} // namespace mind_the_ast::ui
+} // namespace envy_ast::ui

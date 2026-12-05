@@ -14,14 +14,14 @@
 
    The finding is reported at the directive itself, not at the macro invocation, so
    it points at the line that has to change. */
-#define MIND_THE_AST_WIDE 1
+#define ENVY_AST_WIDE 1
 #define SELECT(a, b) ((a) + (b))
 
 static int choose(void);                    //@ R207
 static int choose(void)                     //@ R207
 {
     return SELECT(1,
-#if MIND_THE_AST_WIDE   //@ R140
+#if ENVY_AST_WIDE   //@ R140
                   32
 #else
                   16

@@ -28,7 +28,7 @@
 #include <string>
 #include <vector>
 
-namespace mind_the_ast::ui
+namespace envy_ast::ui
 {
     /*
      *   The plan editor, and the record schedule beside it.
@@ -258,7 +258,7 @@ namespace mind_the_ast::ui
          * permit is **refused before a line of source is read**, exit 2 — so a
          * drift here surfaces as a refusal the reader sees, never as a wrong
          * answer nobody notices. The fix is `may_move_to` on
-         * `mind-the-ast rules --format=json`, which waits on `Process` growing a
+         * `envy-ast rules --format=json`, which waits on `Process` growing a
          * second pipe.
          *
          * @param from The category the standard gives the guideline.
@@ -411,4 +411,4 @@ namespace mind_the_ast::ui
         /** @brief The value `chosen` takes when the pane is arguing nothing. */
         static constexpr uint32_t kNoGuideline = 0xFFFFFFFFU;
     };
-} // namespace mind_the_ast::ui
+} // namespace envy_ast::ui

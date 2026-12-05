@@ -3,7 +3,7 @@
 * © Iaroslav Zaikin, 2026
 *
 * Name: chapter_labels.inc
-* Description: mind-the-ast's own two-word label for each chapter and directive group
+* Description: envy-ast's own two-word label for each chapter and directive group
 *              the catalogs hold. Hand-written.
 *
 * Comment: One row per chapter: { standard, directive group, number, label }.

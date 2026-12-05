@@ -5,7 +5,7 @@
 * Name: cache.cpp
 * Description: Read and write the per-translation-unit result cache.
 *
-* Comment: One JSON file per entry, named by its key, under .mind-the-ast/cache/.
+* Comment: One JSON file per entry, named by its key, under .envy-ast/cache/.
 ********************************************************************************
 */
 
@@ -27,7 +27,7 @@
 
 namespace fs = std::filesystem;
 
-namespace mind_the_ast
+namespace envy_ast
 {
     namespace
     {
@@ -132,7 +132,7 @@ namespace mind_the_ast
         // a use records whether it names an entity of C language linkage, and a header
         // is recorded by the path the compiler resolved it to; 5 since it says whether
         // the build silenced part of the lifetime warnings MISRA C++ Rule 6.8.1 reads.
-        std::string material = "mind-the-ast-cache-5\n";
+        std::string material = "envy-ast-cache-5\n";
 
         material += identity_of_binary();
         material += '\n';
@@ -159,9 +159,9 @@ namespace mind_the_ast
         return digest_of_text(material);
     }
 
-    void UnitCache::open(const std::string& mind_the_ast_dir, const std::string& run_fingerprint)
+    void UnitCache::open(const std::string& envy_ast_dir, const std::string& run_fingerprint)
     {
-        if (mind_the_ast_dir.empty() || run_fingerprint.empty())
+        if (envy_ast_dir.empty() || run_fingerprint.empty())
         {
             return;
         }
@@ -171,10 +171,10 @@ namespace mind_the_ast
         // afterwards, and run in parallel those restores race — the analyzer says so
         // where it joins the pool. A relative cache path therefore resolves against
         // whichever directory a worker happened to be left in: entries were written
-        // into the *analysed project's* tree, a stray .mind-the-ast appeared beside somebody
+        // into the *analysed project's* tree, a stray .envy-ast appeared beside somebody
         // else's source, and 27 of 33 units missed a cache they had just filled.
         std::error_code ec;
-        const fs::path  path = fs::absolute(fs::path(mind_the_ast_dir) / "cache", ec);
+        const fs::path  path = fs::absolute(fs::path(envy_ast_dir) / "cache", ec);
         if (ec)
         {
             return;
@@ -337,4 +337,4 @@ namespace mind_the_ast
             }
         }
     }
-} // namespace mind_the_ast
+} // namespace envy_ast

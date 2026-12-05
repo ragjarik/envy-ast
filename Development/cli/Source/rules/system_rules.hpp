@@ -21,7 +21,7 @@
 
 #include "rules.hpp"
 
-namespace mind_the_ast
+namespace envy_ast
 {
     /**
      * @brief Report one whole-program finding at a declaration's location.
@@ -138,4 +138,4 @@ namespace mind_the_ast
     void run_cpp_system_rules(const std::vector<const SymbolFact*>& facts,
                               const std::vector<const SymbolFact*>& copies,
                               const UsageFacts& usage, const Catalog& catalog, Violations& out);
-} // namespace mind_the_ast
+} // namespace envy_ast

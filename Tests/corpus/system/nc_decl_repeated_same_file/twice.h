@@ -10,8 +10,8 @@
 /* R041 (8.5) non-compliant: one file declaring the same external identifiers twice, on
    two lines. The whole-program count is of FILES, so a single file could never exceed
    it; the unit that includes the header sees both declarations. */
-#ifndef MIND_THE_AST_CORPUS_TWICE_H
-#define MIND_THE_AST_CORPUS_TWICE_H
+#ifndef ENVY_AST_CORPUS_TWICE_H
+#define ENVY_AST_CORPUS_TWICE_H
 
 #include <stdint.h>
 

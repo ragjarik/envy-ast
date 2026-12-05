@@ -32,7 +32,7 @@
 #include <system_error>
 #include <utility>
 
-namespace mind_the_ast::ui
+namespace envy_ast::ui
 {
     namespace
     {
@@ -96,15 +96,15 @@ namespace mind_the_ast::ui
          *   Where a pipeline step derives its compilation database.
          *
          *   In the project's own directory, and under a name of ours, for two
-         *   measured reasons. **`mind-the-ast import` does not create the directory
+         *   measured reasons. **`envy-ast import` does not create the directory
          *   its `--out=` names** — it opens a stream and reports what it could
-         *   not write, exit 3 — so a step told to write into `.mind-the-ast/ui/` fails
+         *   not write, exit 3 — so a step told to write into `.envy-ast/ui/` fails
          *   on a fresh checkout, where that directory exists only because this
          *   window made it. And the plain name `compile_commands.json` would
          *   land on top of whatever the reader's own tools had put there, which
          *   is the thing `StartProject` refuses to do for exactly this reason.
          */
-        constexpr const char* kPipelineDatabase = "mind-the-ast-compile-commands.json";
+        constexpr const char* kPipelineDatabase = "envy-ast-compile-commands.json";
 
         /**
          * @brief Whether a `--profile=` value is a path rather than a plan's name.
@@ -436,8 +436,8 @@ namespace mind_the_ast::ui
 
         DrawRow(dark, "Project root",
                 root_text.empty() ? std::vector<std::string>() : one(root_text), "",
-                "The directory the analyser was started in. It reads mind-the-ast-profile.json and "
-                ".mind-the-ast/config.json there, the deviation records are kept there, and every "
+                "The directory the analyser was started in. It reads envy-ast-profile.json and "
+                ".envy-ast/config.json there, the deviation records are kept there, and every "
                 "relative path in the two commands below is relative to it.",
                 wrap);
 
@@ -462,7 +462,7 @@ namespace mind_the_ast::ui
             dark, "Plan", named, "the project's own, or none",
             config.plan.empty()
                 ? "No --profile was passed, so the analyser read this project's own "
-                  "mind-the-ast-profile.json where there is one. Naming a plan is how a reader says "
+                  "envy-ast-profile.json where there is one. Naming a plan is how a reader says "
                   "to ignore it, which is why the two are not the same choice."
                 : "Passed as --profile=. The standard says which guidelines exist; the plan "
                   "says which category each is judged at, and together they decide what the "
@@ -818,8 +818,8 @@ namespace mind_the_ast::ui
         ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + wrap);
         ImGui::TextDisabled(
             "Written by the analyser, not by this window: the project is analysed again as "
-            "configured above, and the run writes mind-the-ast-evidence.pdf and "
-            "mind-the-ast-evidence.json beside its reports. You state the issue date, the issue "
+            "configured above, and the run writes envy-ast-evidence.pdf and "
+            "envy-ast-evidence.json beside its reports. You state the issue date, the issue "
             "number, the project's name and the revision; nothing about them is filled in "
             "for you. The document opens in this computer's PDF viewer.");
         ImGui::PopTextWrapPos();
@@ -928,7 +928,7 @@ namespace mind_the_ast::ui
 
         /* The viewer: the values its own build generated (Platform/Version.hpp.in,
            Platform/BuildStamp.cmake), and nothing asked of the analyser. */
-        DrawBlockTitle("Viewer", "mind-the-ast-ui.exe, as its own build recorded it");
+        DrawBlockTitle("Viewer", "envy-ast-ui.exe, as its own build recorded it");
 
         const std::string commit = build::Commit();
 
@@ -946,7 +946,7 @@ namespace mind_the_ast::ui
         /* The analyser: only what it says of itself. This window links none of it
            and works none of it out; a line it did not print is said to be missing
            rather than filled in from the viewer's own, which may differ. */
-        DrawBlockTitle("Analyser", "mind-the-ast.exe, as its own --version reports it");
+        DrawBlockTitle("Analyser", "envy-ast.exe, as its own --version reports it");
 
         std::string where = Platform::ToUtf8(info_analyser.path);
 
@@ -1027,7 +1027,7 @@ namespace mind_the_ast::ui
 
             if (info_analyser.origin == AnalyserOrigin::Missing)
             {
-                info_problem = "No mind-the-ast.exe was found, beside this viewer or where its "
+                info_problem = "No envy-ast.exe was found, beside this viewer or where its "
                                "build recorded one, so there is nothing to ask.";
                 info_done    = true;
 
@@ -1040,7 +1040,7 @@ namespace mind_the_ast::ui
             if (!info_child.Start(info_analyser.path, { "--version" }, std::filesystem::path(),
                                   problem, Process::Streams::Separate))
             {
-                info_problem = "mind-the-ast --version could not be started: " + problem;
+                info_problem = "envy-ast --version could not be started: " + problem;
                 info_done    = true;
             }
 
@@ -1070,7 +1070,7 @@ namespace mind_the_ast::ui
         {
             const std::string said = trimmed(info_child.TakeDiagnostics());
 
-            info_problem = "mind-the-ast --version exited with code " + std::to_string(code) +
+            info_problem = "envy-ast --version exited with code " + std::to_string(code) +
                            (said.empty() ? std::string(".") : (": " + said));
 
             return;
@@ -1137,7 +1137,7 @@ namespace mind_the_ast::ui
 
         if (info_build.version.empty())
         {
-            info_problem = "What mind-the-ast --version printed does not open with \"" +
+            info_problem = "What envy-ast --version printed does not open with \"" +
                            product + "<version>\", so none of it was taken for this build's.";
             info_build   = AnalyserBuild();
         }
@@ -1258,7 +1258,7 @@ namespace mind_the_ast::ui
 
         case Input::Solution:
         case Input::VcxProject:
-            return "mind-the-ast import derived a compilation database from it and the analysis read "
+            return "envy-ast import derived a compilation database from it and the analysis read "
                    "that. Two commands rather than one, because a derived file list is worth "
                    "looking at before it is believed.";
 
@@ -1279,8 +1279,8 @@ namespace mind_the_ast::ui
         std::string              line;
 
         /* The database this step would read is **not** the one the run read: that
-           one is in this window's own `.mind-the-ast/ui/`, which a build has no
-           business writing into and which `mind-the-ast import` would not create. */
+           one is in this window's own `.envy-ast/ui/`, which a build has no
+           business writing into and which `envy-ast import` would not create. */
         const bool imports =
             (config.input == Input::Solution) || (config.input == Input::VcxProject);
 
@@ -1290,7 +1290,7 @@ namespace mind_the_ast::ui
             arguments.emplace_back(Where(config.subject));
             arguments.emplace_back("--out=" + std::string(kPipelineDatabase));
 
-            line = Process::CommandLineText("mind-the-ast", arguments) + "\n";
+            line = Process::CommandLineText("envy-ast", arguments) + "\n";
 
             arguments.clear();
         }
@@ -1370,7 +1370,7 @@ namespace mind_the_ast::ui
             arguments.emplace_back("--deviations=" + Where(Platform::FromUtf8(config.records)));
         }
 
-        /* Not the run's own `--format=sarif,metrics --out=<project>/.mind-the-ast/ui`:
+        /* Not the run's own `--format=sarif,metrics --out=<project>/.envy-ast/ui`:
            the metrics are this window's, and that directory is the viewer's.
 
            **Not the evidence either, even after a run that wrote it.** A step runs on every
@@ -1383,7 +1383,7 @@ namespace mind_the_ast::ui
         arguments.emplace_back("--format=sarif");
         arguments.emplace_back("--out=" + std::string(kPipelineOut));
 
-        return line + Process::CommandLineText("mind-the-ast", arguments);
+        return line + Process::CommandLineText("envy-ast", arguments);
     }
 
     void Settings::Copy(const std::string& text, const char* what)
@@ -1397,4 +1397,4 @@ namespace mind_the_ast::ui
 
         notice = what;
     }
-} // namespace mind_the_ast::ui
+} // namespace envy_ast::ui

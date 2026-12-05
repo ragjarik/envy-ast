@@ -17,7 +17,7 @@
    happens to have — and would trip Rule 21.6 on the library's own functions. Declaring
    it is itself a Rule 5.10 finding: FILE is a name the library declares. */
 
-typedef struct mind_the_ast_stream
+typedef struct envy_ast_stream
 {
     int handle;                             //@ R207
 } FILE;   //@ R072

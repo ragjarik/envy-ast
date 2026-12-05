@@ -10,8 +10,8 @@
 /* A second copy of the first header's contents. No unit includes both — that
    would simply fail to compile, and the reason the one-definition rule needs a
    whole-program view is precisely that no single unit can see the pair. */
-#ifndef MIND_THE_AST_NC_CPP_ONE_DEFINITION_TWO_H
-#define MIND_THE_AST_NC_CPP_ONE_DEFINITION_TWO_H
+#ifndef ENVY_AST_NC_CPP_ONE_DEFINITION_TWO_H
+#define ENVY_AST_NC_CPP_ONE_DEFINITION_TWO_H
 
 #include <cstdint>
 
@@ -29,4 +29,4 @@ namespace corpus
     std::int32_t helper();
 } // namespace corpus
 
-#endif /* MIND_THE_AST_NC_CPP_ONE_DEFINITION_TWO_H */
+#endif /* ENVY_AST_NC_CPP_ONE_DEFINITION_TWO_H */

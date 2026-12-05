@@ -3,7 +3,7 @@
 * © Iaroslav Zaikin, 2026
 *
 * Name: Analysis.hpp
-* Description: One run of mind-the-ast.exe, and what it said.
+* Description: One run of envy-ast.exe, and what it said.
 *
 * ----------------------------------------------------------------------------
 * Change history:
@@ -28,7 +28,7 @@
 #include <string>
 #include <vector>
 
-namespace mind_the_ast::ui
+namespace envy_ast::ui
 {
     /** @brief Where a run has got to. */
     enum class RunState
@@ -111,17 +111,17 @@ namespace mind_the_ast::ui
     {
     public: // What the evidence is called
         /** @brief The evidence document, as the analyser names it in `--out=`. */
-        static constexpr const char* kEvidencePdfName = "mind-the-ast-evidence.pdf";
+        static constexpr const char* kEvidencePdfName = "envy-ast-evidence.pdf";
 
         /** @brief Its machine-readable half, written beside it. */
-        static constexpr const char* kEvidenceJsonName = "mind-the-ast-evidence.json";
+        static constexpr const char* kEvidenceJsonName = "envy-ast-evidence.json";
 
     public: // What the run is judged against
         /**
          * @brief Name the guideline re-categorization plan every later run uses.
          *
          * Empty means none is named, which is not the same as `strict`: with no
-         * flag the analyser auto-loads the project's own `mind-the-ast-profile.json`
+         * flag the analyser auto-loads the project's own `envy-ast-profile.json`
          * where there is one, and that is the behaviour a project committing a
          * plan expects. Naming `strict` explicitly is how a reader says *ignore
          * it*, and this window must therefore never substitute one for the
@@ -140,7 +140,7 @@ namespace mind_the_ast::ui
     public: // Starting
         /**
          * @brief Analyse a folder of raw sources, recursively.
-         * @param analyser Where mind-the-ast.exe is.
+         * @param analyser Where envy-ast.exe is.
          * @param folder   The folder to walk.
          * @param options  The flags the reader chose.
          */
@@ -155,11 +155,11 @@ namespace mind_the_ast::ui
          * a run started there keeps its deviation records — committed evidence —
          * and this window's reports in exactly that directory. The intake screen
          * offers a root and this is started in it: the analyser resolves
-         * `./mind-the-ast-profile.json`, `./.mind-the-ast/config.json` and every record's
+         * `./envy-ast-profile.json`, `./.envy-ast/config.json` and every record's
          * anchor against the directory it is started in, so the root is where all
          * of them are read and written.
          *
-         * @param analyser Where mind-the-ast.exe is.
+         * @param analyser Where envy-ast.exe is.
          * @param database Path to compile_commands.json.
          * @param root     The project root, absolute; the database's own
          *                 directory when nothing better is known.
@@ -170,15 +170,15 @@ namespace mind_the_ast::ui
         /**
          * @brief Read a Visual Studio project or solution, then analyse it.
          *
-         * Two commands, not one: `mind-the-ast import` derives a compilation database
-         * and writes it, and `mind-the-ast analyse` reads it back. The CLI keeps them
+         * Two commands, not one: `envy-ast import` derives a compilation database
+         * and writes it, and `envy-ast analyse` reads it back. The CLI keeps them
          * apart deliberately — a derived file list is believed only after it has
          * been looked at, because a wrong one does not quieten the whole-program
          * rules but inverts them. The interface honours that by running both and
          * **showing the importer's own output**, warnings and all, above the
          * analysis: what could not be followed is the part worth reading.
          *
-         * @param analyser Where mind-the-ast.exe is.
+         * @param analyser Where envy-ast.exe is.
          * @param project  Path to a .sln or a .vcxproj.
          */
         void StartProject(const Analyser& analyser, const std::filesystem::path& project);
@@ -193,7 +193,7 @@ namespace mind_the_ast::ui
          * which is taken again from the project — a reviewer presses this
          * *because* they have just written one.
          *
-         * @param analyser Where mind-the-ast.exe is.
+         * @param analyser Where envy-ast.exe is.
          */
         void Repeat(const Analyser& analyser);
 
@@ -207,7 +207,7 @@ namespace mind_the_ast::ui
          * added as flags -- the records and the plan are taken again for the
          * reason Repeat() gives, and a project repeats its import.
          *
-         * @param analyser Where mind-the-ast.exe is.
+         * @param analyser Where envy-ast.exe is.
          * @param issue    What the reader stated; nothing in it is filled in here.
          */
         void StartEvidence(const Analyser& analyser, const EvidenceIssue& issue);
@@ -381,13 +381,13 @@ namespace mind_the_ast::ui
     private: // Running
         /**
          * @brief The body of Repeat() and StartEvidence(), whichever mode is set.
-         * @param analyser Where mind-the-ast.exe is.
+         * @param analyser Where envy-ast.exe is.
          */
         void Again(const Analyser& analyser);
 
         /**
          * @brief StartProject() without forgetting whether the evidence was asked for.
-         * @param analyser Where mind-the-ast.exe is.
+         * @param analyser Where envy-ast.exe is.
          * @param project  Path to a .sln or a .vcxproj.
          */
         void ImportProject(const Analyser& analyser, const std::filesystem::path& project);
@@ -436,7 +436,7 @@ namespace mind_the_ast::ui
 
         /**
          * @brief Start the analyser with an argument list already built.
-         * @param analyser  Where mind-the-ast.exe is.
+         * @param analyser  Where envy-ast.exe is.
          * @param arguments The arguments.
          * @param fresh     Whether to clear what an earlier command said.
          */
@@ -450,7 +450,7 @@ namespace mind_the_ast::ui
         bool FollowImport();
 
         /**
-         * @brief Where this run's files go: the project's own `.mind-the-ast/ui/`.
+         * @brief Where this run's files go: the project's own `.envy-ast/ui/`.
          *
          * The derived compilation database, the two reports and the log of what
          * the analyser said, all in one place beside the code they are about.
@@ -540,4 +540,4 @@ namespace mind_the_ast::ui
         Analyser                 tool;             ///< Kept, so the second command can start.
         std::filesystem::path    derived;          ///< The database `import` was told to write.
     };
-} // namespace mind_the_ast::ui
+} // namespace envy_ast::ui

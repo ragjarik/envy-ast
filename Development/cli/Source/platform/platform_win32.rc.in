@@ -3,7 +3,7 @@
 * © Iaroslav Zaikin, 2026
 *
 * Name: platform_win32.rc.in
-* Description: Template for mind-the-ast.exe's version resource, which Windows
+* Description: Template for envy-ast.exe's version resource, which Windows
 *              shows in the file's properties.
 *
 * Comment: CMake fills the version from the project() line and compiles the
@@ -31,12 +31,12 @@ BEGIN
         BLOCK "040904B0"
         BEGIN
             VALUE "Comments",         "Licensed under the Apache License, Version 2.0 (Apache-2.0)."
-            VALUE "FileDescription",  "mind-the-ast analyser"
+            VALUE "FileDescription",  "envy-ast analyser"
             VALUE "FileVersion",      "@PROJECT_VERSION@"
-            VALUE "InternalName",     "mind-the-ast"
+            VALUE "InternalName",     "envy-ast"
             VALUE "LegalCopyright",   "© Iaroslav Zaikin, 2026"
-            VALUE "OriginalFilename", "mind-the-ast.exe"
-            VALUE "ProductName",      "mind-the-ast"
+            VALUE "OriginalFilename", "envy-ast.exe"
+            VALUE "ProductName",      "envy-ast"
             VALUE "ProductVersion",   "@PROJECT_VERSION@"
         END
     END

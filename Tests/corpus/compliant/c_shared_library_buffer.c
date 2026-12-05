@@ -29,7 +29,7 @@ static void consume(const char* text)
 static void different_groups(void);
 static void different_groups(void)
 {
-    const char* variable = getenv("MIND_THE_AST_FIRST");
+    const char* variable = getenv("ENVY_AST_FIRST");
     const char* message  = strerror(0);
 
     consume(variable);
@@ -39,11 +39,11 @@ static void different_groups(void)
 static void refetched_before_use(void);
 static void refetched_before_use(void)
 {
-    const char* value = getenv("MIND_THE_AST_FIRST");
+    const char* value = getenv("ENVY_AST_FIRST");
 
     consume(value);
 
-    value = getenv("MIND_THE_AST_SECOND");
+    value = getenv("ENVY_AST_SECOND");
     consume(value);
 }
 
@@ -63,11 +63,11 @@ static void used_before_the_next_call(void)
 static void fall_back_to_a_second_name(void);
 static void fall_back_to_a_second_name(void)
 {
-    const char* path = getenv("MIND_THE_AST_VERSIONED");
+    const char* path = getenv("ENVY_AST_VERSIONED");
 
     if (path == NULL)
     {
-        path = getenv("MIND_THE_AST_PLAIN");
+        path = getenv("ENVY_AST_PLAIN");
     }
 
     consume(path);
@@ -78,11 +78,11 @@ static void fall_back_to_a_second_name(void)
 static void fall_back_then_guard_the_use(void);
 static void fall_back_then_guard_the_use(void)
 {
-    const char* path = getenv("MIND_THE_AST_VERSIONED");
+    const char* path = getenv("ENVY_AST_VERSIONED");
 
     if (path == NULL)
     {
-        path = getenv("MIND_THE_AST_PLAIN");
+        path = getenv("ENVY_AST_PLAIN");
     }
 
     if (path != NULL)
@@ -96,10 +96,10 @@ static void fall_back_then_guard_the_use(void)
 static void replaced_by_a_default(void);
 static void replaced_by_a_default(void)
 {
-    const char* value = getenv("MIND_THE_AST_FIRST");
+    const char* value = getenv("ENVY_AST_FIRST");
 
     value = "default";
     consume(strerror(0));
-    consume(getenv("MIND_THE_AST_SECOND"));
+    consume(getenv("ENVY_AST_SECOND"));
     consume(value);
 }

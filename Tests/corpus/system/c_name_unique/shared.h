@@ -18,8 +18,8 @@
    different question of the same declaration: a tag written nowhere but its own
    typedef could be left off, and the standard's example says so outright. Keeping
    the tag exercised is what lets this fixture stay silent. */
-#ifndef MIND_THE_AST_CORPUS_NAME_UNIQUE_H
-#define MIND_THE_AST_CORPUS_NAME_UNIQUE_H
+#ifndef ENVY_AST_CORPUS_NAME_UNIQUE_H
+#define ENVY_AST_CORPUS_NAME_UNIQUE_H
 
 typedef unsigned int Width;   //@ R207
 

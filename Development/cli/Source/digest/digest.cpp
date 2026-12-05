@@ -22,7 +22,7 @@
 #include <llvm/ADT/ArrayRef.h>
 #include <llvm/Support/SHA256.h>
 
-namespace mind_the_ast
+namespace envy_ast
 {
     namespace
     {
@@ -73,4 +73,4 @@ namespace mind_the_ast
 
         return true;
     }
-} // namespace mind_the_ast
+} // namespace envy_ast

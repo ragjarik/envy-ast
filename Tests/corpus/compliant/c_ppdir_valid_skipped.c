@@ -12,17 +12,17 @@
 
    A '#' appearing inside a comment is not a token, which the standard says
    explicitly — the lexer never sees it, so it raises nothing. */
-#define MIND_THE_AST_DEFINED 2
+#define ENVY_AST_DEFINED 2
 
 static int pick(void);                      //@ R207
 static int pick(void)                       //@ R207
 {
     int x = 0;                              //@ R207
 
-#ifndef MIND_THE_AST_DEFINED
+#ifndef ENVY_AST_DEFINED
     x = 1;
-#define MIND_THE_AST_INNER 3
-#undef MIND_THE_AST_INNER
+#define ENVY_AST_INNER 3
+#undef ENVY_AST_INNER
 #if 0
     x = 9;
 #endif
@@ -30,7 +30,7 @@ static int pick(void)                       //@ R207
     #start is not a token in a comment
      */
 #else
-    x = MIND_THE_AST_DEFINED;
+    x = ENVY_AST_DEFINED;
 #endif
 
     return x;

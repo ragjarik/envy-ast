@@ -15,8 +15,8 @@
    definitions: a function calling an overload both units see, a structure, a member
    function, an enumeration and a structure holding an anonymous union. Rule 6.2.1
    compares every unit's copy at each place and finds them the same. */
-#ifndef MIND_THE_AST_C_CPP_ODR_UNITS_ALIKE_SHARED_H
-#define MIND_THE_AST_C_CPP_ODR_UNITS_ALIKE_SHARED_H
+#ifndef ENVY_AST_C_CPP_ODR_UNITS_ALIKE_SHARED_H
+#define ENVY_AST_C_CPP_ODR_UNITS_ALIKE_SHARED_H
 
 #include <cstdint>
 
@@ -60,4 +60,4 @@ namespace corpus
     std::int32_t use_two();
 } // namespace corpus
 
-#endif /* MIND_THE_AST_C_CPP_ODR_UNITS_ALIKE_SHARED_H */
+#endif /* ENVY_AST_C_CPP_ODR_UNITS_ALIKE_SHARED_H */

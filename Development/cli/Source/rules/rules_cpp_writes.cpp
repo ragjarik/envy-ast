@@ -28,7 +28,7 @@
 #include "const_eval.hpp"
 #include "rule_visitor.hpp"
 
-namespace mind_the_ast
+namespace envy_ast
 {
     namespace detail
     {
@@ -3706,4 +3706,4 @@ namespace mind_the_ast
             }
         }
     } // namespace detail
-} // namespace mind_the_ast
+} // namespace envy_ast

@@ -7,8 +7,8 @@
 ********************************************************************************
 */
 
-#ifndef MIND_THE_AST_CORPUS_BEFORE_H
-#define MIND_THE_AST_CORPUS_BEFORE_H
+#ifndef ENVY_AST_CORPUS_BEFORE_H
+#define ENVY_AST_CORPUS_BEFORE_H
 
 #include <stdint.h>
 

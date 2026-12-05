@@ -21,7 +21,7 @@
 
 #include <algorithm>
 
-namespace mind_the_ast::ui
+namespace envy_ast::ui
 {
     namespace
     {
@@ -368,4 +368,4 @@ namespace mind_the_ast::ui
 
         return accepted;
     }
-} // namespace mind_the_ast::ui
+} // namespace envy_ast::ui

@@ -25,7 +25,7 @@
 #include <iterator>
 #include <utility>
 
-namespace mind_the_ast::ui
+namespace envy_ast::ui
 {
     namespace
     {
@@ -101,7 +101,7 @@ namespace mind_the_ast::ui
         }
 
         /* Absolute from the start. A root named on the command line
-           (`mind-the-ast-ui proj --run`) arrives relative, and a relative root makes
+           (`envy-ast-ui proj --run`) arrives relative, and a relative root makes
            every anchor fall back to the report's absolute spelling and every
            relative record resolve to a path no report names. */
         std::error_code whole_error;
@@ -452,4 +452,4 @@ namespace mind_the_ast::ui
 
         return true;
     }
-} // namespace mind_the_ast::ui
+} // namespace envy_ast::ui

@@ -32,7 +32,7 @@
 #include <cmath>
 #include <cstdio>
 
-namespace mind_the_ast::ui
+namespace envy_ast::ui
 {
     namespace
     {
@@ -48,63 +48,11 @@ namespace mind_the_ast::ui
         /** @brief How long the zoom is shown after it changes, in seconds. */
         constexpr double kZoomNoteSeconds = 1.2;
 
-        /** @brief Side of the program's mark in the caption, in design pixels. */
-        constexpr float kMarkSide = 22.0f;
-
-        /*
-         *   The mark's two colours: the README's, an amber square holding `{•}`
-         *   in dark ink. The same in both themes, because a mark is a name and
-         *   not a meaning — which is also why they are not Palette accents.
-         */
-        constexpr unsigned int kMarkFill = IM_COL32(0xFF, 0xB0, 0x20, 0xFF); ///< #ffb020
-        constexpr unsigned int kMarkInk  = IM_COL32(0x1A, 0x12, 0x06, 0xFF); ///< #1a1206
-
-        /**
-         * @brief Draw one character centred on its own ink rather than its line box.
-         *
-         * A brace's line box holds room for accents above and descenders below,
-         * and centring that box puts the brace visibly low in a square.
-         *
-         * @param draw   Draw list to append to.
-         * @param font   The face.
-         * @param size   Font size, in screen pixels.
-         * @param letter The character; ASCII.
-         * @param centre Where its ink is centred.
-         * @param ink    Packed colour.
-         */
-        void centred_letter(ImDrawList* draw, ImFont* font, float size, char letter,
-                            const ImVec2& centre, unsigned int ink)
-        {
-            ImFontBaked*       baked = font->GetFontBaked(size);
-            const ImFontGlyph* glyph =
-                (baked != nullptr) ? baked->FindGlyphNoFallback(static_cast<ImWchar>(letter))
-                                   : nullptr;
-
-            const char text[2] = { letter, '\0' };
-
-            if ((glyph == nullptr) || (glyph->X1 <= glyph->X0) || (glyph->Y1 <= glyph->Y0))
-            {
-                const ImVec2 box = font->CalcTextSizeA(size, FLT_MAX, 0.0f, text);
-
-                draw->AddText(font, size,
-                              ImVec2(centre.x - (box.x * 0.5f), centre.y - (box.y * 0.5f)), ink,
-                              text);
-
-                return;
-            }
-
-            const float  scale = size / baked->Size;
-            const ImVec2 pen   = ImVec2(centre.x - (((glyph->X0 + glyph->X1) * 0.5f) * scale),
-                                        centre.y - (((glyph->Y0 + glyph->Y1) * 0.5f) * scale));
-
-            draw->AddText(font, size, pen, ink, text);
-        }
-
         /**
          * @brief Where the middle of a lowercase word's ink sits below its line top.
          *
          * Taken from 'd', which runs from the ascender to the baseline: the
-         * part of "mind-the-ast" the eye reads as the word's height.
+         * part of "envy-ast" the eye reads as the word's height.
          *
          * @param font The face.
          * @param size Font size, in screen pixels.
@@ -451,31 +399,17 @@ namespace mind_the_ast::ui
                       Palette::Color(Accent::Line, dark_theme));
 
         /* ---- identity ----
-           The mark, and the name beside it in the body face a step quieter than
+           The name, in the body face a step quieter than
            the text. The project's own name is the bold line right under this
            strip, and a bold name here at a larger size read as two headings
            stacked on each other — the user's finding, 2026-11-29. The version
            is not up here at all: it is in the page's footer and on the
            settings page, where a reader looking for it looks. */
         {
-            const float  side   = kMarkSide * scale;
-            const ImVec2 corner = ImVec2(start.x + (16.0f * scale),
-                                         start.y + std::floor((caption - side) * 0.5f));
-            const ImVec2 centre = ImVec2(corner.x + (side * 0.5f), corner.y + (side * 0.5f));
-
-            draw->AddRectFilled(corner, ImVec2(corner.x + side, corner.y + side), kMarkFill,
-                                5.0f * scale);
-
-            ImFont* const brace_face =
-                (window != nullptr) ? window->FontHead() : ImGui::GetFont();
-            const float brace_size = std::round(side * 0.74f);
-            const float reach      = side * 0.29f;
-
-            centred_letter(draw, brace_face, brace_size, '{',
-                           ImVec2(centre.x - reach, centre.y), kMarkInk);
-            centred_letter(draw, brace_face, brace_size, '}',
-                           ImVec2(centre.x + reach, centre.y), kMarkInk);
-            draw->AddCircleFilled(centre, std::max(1.5f, side * 0.075f), kMarkInk, 12);
+            /* The name alone: the program has no mark, by the user's decision of
+               2026-12-05. It starts where the mark used to. */
+            const float  left   = start.x + (16.0f * scale);
+            const float  middle = start.y + (caption * 0.5f);
 
             if (window != nullptr)
             {
@@ -494,8 +428,7 @@ namespace mind_the_ast::ui
             const float   size = ImGui::GetFontSize();
 
             draw->AddText(face, size,
-                          ImVec2(corner.x + side + (9.0f * scale),
-                                 std::round(centre.y - word_middle(face, size))),
+                          ImVec2(left, std::round(middle - word_middle(face, size))),
                           ImGui::GetColorU32(word), build::app_title);
 
             if (window != nullptr)
@@ -624,4 +557,4 @@ namespace mind_the_ast::ui
 
         return pressed;
     }
-} // namespace mind_the_ast::ui
+} // namespace envy_ast::ui

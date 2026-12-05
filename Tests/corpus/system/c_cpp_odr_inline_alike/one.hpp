@@ -22,8 +22,8 @@
 
    Each of these is written the same in both files and must not be called
    different. */
-#ifndef MIND_THE_AST_C_CPP_ODR_INLINE_ALIKE_ONE_H
-#define MIND_THE_AST_C_CPP_ODR_INLINE_ALIKE_ONE_H
+#ifndef ENVY_AST_C_CPP_ODR_INLINE_ALIKE_ONE_H
+#define ENVY_AST_C_CPP_ODR_INLINE_ALIKE_ONE_H
 
 #include <cassert>
 #include <cstdint>
@@ -74,4 +74,4 @@ namespace corpus
     std::int32_t use_two();
 } // namespace corpus
 
-#endif /* MIND_THE_AST_C_CPP_ODR_INLINE_ALIKE_ONE_H */
+#endif /* ENVY_AST_C_CPP_ODR_INLINE_ALIKE_ONE_H */

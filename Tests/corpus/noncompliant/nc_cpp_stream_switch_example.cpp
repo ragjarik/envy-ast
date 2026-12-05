@@ -13,7 +13,7 @@
  * and its output, and the guideline asks for seekg, seekp, tellg, tellp, pubseekoff or
  * pubseekpos wherever it switches from one to the other.
  *
- * The standard's own shape first, in mind-the-ast's words: a line written, the stream
+ * The standard's own shape first, in envy-ast's words: a line written, the stream
  * flushed, and the line read back -- a flush of the stream is not a positioning call,
  * so the read is reported. Then a write after a read, through the extraction operator,
  * through getline and through put; a read after write and read members; a read after

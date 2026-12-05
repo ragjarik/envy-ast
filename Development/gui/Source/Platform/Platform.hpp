@@ -26,32 +26,32 @@
 #include <string>
 #include <vector>
 
-namespace mind_the_ast::ui
+namespace envy_ast::ui
 {
     /** @brief Compile-time facts, grouped where anything may read them. */
     namespace build
     {
-        inline constexpr const char* app_name  = "mind-the-ast-ui"; ///< Executable name.
-        inline constexpr const char* app_title = "mind-the-ast";    ///< Window caption.
+        inline constexpr const char* app_name  = "envy-ast-ui"; ///< Executable name.
+        inline constexpr const char* app_title = "envy-ast";    ///< Window caption.
         /* No subtitle naming a coding standard. The product is not one
            standard's tool, and the caption is the one place a reader would
            take a permanent claim about what it is. */
-        inline constexpr const char* analyser = "mind-the-ast"; ///< The CLI this runs.
+        inline constexpr const char* analyser = "envy-ast"; ///< The CLI this runs.
 
-        inline constexpr const char* platform = MIND_THE_AST_UI_PLATFORM_NAME; ///< Target OS.
-        inline constexpr const char* compiler = MIND_THE_AST_UI_COMPILER_NAME; ///< Building compiler.
-        inline constexpr const char* arch     = MIND_THE_AST_UI_ARCH_NAME;     ///< Word size.
+        inline constexpr const char* platform = ENVY_AST_UI_PLATFORM_NAME; ///< Target OS.
+        inline constexpr const char* compiler = ENVY_AST_UI_COMPILER_NAME; ///< Building compiler.
+        inline constexpr const char* arch     = ENVY_AST_UI_ARCH_NAME;     ///< Word size.
         inline constexpr const char* config =
-            MIND_THE_AST_UI_BUILD_NAME; ///< Release / RelWithDebInfo.
+            ENVY_AST_UI_BUILD_NAME; ///< Release / RelWithDebInfo.
 
-        inline constexpr int version_major = MIND_THE_AST_UI_VERSION_MAJOR; ///< Major version.
-        inline constexpr int version_minor = MIND_THE_AST_UI_VERSION_MINOR; ///< Minor version.
-        inline constexpr int version_patch = MIND_THE_AST_UI_VERSION_PATCH; ///< Patch version.
+        inline constexpr int version_major = ENVY_AST_UI_VERSION_MAJOR; ///< Major version.
+        inline constexpr int version_minor = ENVY_AST_UI_VERSION_MINOR; ///< Minor version.
+        inline constexpr int version_patch = ENVY_AST_UI_VERSION_PATCH; ///< Patch version.
 
-        inline constexpr const char* version = MIND_THE_AST_UI_VERSION_STRING; ///< Printable "0.1.0".
+        inline constexpr const char* version = ENVY_AST_UI_VERSION_STRING; ///< Printable "0.1.0".
 
         /** @brief The building compiler's version, as CMake detected it. */
-        inline constexpr const char* compiler_version = MIND_THE_AST_UI_COMPILER_VERSION;
+        inline constexpr const char* compiler_version = ENVY_AST_UI_COMPILER_VERSION;
 
         /*
          *   The two facts a step of every build stamps rather than the configure:
@@ -80,7 +80,7 @@ namespace mind_the_ast::ui
      *   A child process, started and read while the frame loop keeps running.
      *
      *   This is how the interface obtains everything it shows: the GUI runs
-     *   mind-the-ast.exe as a separate process and links no analysis library, so
+     *   envy-ast.exe as a separate process and links no analysis library, so
      *   the whole of the product's output arrives through these pipes.
      *
      *   How many there are is the caller's choice and is the `Streams` question
@@ -127,7 +127,7 @@ namespace mind_the_ast::ui
          *   The machine-readable contract is what those commands keep -- the document
          *   on standard output and nothing else, every diagnostic on standard
          *   error -- and one pipe throws that distinction away on this side:
-         *   `mind-the-ast rules --format=json` prints a note before its JSON when the
+         *   `envy-ast rules --format=json` prints a note before its JSON when the
          *   C++ catalog is not installed, and through a merged pipe that note is
          *   the first thing a parser meets.
          */
@@ -148,8 +148,8 @@ namespace mind_the_ast::ui
          * is exactly where one turns up.
          *
          * **The working directory is not a convenience.** The analyser resolves
-         * its two auto-loaded inputs — `./mind-the-ast-profile.json` and
-         * `./.mind-the-ast/config.json` — against the directory it is started in, so a
+         * its two auto-loaded inputs — `./envy-ast-profile.json` and
+         * `./.envy-ast/config.json` — against the directory it is started in, so a
          * child left to inherit this window's own directory is judged against a
          * plan the project did not commit and a configuration it did not write.
          * Every path this component passes is absolute, so naming the project
@@ -266,7 +266,7 @@ namespace mind_the_ast::ui
         /**
          * @brief The directory the operating system keeps its fonts in.
          *
-         * mind-the-ast reads a system font and never copies one. The distinction is
+         * envy-ast reads a system font and never copies one. The distinction is
          * a licensing one and it is easy to erase by accident: the faces this
          * reads are licensed for use by software running on the machine they
          * are installed on, and not for redistribution. Copying one into the
@@ -292,9 +292,9 @@ namespace mind_the_ast::ui
         /**
          * @brief Where the analyser is asked to write this session's reports.
          *
-         * Not the project, and deliberately not `.mind-the-ast/`. The project is the
+         * Not the project, and deliberately not `.envy-ast/`. The project is the
          * reader's own tree and a viewer has no business leaving files in it;
-         * `.mind-the-ast/` is the analyser's, and this component does not read it. A directory of our
+         * `.envy-ast/` is the analyser's, and this component does not read it. A directory of our
          * own under the system's temporary location is neither, and it is emptied before each
          * run so that a report left by an earlier one can never be shown as this one's.
          *
@@ -306,7 +306,7 @@ namespace mind_the_ast::ui
          * @brief Locate the analyser this interface runs.
          *
          * The GUI computes nothing; every result it shows comes from running
-         * mind-the-ast.exe as a separate process. Finding it is therefore a fact
+         * envy-ast.exe as a separate process. Finding it is therefore a fact
          * worth reporting on the first screen rather than discovering at the
          * moment somebody asks for an analysis.
          *
@@ -315,7 +315,7 @@ namespace mind_the_ast::ui
          * a delivered package is self-contained and never reaches back to a
          * machine that does not exist, and a development tree keeps working
          * because nothing is beside its exe. The working directory and PATH are
-         * deliberately not consulted: a mind-the-ast.exe that happened to be on
+         * deliberately not consulted: a envy-ast.exe that happened to be on
          * either would be a different build from the one this was tested with,
          * and nothing would say so.
          *
@@ -453,4 +453,4 @@ namespace mind_the_ast::ui
          */
         static void ReportFatal(const std::string& title, const std::string& message);
     };
-} // namespace mind_the_ast::ui
+} // namespace envy_ast::ui

@@ -1,14 +1,14 @@
 ================================================================================
-mind-the-ast — third-party components and their licences
+envy-ast — third-party components and their licences
 ================================================================================
 
-mind-the-ast is licensed under the Apache License, Version 2.0 (see LICENSE and
+envy-ast is licensed under the Apache License, Version 2.0 (see LICENSE and
 NOTICE). The components listed below are included in it or shipped alongside
 it, each under its own licence. All of them permit redistribution; each
 requires that its copyright notice and licence text travel with the
 distribution, which is what this file is for.
 
-Nothing here has been modified. Where a component was vendored into the mind-the-ast
+Nothing here has been modified. Where a component was vendored into the envy-ast
 source tree it was copied verbatim from an upstream release, and the version is
 stated below.
 
@@ -16,7 +16,7 @@ stated below.
 1. Clang / LLVM 22.1.8
 --------------------------------------------------------------------------------
 Used in two ways:
-  * linked statically into mind-the-ast.exe (the parser and AST libraries);
+  * linked statically into envy-ast.exe (the parser and AST libraries);
   * the builtin headers shipped in the 'resource/include' directory, which the
     analyser pins with -resource-dir so that every translation unit is parsed
     against one consistent standard-library surface.
@@ -32,7 +32,7 @@ Copyright (c) the LLVM Project contributors.
 --------------------------------------------------------------------------------
 Used for reading and writing JSON: the rule catalogs, SARIF reports, the metrics
 export, guideline re-categorization plans and the incremental cache.
-Header-only, compiled into mind-the-ast.exe, and into mind-the-ast-ui.exe as well, which
+Header-only, compiled into envy-ast.exe, and into envy-ast-ui.exe as well, which
 reads the SARIF and metrics documents a run wrote.
 
 Licence: MIT
@@ -43,7 +43,7 @@ Copyright (c) 2019 - present, Stephen Berry
 --------------------------------------------------------------------------------
 3. Dear ImGui 1.92.8
 --------------------------------------------------------------------------------
-The immediate-mode interface library mind-the-ast-ui.exe draws with. Vendored in the
+The immediate-mode interface library envy-ast-ui.exe draws with. Vendored in the
 source tree and compiled into that executable.
 
 Licence: MIT
@@ -54,7 +54,7 @@ Copyright (c) 2014-2026 Omar Cornut
 --------------------------------------------------------------------------------
 4. GLFW 3.4
 --------------------------------------------------------------------------------
-Window creation, input and the Vulkan surface for mind-the-ast-ui.exe. Vendored and
+Window creation, input and the Vulkan surface for envy-ast-ui.exe. Vendored and
 compiled into that executable.
 
 Licence: zlib/libpng
@@ -66,7 +66,7 @@ Copyright (c) 2006-2019 Camilla Loewy
 --------------------------------------------------------------------------------
 5. volk (Vulkan header 356)
 --------------------------------------------------------------------------------
-The Vulkan meta-loader: mind-the-ast-ui.exe resolves the loader and every entry point
+The Vulkan meta-loader: envy-ast-ui.exe resolves the loader and every entry point
 at run time through it rather than linking a Vulkan import library, which is why
 no Vulkan SDK is needed to build or to run. Vendored and compiled in.
 
@@ -80,9 +80,9 @@ Copyright (c) 2018-2026 Arseny Kapoulkine
 --------------------------------------------------------------------------------
 The Khronos Vulkan-Headers include tree. Only the C headers are used; volk is
 generated from the same registry version and the pair is replaced together.
-Vendored and compiled into mind-the-ast-ui.exe.
+Vendored and compiled into envy-ast-ui.exe.
 
-Licence: Apache-2.0 OR MIT, at the recipient's option. mind-the-ast relies on the
+Licence: Apache-2.0 OR MIT, at the recipient's option. envy-ast relies on the
          Apache-2.0 option.
 Text:    TWO files, and the reason is the point of this entry. Khronos's own
          LICENSE.md is reproduced verbatim in LICENSE-VULKAN.txt -- but it is a
@@ -91,7 +91,7 @@ Text:    TWO files, and the reason is the point of this entry. Khronos's own
          a copy of the Licence, not a link to one, so the full Apache-2.0 text is
          reproduced in LICENSE-VULKAN-APACHE-2.0.txt. LICENSE-VULKAN.txt stays
          byte-identical to the vendored pointer, and shipping both satisfies
-         section 4(a); see third_party/vulkan/README.mind-the-ast.md in
+         section 4(a); see third_party/vulkan/README.envy-ast.md in
          Release/third_party.zip.
 
 Copyright 2015-2026 The Khronos Group Inc.
@@ -100,7 +100,7 @@ Copyright 2015-2026 The Khronos Group Inc.
 7. zlib 1.3.2
 --------------------------------------------------------------------------------
 The Flate compression of the evidence PDF's streams. Its deflate half is
-compiled into mind-the-ast.exe; its inflate half only into a test binary, which is not
+compiled into envy-ast.exe; its inflate half only into a test binary, which is not
 shipped.
 
 Licence: zlib
@@ -112,7 +112,7 @@ Copyright (C) 1995-2026 Jean-loup Gailly and Mark Adler
 8. Compact-ICC-Profiles, sRGB-v2-micro.icc
 --------------------------------------------------------------------------------
 The sRGB colour profile the evidence PDF names as its PDF/A output intent.
-Compiled into mind-the-ast.exe as data; there is no separate file.
+Compiled into envy-ast.exe as data; there is no separate file.
 
 Licence: CC0 1.0 Universal (a public-domain dedication)
 Text:    reproduced in LICENSE-COMPACT-ICC.txt
@@ -162,14 +162,14 @@ Copyright 2020 The JetBrains Mono Project Authors
 --------------------------------------------------------------------------------
 What is NOT included here
 --------------------------------------------------------------------------------
-The MISRA guidelines themselves are not distributed with mind-the-ast in any form.
+The MISRA guidelines themselves are not distributed with envy-ast in any form.
 Rule numbers, categories and editions are facts about the standard; every rule
-description in mind-the-ast's catalogs is original wording written from an
+description in envy-ast's catalogs is original wording written from an
 understanding of what the guideline requires, and no MISRA text is reproduced or
 paraphrased. MISRA is a registered trademark of The MISRA Consortium Limited and
-is referenced here only to identify the standards mind-the-ast checks against.
+is referenced here only to identify the standards envy-ast checks against.
 
 Entries 3 to 6 -- Dear ImGui, GLFW, volk and the Vulkan headers -- describe
-components compiled into mind-the-ast-ui.exe, the native viewer. They are stated here
+components compiled into envy-ast-ui.exe, the native viewer. They are stated here
 whether or not a given package carries the viewer, so that packaging it is a
 change with no legal question left in it.

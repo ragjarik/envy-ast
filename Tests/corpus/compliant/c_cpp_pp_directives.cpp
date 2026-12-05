@@ -18,10 +18,10 @@
 #include <cstdint>
 #include "ppdir/pp_inner.h"
 
-#define MIND_THE_AST_FEATURE_ENABLED 1
-#define MIND_THE_AST_WIDTH           32
+#define ENVY_AST_FEATURE_ENABLED 1
+#define ENVY_AST_WIDTH           32
 
-#if MIND_THE_AST_FEATURE_ENABLED
+#if ENVY_AST_FEATURE_ENABLED
 namespace corpus
 {
 using Length = Inner;
@@ -38,7 +38,7 @@ constexpr Length select(Length a, Length b)
 
 Length widened(Length value)
 {
-    return select(value, MIND_THE_AST_WIDTH);
+    return select(value, ENVY_AST_WIDTH);
 }
 
 } // namespace corpus

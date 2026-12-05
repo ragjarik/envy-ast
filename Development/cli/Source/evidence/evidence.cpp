@@ -4,7 +4,7 @@
 *
 * Name: evidence.cpp
 * Description: Building the compliance evidence model, verifying it, and
-*              rendering it as mind-the-ast-evidence.json.
+*              rendering it as envy-ast-evidence.json.
 ********************************************************************************
 */
 
@@ -34,10 +34,10 @@
 
 namespace fs = std::filesystem;
 
-namespace mind_the_ast
+namespace envy_ast
 {
     /*
-     *   The exported shape of mind-the-ast-evidence.json, schema mind-the-ast-evidence/1.
+     *   The exported shape of envy-ast-evidence.json, schema envy-ast-evidence/1.
      *
      *   Named rather than anonymous, because glaze reflects on these types and
      *   reflection wants external linkage. There is no `description` member
@@ -125,7 +125,7 @@ namespace mind_the_ast
             std::optional<NotCheckedOut> not_checked;
 
             // Checked, and given its level, over part of what it covers: which part, in
-            // mind-the-ast's words. Written only for such a guideline.
+            // envy-ast's words. Written only for such a guideline.
             std::optional<std::string> checked_in_part;
 
             uint32_t                 published_findings = 0U;
@@ -379,7 +379,7 @@ namespace mind_the_ast
 
         struct EvidenceDocument
         {
-            std::string               schema = "mind-the-ast-evidence/1";
+            std::string               schema = "envy-ast-evidence/1";
             std::string               document_id;
             bool                      complete = true;
             VerdictOut                verdict;
@@ -965,7 +965,7 @@ namespace mind_the_ast
         }
 
         /*
-         *   E.3: the command as the document prints it. The executable is `mind-the-ast`, a
+         *   E.3: the command as the document prints it. The executable is `envy-ast`, a
          *   path-valued option is relative, and the options that do not change the
          *   output (--jobs, --incremental, --progress) or that say where and when the
          *   document is issued (--out, --report-date, --issue) are left out, so that
@@ -991,7 +991,7 @@ namespace mind_the_ast
 
             static const std::set<std::string> filters = { "--exclude", "--no-report" };
 
-            std::vector<std::string> out = { "mind-the-ast", "analyse" };
+            std::vector<std::string> out = { "envy-ast", "analyse" };
 
             std::size_t i      = 0U;
             std::size_t equals = 0U;
@@ -1460,7 +1460,7 @@ namespace mind_the_ast
             if (!file.shipped_name.empty())
             {
                 artifact.uri         = fs::path(file.path).filename().generic_string();
-                artifact.uri_base_id = "MIND_THE_AST_PROFILES";
+                artifact.uri_base_id = "ENVY_AST_PROFILES";
             }
             else
             {
@@ -1628,7 +1628,7 @@ namespace mind_the_ast
                 entry.index  = index - profile.inherited_recategorizations;
 
                 // Where the entry is written, as a record names it: a plan shipped
-                // with mind-the-ast and named directly (--profile=embedded) by its name,
+                // with envy-ast and named directly (--profile=embedded) by its name,
                 // the project's own plan by its path.
                 entry.document = (profile.extends.empty() && !profile.shipped_name.empty())
                                      ? "shipped:" + profile.shipped_name
@@ -2814,7 +2814,7 @@ namespace mind_the_ast
         // another directory.
         DigestRow sarif;
         sarif.role   = "sarif";
-        sarif.name   = "mind-the-ast.sarif";
+        sarif.name   = "envy-ast.sarif";
         sarif.sha256 = sarif_digest;
         evidence.digests.push_back(std::move(sarif));
 
@@ -3299,4 +3299,4 @@ namespace mind_the_ast
 
         return buffer;
     }
-} // namespace mind_the_ast
+} // namespace envy_ast

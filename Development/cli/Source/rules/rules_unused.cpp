@@ -10,7 +10,7 @@
 
 #include "rule_visitor.hpp"
 
-namespace mind_the_ast
+namespace envy_ast
 {
     namespace detail
     {
@@ -190,4 +190,4 @@ namespace mind_the_ast
                    "something it does not use.";
         }
     } // namespace detail
-} // namespace mind_the_ast
+} // namespace envy_ast

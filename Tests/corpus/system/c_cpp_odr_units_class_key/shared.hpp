@@ -15,8 +15,8 @@
    'class corpus::Node' in one.cpp and 'struct corpus::Node' in two.cpp, and Holder,
    Pair and Branch read as defined differently until the review of the batch printed
    types as C++ prints them, with no keyword. */
-#ifndef MIND_THE_AST_C_CPP_ODR_UNITS_CLASS_KEY_SHARED_H
-#define MIND_THE_AST_C_CPP_ODR_UNITS_CLASS_KEY_SHARED_H
+#ifndef ENVY_AST_C_CPP_ODR_UNITS_CLASS_KEY_SHARED_H
+#define ENVY_AST_C_CPP_ODR_UNITS_CLASS_KEY_SHARED_H
 
 #include <cstdint>
 
@@ -54,4 +54,4 @@ namespace corpus
     std::int32_t use_two();
 } // namespace corpus
 
-#endif /* MIND_THE_AST_C_CPP_ODR_UNITS_CLASS_KEY_SHARED_H */
+#endif /* ENVY_AST_C_CPP_ODR_UNITS_CLASS_KEY_SHARED_H */

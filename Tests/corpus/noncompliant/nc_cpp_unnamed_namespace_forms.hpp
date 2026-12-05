@@ -20,8 +20,8 @@
  * removing both. The guideline names no scope, so there is no basis for excusing the
  * inner one.
  */
-#ifndef MIND_THE_AST_CORPUS_NC_CPP_UNNAMED_NAMESPACE_FORMS_HPP
-#define MIND_THE_AST_CORPUS_NC_CPP_UNNAMED_NAMESPACE_FORMS_HPP
+#ifndef ENVY_AST_CORPUS_NC_CPP_UNNAMED_NAMESPACE_FORMS_HPP
+#define ENVY_AST_CORPUS_NC_CPP_UNNAMED_NAMESPACE_FORMS_HPP
 
 #include <cstdint>
 

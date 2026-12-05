@@ -37,7 +37,7 @@
 #include <string>
 #include <vector>
 
-namespace mind_the_ast::ui
+namespace envy_ast::ui
 {
     /** @brief Why a database run's project root is the directory it is. */
     enum class RootReason
@@ -182,9 +182,9 @@ namespace mind_the_ast::ui
          * Decided by
          * **filename tests only** — this window reads no database — in this
          * order, where "the sources" is their deepest common directory, which
-         * only the analyser can work out and which `mind-the-ast describe` reports:
-         *   1. a project's own file — `mind-the-ast-profile.json`,
-         *      `mind-the-ast-deviations.json` or `.mind-the-ast/config.json` — in the
+         * only the analyser can work out and which `envy-ast describe` reports:
+         *   1. a project's own file — `envy-ast-profile.json`,
+         *      `envy-ast-deviations.json` or `.envy-ast/config.json` — in the
          *      database's directory, then in the sources and the directories
          *      above them, looked for no higher than where the sources meet the
          *      database's directory (or the dropped folder) and never at a
@@ -216,8 +216,8 @@ namespace mind_the_ast::ui
         /**
          * @brief Which of the project's own files a directory already holds.
          * @param directory Where to look; a file test and nothing more.
-         * @return `mind-the-ast-profile.json`, `mind-the-ast-deviations.json` or
-         *         `.mind-the-ast/config.json`, the first found, or empty.
+         * @return `envy-ast-profile.json`, `envy-ast-deviations.json` or
+         *         `.envy-ast/config.json`, the first found, or empty.
          */
         static std::string MarkIn(const std::filesystem::path& directory);
 
@@ -326,7 +326,7 @@ namespace mind_the_ast::ui
         Window*     window = nullptr; ///< Host window; null until attached.
         Intake      intake;           ///< What was dropped, classified.
         std::string notice;           ///< A remark about the drop itself, may be empty.
-        Analyser    analyser;         ///< Where mind-the-ast.exe is, resolved once.
+        Analyser    analyser;         ///< Where envy-ast.exe is, resolved once.
         float       flash = 0.0f;     ///< Seconds left of the post-drop highlight.
 
         Options  options;  ///< The raw-source flags dialog.
@@ -376,4 +376,4 @@ namespace mind_the_ast::ui
            this source. Until one is, the first of them beckons. */
         bool acted = false;
     };
-} // namespace mind_the_ast::ui
+} // namespace envy_ast::ui

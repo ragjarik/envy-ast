@@ -18,7 +18,7 @@
 #include <set>
 #include <unordered_map>
 
-namespace mind_the_ast::ui
+namespace envy_ast::ui
 {
     namespace
     {
@@ -274,7 +274,7 @@ namespace mind_the_ast::ui
             }
         }
 
-        /* The root the caller gave is where the reader pointed mind-the-ast; the paths
+        /* The root the caller gave is where the reader pointed envy-ast; the paths
            in the report are where the analyser actually read. They differ
            whenever a compilation database names sources outside the folder it
            sits in, and a tree rooted at a directory holding none of them shows
@@ -405,4 +405,4 @@ namespace mind_the_ast::ui
 
         selected = 0U;
     }
-} // namespace mind_the_ast::ui
+} // namespace envy_ast::ui

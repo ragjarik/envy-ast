@@ -61,7 +61,7 @@
 #include "standard_library_names.hpp"
 #include "system_rules.hpp"
 
-namespace mind_the_ast
+namespace envy_ast
 {
     namespace detail
     {
@@ -84,7 +84,7 @@ namespace mind_the_ast
              *   preprocessor evaluates it -- for Rule 20.8, which asks what the value IS,
              *   where the callbacks say only which branch was taken.
              *
-             *   Clang's own evaluator is private to the preprocessor, so this is mind-the-ast's,
+             *   Clang's own evaluator is private to the preprocessor, so this is envy-ast's,
              *   and it is written to refuse rather than to guess. It models exactly: the
              *   integer constants (read from their spelling, never through a parser that
              *   could report into the unit), plain character constants within the basic
@@ -6004,4 +6004,4 @@ namespace mind_the_ast
                         catalog, out);
         }
     }
-} // namespace mind_the_ast
+} // namespace envy_ast

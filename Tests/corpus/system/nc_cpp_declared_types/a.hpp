@@ -18,8 +18,8 @@
    Two things that are not part of a type must still agree: the standard names
    [[noreturn]], and an exception specification that differs across units is the
    same kind of trap. */
-#ifndef MIND_THE_AST_NC_CPP_DECLARED_TYPES_A_H
-#define MIND_THE_AST_NC_CPP_DECLARED_TYPES_A_H
+#ifndef ENVY_AST_NC_CPP_DECLARED_TYPES_A_H
+#define ENVY_AST_NC_CPP_DECLARED_TYPES_A_H
 
 #include <cstdint>
 
@@ -38,4 +38,4 @@ namespace corpus
     std::int32_t guarded();
 } // namespace corpus
 
-#endif /* MIND_THE_AST_NC_CPP_DECLARED_TYPES_A_H */
+#endif /* ENVY_AST_NC_CPP_DECLARED_TYPES_A_H */

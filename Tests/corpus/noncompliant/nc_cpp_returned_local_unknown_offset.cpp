@@ -9,7 +9,7 @@
 
 /*
  * R342 non-compliant — MISRA C++:2023 Rule 6.8.2, the address of a local array moved by an
- * amount mind-the-ast cannot compute, read as the subscript it spells: 'a + i' is '&a[ i ]' and
+ * amount envy-ast cannot compute, read as the subscript it spells: 'a + i' is '&a[ i ]' and
  * 'a - i' is '&a[ -i ]', which R342 has always reported, so the caller is handed a pointer
  * into the frame's array on every execution where the amount keeps it there (until then
  * neither rule reported it). Moved forward and back, the integer first, after a constant

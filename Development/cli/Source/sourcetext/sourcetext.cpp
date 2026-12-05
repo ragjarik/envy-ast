@@ -16,7 +16,7 @@
 #include <string>
 #include <utility>
 
-namespace mind_the_ast
+namespace envy_ast
 {
     const std::string& SourceLines::line(const std::string& path, uint32_t number)
     {
@@ -206,8 +206,8 @@ namespace mind_the_ast
                      text.begin(), text.begin() + static_cast<std::ptrdiff_t>(at), '\n'));
 
         return "it is not UTF-8 (line " + std::to_string(line) +
-               " holds a byte no UTF-8 text contains), and mind-the-ast reads it as UTF-8 "
+               " holds a byte no UTF-8 text contains), and envy-ast reads it as UTF-8 "
                "so that a path in it means the same file on every machine; save it "
                "as UTF-8";
     }
-} // namespace mind_the_ast
+} // namespace envy_ast

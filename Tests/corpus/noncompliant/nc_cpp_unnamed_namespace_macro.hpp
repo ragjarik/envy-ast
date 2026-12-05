@@ -17,17 +17,17 @@
  * a macro is its expansion. The companion compliant fixture expands the same shape
  * of macro in a .cpp and must stay silent.
  */
-#ifndef MIND_THE_AST_CORPUS_NC_CPP_UNNAMED_NAMESPACE_MACRO_HPP
-#define MIND_THE_AST_CORPUS_NC_CPP_UNNAMED_NAMESPACE_MACRO_HPP
+#ifndef ENVY_AST_CORPUS_NC_CPP_UNNAMED_NAMESPACE_MACRO_HPP
+#define ENVY_AST_CORPUS_NC_CPP_UNNAMED_NAMESPACE_MACRO_HPP
 
 #include <cstdint>
 
-#define MIND_THE_AST_CORPUS_ANONYMOUS_BLOCK \
+#define ENVY_AST_CORPUS_ANONYMOUS_BLOCK \
     namespace                         \
     {                                 \
         inline std::int32_t from_macro() { return 5; } \
     }
 
-MIND_THE_AST_CORPUS_ANONYMOUS_BLOCK   //@ R397
+ENVY_AST_CORPUS_ANONYMOUS_BLOCK   //@ R397
 
 #endif

@@ -20,7 +20,7 @@
 
 #pragma once
 
-namespace mind_the_ast::ui
+namespace envy_ast::ui
 {
     /** @brief What a colour means. */
     enum class Accent
@@ -105,4 +105,4 @@ namespace mind_the_ast::ui
          */
         static unsigned int Syntax(Token token, bool dark);
     };
-} // namespace mind_the_ast::ui
+} // namespace envy_ast::ui

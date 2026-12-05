@@ -35,7 +35,7 @@
 #include "cpp_type.hpp"
 #include "rule_visitor.hpp"
 
-namespace mind_the_ast
+namespace envy_ast
 {
     namespace detail
     {
@@ -1569,7 +1569,7 @@ namespace mind_the_ast
         //
         // This narrows the rule from its letter, which lists the exception only for the
         // equality operators. It was found by pointing the tool at real code: two
-        // hand-written character dispatchers in mind-the-ast's own source produced 33 and 26
+        // hand-written character dispatchers in envy-ast's own source produced 33 and 26
         // findings apiece, none of which a reader could act on.
         //
         // Marked as the switch is visited, which RecursiveASTVisitor does before its
@@ -1708,4 +1708,4 @@ namespace mind_the_ast
                             character_conversion_message(from_character));
         }
     } // namespace detail
-} // namespace mind_the_ast
+} // namespace envy_ast

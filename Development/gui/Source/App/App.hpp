@@ -23,7 +23,7 @@
 #include <chrono>
 #include <string>
 
-namespace mind_the_ast::ui
+namespace envy_ast::ui
 {
     /** @brief Wall-clock spacing between frames. */
     struct FrameTimer
@@ -68,4 +68,4 @@ namespace mind_the_ast::ui
         Ui         screen; ///< The interface drawn into it.
         FrameTimer timer;  ///< Frame spacing.
     };
-} // namespace mind_the_ast::ui
+} // namespace envy_ast::ui

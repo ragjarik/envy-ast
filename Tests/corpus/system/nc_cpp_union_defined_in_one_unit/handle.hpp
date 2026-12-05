@@ -13,8 +13,8 @@
 // written here or in user.cpp, although neither of those can see the definition, and
 // not where the name is written without the keyword. Until 2026-10-16 each unit
 // decided this from its own code alone, and every keyword was reported.
-#ifndef MIND_THE_AST_NC_CPP_UNION_DEFINED_IN_ONE_UNIT_HANDLE_H
-#define MIND_THE_AST_NC_CPP_UNION_DEFINED_IN_ONE_UNIT_HANDLE_H
+#ifndef ENVY_AST_NC_CPP_UNION_DEFINED_IN_ONE_UNIT_HANDLE_H
+#define ENVY_AST_NC_CPP_UNION_DEFINED_IN_ONE_UNIT_HANDLE_H
 
 #include <cstdint>
 

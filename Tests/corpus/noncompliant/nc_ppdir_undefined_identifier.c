@@ -12,24 +12,24 @@
    evaluated. The preprocessor quietly takes it as zero, so a misspelled or missing
    configuration name never fails the build — it silently selects the other branch,
    and the code that was meant to be compiled simply is not. */
-#define MIND_THE_AST_FEATURE_ENABLED 1
+#define ENVY_AST_FEATURE_ENABLED 1
 
-#if MIND_THE_AST_FEATURE_ENABLD   //@ R143
+#if ENVY_AST_FEATURE_ENABLD   //@ R143
 static int misspelled(void);
 #endif
 
-#if MIND_THE_AST_FEATURE_ENABLED && MIND_THE_AST_MISSING_LIMIT   //@ R143
+#if ENVY_AST_FEATURE_ENABLED && ENVY_AST_MISSING_LIMIT   //@ R143
 static int partly_known(void);
 #endif
 
 #if 0
 static int excluded(void);
-#elif MIND_THE_AST_NOT_SET   //@ R143
+#elif ENVY_AST_NOT_SET   //@ R143
 static int chosen_by_accident(void);
 #endif
 
 static int present(void);                   //@ R207
 static int present(void)                    //@ R207
 {
-    return MIND_THE_AST_FEATURE_ENABLED;
+    return ENVY_AST_FEATURE_ENABLED;
 }

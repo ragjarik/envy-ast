@@ -9,8 +9,8 @@
 
 /* R016 compliant (Rule 17.2): calls that join and part again without ever returning to
    where they started, across two units. */
-#ifndef MIND_THE_AST_CORPUS_GRAPH_H
-#define MIND_THE_AST_CORPUS_GRAPH_H
+#ifndef ENVY_AST_CORPUS_GRAPH_H
+#define ENVY_AST_CORPUS_GRAPH_H
 
 #include <stdint.h>
 

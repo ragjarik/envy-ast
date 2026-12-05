@@ -38,7 +38,7 @@ int offset(int value)   //@ R207 R207
 
 /* The definition completes the bound. Nothing about the name or the qualifiers has
    changed, so Rule 8.3 has nothing to say. */
-const char ident[] = "mind-the-ast";
+const char ident[] = "envy-ast";
 
 /* Read from two functions, so neither 2.8 (unused) nor 8.9 (used in one place) has
    anything to say about it. */

@@ -18,8 +18,8 @@
    needs it, and Clang's one-definition hash of one differs between a unit that
    parsed it and one that did not -- so no template's body is compared, in two files
    or in two units. */
-#ifndef MIND_THE_AST_NC_CPP_ODR_UNITS_TEMPLATE_SHARED_H
-#define MIND_THE_AST_NC_CPP_ODR_UNITS_TEMPLATE_SHARED_H
+#ifndef ENVY_AST_NC_CPP_ODR_UNITS_TEMPLATE_SHARED_H
+#define ENVY_AST_NC_CPP_ODR_UNITS_TEMPLATE_SHARED_H
 
 #include <cstdint>
 
@@ -54,4 +54,4 @@ namespace corpus
     std::int32_t use_two();
 } // namespace corpus
 
-#endif /* MIND_THE_AST_NC_CPP_ODR_UNITS_TEMPLATE_SHARED_H */
+#endif /* ENVY_AST_NC_CPP_ODR_UNITS_TEMPLATE_SHARED_H */

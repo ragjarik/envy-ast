@@ -20,7 +20,7 @@
 #include <unordered_set>
 #include <vector>
 
-namespace mind_the_ast
+namespace envy_ast
 {
     namespace detail
     {
@@ -935,4 +935,4 @@ namespace mind_the_ast
                    "merely unpredictable.";
         }
     } // namespace detail
-} // namespace mind_the_ast
+} // namespace envy_ast

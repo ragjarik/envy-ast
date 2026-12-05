@@ -3,7 +3,7 @@
 * © Iaroslav Zaikin, 2026
 *
 * Name: config.cpp
-* Description: Read/write .mind-the-ast configuration and glob matching.
+* Description: Read/write .envy-ast configuration and glob matching.
 ********************************************************************************
 */
 
@@ -25,17 +25,17 @@
 
 namespace fs = std::filesystem;
 
-namespace mind_the_ast
+namespace envy_ast
 {
     Config default_config()
     {
         return Config{};
     }
 
-    bool write_config(const std::string& mind_the_ast_dir, const Config& config)
+    bool write_config(const std::string& envy_ast_dir, const Config& config)
     {
         std::error_code ec;
-        fs::create_directories(mind_the_ast_dir, ec);
+        fs::create_directories(envy_ast_dir, ec);
 
         std::string buffer;
         if (glz::write_json(config, buffer))
@@ -43,7 +43,7 @@ namespace mind_the_ast
             return false;
         }
 
-        const fs::path path = fs::path(mind_the_ast_dir) / "config.json";
+        const fs::path path = fs::path(envy_ast_dir) / "config.json";
         std::ofstream  stream(path, std::ios::binary);
         if (!stream)
         {
@@ -53,11 +53,11 @@ namespace mind_the_ast
         return static_cast<bool>(stream);
     }
 
-    Config read_config(const std::string& mind_the_ast_dir, std::string& problem)
+    Config read_config(const std::string& envy_ast_dir, std::string& problem)
     {
         problem.clear();
 
-        const fs::path path = fs::path(mind_the_ast_dir) / "config.json";
+        const fs::path path = fs::path(envy_ast_dir) / "config.json";
         std::ifstream  stream(path, std::ios::binary);
 
         if (!stream)
@@ -82,7 +82,7 @@ namespace mind_the_ast
 
         /*
          *   **Unknown keys are ignored, and that is a compatibility requirement rather
-         *   than laxity.** A config.json written by an older mind-the-ast carries fields a
+         *   than laxity.** A config.json written by an older envy-ast carries fields a
          *   newer one has removed — `disabled_rules` went on 2026-09-03 — and with
          *   glaze's default the whole parse fails on the first one it does not know.
          *
@@ -205,4 +205,4 @@ namespace mind_the_ast
 
         return path.string();
     }
-} // namespace mind_the_ast
+} // namespace envy_ast

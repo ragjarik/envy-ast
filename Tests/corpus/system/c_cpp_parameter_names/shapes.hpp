@@ -10,8 +10,8 @@
 /* R412 (13.3.3) compliant: every declaration either names a parameter the same
    way as the others or leaves it unnamed, and the override keeps the base's
    names. */
-#ifndef MIND_THE_AST_C_CPP_PARAMETER_NAMES_SHAPES_H
-#define MIND_THE_AST_C_CPP_PARAMETER_NAMES_SHAPES_H
+#ifndef ENVY_AST_C_CPP_PARAMETER_NAMES_SHAPES_H
+#define ENVY_AST_C_CPP_PARAMETER_NAMES_SHAPES_H
 
 #include <cstdint>
 
@@ -40,4 +40,4 @@ namespace corpus
     };
 } // namespace corpus
 
-#endif /* MIND_THE_AST_C_CPP_PARAMETER_NAMES_SHAPES_H */
+#endif /* ENVY_AST_C_CPP_PARAMETER_NAMES_SHAPES_H */

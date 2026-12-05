@@ -22,7 +22,7 @@
 
 #include "rule_visitor.hpp"
 
-namespace mind_the_ast
+namespace envy_ast
 {
     namespace detail
     {
@@ -1867,4 +1867,4 @@ namespace mind_the_ast
                    "order, it chooses, so a predicate should only compute its answer.";
         }
     } // namespace detail
-} // namespace mind_the_ast
+} // namespace envy_ast

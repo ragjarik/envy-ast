@@ -13,47 +13,47 @@
 
    #ifdef and #ifndef take an identifier rather than a controlling expression, so
    Rule 20.9 does not reach them either. */
-#define MIND_THE_AST_FEATURE_ENABLED 1
-#define MIND_THE_AST_LIMIT           16
+#define ENVY_AST_FEATURE_ENABLED 1
+#define ENVY_AST_LIMIT           16
 
-#if MIND_THE_AST_FEATURE_ENABLED
+#if ENVY_AST_FEATURE_ENABLED
 static int enabled(void);                   //@ R207
 #endif
 
-#if MIND_THE_AST_FEATURE_ENABLED && (MIND_THE_AST_LIMIT > 8)
+#if ENVY_AST_FEATURE_ENABLED && (ENVY_AST_LIMIT > 8)
 static int within_limit(void);              //@ R207
 #endif
 
 /* 'defined' in both spellings: the operand need not exist. */
-#if defined(MIND_THE_AST_ABSENT)
+#if defined(ENVY_AST_ABSENT)
 static int never(void);
-#elif defined MIND_THE_AST_ALSO_ABSENT
+#elif defined ENVY_AST_ALSO_ABSENT
 static int also_never(void);
 #endif
 
 /* The guard idiom the standard shows as compliant: the bare use is reached only
    when the name is known to be defined. */
-#if defined(MIND_THE_AST_ABSENT) && (MIND_THE_AST_ABSENT == 0)
+#if defined(ENVY_AST_ABSENT) && (ENVY_AST_ABSENT == 0)
 static int guarded_bare_use(void);
 #endif
 
 /* The same thing spelled with a nested directive: inside the outer conditional the
    name really is defined, so nothing is assumed. */
-#if defined(MIND_THE_AST_LIMIT)
-#if MIND_THE_AST_LIMIT > 8
+#if defined(ENVY_AST_LIMIT)
+#if ENVY_AST_LIMIT > 8
 static int nested_known(void);              //@ R207
 #endif
 #endif
 
-#ifdef MIND_THE_AST_UNSET
+#ifdef ENVY_AST_UNSET
 static int not_compiled(void);
 #endif
 
-#ifndef MIND_THE_AST_UNSET
+#ifndef ENVY_AST_UNSET
 static int compiled(void);                  //@ R207
 #endif
 
 static int compiled(void)                   //@ R207
 {
-    return MIND_THE_AST_LIMIT;
+    return ENVY_AST_LIMIT;
 }

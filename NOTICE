@@ -1,12 +1,12 @@
-mind-the-ast
+envy-ast
 Copyright 2026 Iaroslav Zaikin
 
 This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 It includes third-party software, each component under its own licence; see
 Release/notices/THIRD-PARTY-NOTICES.txt.
 
-MISRA is a registered trademark of The MISRA Consortium Limited. mind-the-ast is not
+MISRA is a registered trademark of The MISRA Consortium Limited. envy-ast is not
 affiliated with, endorsed by or certified by The MISRA Consortium. It contains
 no part of the MISRA guidelines: guideline numbers, categories and editions are
-cited only to identify what is checked, and every rule description is mind-the-ast's
+cited only to identify what is checked, and every rule description is envy-ast's
 own wording.

@@ -19,8 +19,8 @@
    no fingerprint for an inline function until 2026-10-17, so two copies that
    differed were never told from two that agree; the comparison is Clang's own
    one-definition hash of each definition. */
-#ifndef MIND_THE_AST_NC_CPP_ODR_INLINE_BODIES_ONE_H
-#define MIND_THE_AST_NC_CPP_ODR_INLINE_BODIES_ONE_H
+#ifndef ENVY_AST_NC_CPP_ODR_INLINE_BODIES_ONE_H
+#define ENVY_AST_NC_CPP_ODR_INLINE_BODIES_ONE_H
 
 #include <cstdint>
 
@@ -53,4 +53,4 @@ namespace corpus
     std::int32_t use_two();
 } // namespace corpus
 
-#endif /* MIND_THE_AST_NC_CPP_ODR_INLINE_BODIES_ONE_H */
+#endif /* ENVY_AST_NC_CPP_ODR_INLINE_BODIES_ONE_H */

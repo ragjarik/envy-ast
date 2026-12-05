@@ -10,12 +10,12 @@
 /* A forward declaration with the other class-key: one.cpp reads it before shared.hpp,
    which defines Node as a struct. The keyword of an elaborated specifier does not
    change the type it names. */
-#ifndef MIND_THE_AST_C_CPP_ODR_UNITS_CLASS_KEY_FWD_H
-#define MIND_THE_AST_C_CPP_ODR_UNITS_CLASS_KEY_FWD_H
+#ifndef ENVY_AST_C_CPP_ODR_UNITS_CLASS_KEY_FWD_H
+#define ENVY_AST_C_CPP_ODR_UNITS_CLASS_KEY_FWD_H
 
 namespace corpus
 {
     class Node;
 } // namespace corpus
 
-#endif /* MIND_THE_AST_C_CPP_ODR_UNITS_CLASS_KEY_FWD_H */
+#endif /* ENVY_AST_C_CPP_ODR_UNITS_CLASS_KEY_FWD_H */

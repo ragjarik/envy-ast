@@ -42,12 +42,12 @@
 #include <shobjidl.h>
 
 /* The path the build recorded for the analyser, used only when nothing is
-   beside this executable. Empty unless CMake found a built mind-the-ast.exe. */
-#ifndef MIND_THE_AST_UI_ANALYSER_PATH
-#define MIND_THE_AST_UI_ANALYSER_PATH ""
+   beside this executable. Empty unless CMake found a built envy-ast.exe. */
+#ifndef ENVY_AST_UI_ANALYSER_PATH
+#define ENVY_AST_UI_ANALYSER_PATH ""
 #endif
 
-namespace mind_the_ast::ui
+namespace envy_ast::ui
 {
     namespace
     {
@@ -161,12 +161,12 @@ namespace mind_the_ast::ui
 
     const char* build::Date()
     {
-        return MIND_THE_AST_UI_BUILD_DATE;
+        return ENVY_AST_UI_BUILD_DATE;
     }
 
     const char* build::Commit()
     {
-        return MIND_THE_AST_UI_BUILD_COMMIT;
+        return ENVY_AST_UI_BUILD_COMMIT;
     }
 
     std::filesystem::path Platform::ExeDir()
@@ -251,7 +251,7 @@ namespace mind_the_ast::ui
            run overwrite the first reader's report underneath them. */
         const std::filesystem::path where =
             base /
-            ("mind-the-ast-ui-" + std::to_string(static_cast<uint32_t>(::GetCurrentProcessId())));
+            ("envy-ast-ui-" + std::to_string(static_cast<uint32_t>(::GetCurrentProcessId())));
 
         std::filesystem::create_directories(where, error);
 
@@ -308,7 +308,7 @@ namespace mind_the_ast::ui
             return found;
         }
 
-        const std::string recorded = MIND_THE_AST_UI_ANALYSER_PATH;
+        const std::string recorded = ENVY_AST_UI_ANALYSER_PATH;
 
         if (!recorded.empty())
         {
@@ -887,7 +887,7 @@ namespace mind_the_ast::ui
 
         if (!state->finished.load())
         {
-            /* Exit code 3 in mind-the-ast's vocabulary: the tool did not complete. What
+            /* Exit code 3 in envy-ast's vocabulary: the tool did not complete. What
                it would have said is discarded with it, which is what the reader
                asked for by closing the window. */
             ::TerminateProcess(state->child, 3U);
@@ -919,4 +919,4 @@ namespace mind_the_ast::ui
         state->reading = nullptr;
         state->failing = nullptr;
     }
-} // namespace mind_the_ast::ui
+} // namespace envy_ast::ui

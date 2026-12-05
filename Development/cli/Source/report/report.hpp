@@ -21,15 +21,15 @@
 #include <metrics/metrics.hpp>
 #include <violation/violation.hpp>
 
-namespace mind_the_ast
+namespace envy_ast
 {
     /*
      *   One file the run read, as the SARIF lists it in
      *   `run.artifacts[]`.
      *
      *   A file the customer holds is named by its absolute path, like every result
-     *   is. A plan shipped with mind-the-ast is named by its file name under the
-     *   `MIND_THE_AST_PROFILES` base instead, so that the installation's path never
+     *   is. A plan shipped with envy-ast is named by its file name under the
+     *   `ENVY_AST_PROFILES` base instead, so that the installation's path never
      *   enters the SARIF, nor its digest, nor the evidence document ID that rests
      *   on that digest.
      */
@@ -37,7 +37,7 @@ namespace mind_the_ast
     {
         std::string role; // "compilation-database" | "configuration" | "plan" | "deviations"
         std::string uri;  // absolute and '/'-separated, or a file name under the base
-        std::string uri_base_id; // "MIND_THE_AST_PROFILES" for a shipped plan, empty otherwise
+        std::string uri_base_id; // "ENVY_AST_PROFILES" for a shipped plan, empty otherwise
         std::string sha256;      // lower-case hexadecimal
     };
 
@@ -84,7 +84,7 @@ namespace mind_the_ast
                            const std::string& content);
 
     /**
-     * @brief  Write a SARIF 2.1.0 report to <out_dir>/mind-the-ast.sarif.
+     * @brief  Write a SARIF 2.1.0 report to <out_dir>/envy-ast.sarif.
      * @param  violations Violations to render.
      * @param  catalog    Rule catalog, for the per-rule reporting descriptors.
      * @param  out_dir    Destination directory (created if needed).
@@ -107,7 +107,7 @@ namespace mind_the_ast
                      const SarifProvenance& provenance = SarifProvenance());
 
     /**
-     * @brief  Write a self-contained HTML report to <out_dir>/mind-the-ast.html.
+     * @brief  Write a self-contained HTML report to <out_dir>/envy-ast.html.
      * @param  violations Violations to render.
      * @param  catalog    Rule catalog, for the rule legend.
      * @param  out_dir    Destination directory (created if needed).
@@ -119,7 +119,7 @@ namespace mind_the_ast
                     const std::string& out_dir, const std::string& plan = std::string());
 
     /**
-     * @brief  Write the code metrics to <out_dir>/mind-the-ast-metrics.json.
+     * @brief  Write the code metrics to <out_dir>/envy-ast-metrics.json.
      * @param  metrics What the run measured.
      * @param  out_dir Destination directory (created if needed).
      * @return true on success.
@@ -128,7 +128,7 @@ namespace mind_the_ast
      * results of an analysis and has no notion of a measurement, so they could only
      * travel in a property bag that every existing consumer ignores — a contract
      * nobody reads and we would still have to keep. They get an artefact of their
-     * own instead, and it is a public contract like the other two: `.mind-the-ast/` is
+     * own instead, and it is a public contract like the other two: `.envy-ast/` is
      * internal and its layout may change, so without this a customer has no stable
      * way to get metrics out in CI.
      *
@@ -138,4 +138,4 @@ namespace mind_the_ast
      */
     bool write_metrics(const Metrics& metrics, const std::string& out_dir);
 
-} // namespace mind_the_ast
+} // namespace envy_ast

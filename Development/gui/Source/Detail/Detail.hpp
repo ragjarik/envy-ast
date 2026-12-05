@@ -29,7 +29,7 @@
 #include <cstdint>
 #include <string>
 
-namespace mind_the_ast::ui
+namespace envy_ast::ui
 {
     /*
      *   The finding detail pane.
@@ -467,4 +467,4 @@ namespace mind_the_ast::ui
         bool   copied      = false; ///< The last copy notice was about the extract.
         bool   rewind      = false; ///< A finding was just shown; the body starts at its top.
     };
-} // namespace mind_the_ast::ui
+} // namespace envy_ast::ui

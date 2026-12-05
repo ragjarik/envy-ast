@@ -22,7 +22,7 @@ namespace clang
     class ASTContext;
 } // namespace clang
 
-namespace mind_the_ast
+namespace envy_ast
 {
     /*
      *   One function definition, and what it costs to read.
@@ -124,4 +124,4 @@ namespace mind_the_ast
      * its facts count — and then left out of what is reported.
      */
     void filter_metrics(Metrics& metrics, const std::vector<std::string>& path_globs);
-} // namespace mind_the_ast
+} // namespace envy_ast

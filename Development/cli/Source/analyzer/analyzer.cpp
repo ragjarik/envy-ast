@@ -64,7 +64,7 @@
 #include <rules/rules.hpp>
 #include <sourcetext/sourcetext.hpp>
 
-namespace mind_the_ast
+namespace envy_ast
 {
     /*
      *   Frontend plumbing: a consumer that runs the rule set once the AST is built,
@@ -75,7 +75,7 @@ namespace mind_the_ast
      */
     namespace
     {
-        // Which language a translation unit is written in. mind-the-ast runs one rule set per
+        // Which language a translation unit is written in. envy-ast runs one rule set per
         // unit — the C detectors were written against a C syntax tree and say nothing
         // true about a C++ one (nine findings on 35 lines of ordinary C++, essentially
         // all wrong) — so the language decides which catalog's rules
@@ -674,7 +674,7 @@ namespace mind_the_ast
          *   Pin every parse to the bundled Clang resource directory so its builtin
          *   headers (<stdarg.h>, <stddef.h>, …) are used, rather than whatever the
          *   host's default toolchain provides. Baked in at build time (see the
-         *   MIND_THE_AST_CLANG_RESOURCE_DIR compile definition in
+         *   ENVY_AST_CLANG_RESOURCE_DIR compile definition in
          *   Development/cli/CMakeLists.txt); a no-op if the definition is absent.
          */
         /*
@@ -687,9 +687,9 @@ namespace mind_the_ast
          */
         const std::string& resource_directory()
         {
-#ifdef MIND_THE_AST_CLANG_RESOURCE_DIR
+#ifdef ENVY_AST_CLANG_RESOURCE_DIR
             static const std::string resolved =
-                shipped_path("resource", MIND_THE_AST_CLANG_RESOURCE_DIR);
+                shipped_path("resource", ENVY_AST_CLANG_RESOURCE_DIR);
 #else
             static const std::string resolved = shipped_path("resource", std::string());
 #endif
@@ -760,7 +760,7 @@ namespace mind_the_ast
          *   layer does not: its Driver is built for the host and given argv[0] only to find
          *   the driver MODE in. So a firmware build's database, whose every command begins
          *   with the cross compiler that builds it, had each unit parsed for the machine
-         *   mind-the-ast happened to run on.
+         *   envy-ast happened to run on.
          *
          *   Clang's own helper for this, inferTargetAndDriverMode, adds the target only
          *   when LLVM's target registry knows it. Nothing registers a target in a tool
@@ -1269,7 +1269,7 @@ namespace mind_the_ast
         }
 
         /* Why a compilation database is not UTF-8, or nothing. JSON is UTF-8 by
-           definition and Clang reads it so; mind-the-ast turns its `directory` and
+           definition and Clang reads it so; envy-ast turns its `directory` and
            `file` into std::filesystem paths, which under the UTF-8 process code
            page throw on anything else. A file that cannot be opened says nothing
            here: Clang's reader is what reports that. */
@@ -1607,7 +1607,7 @@ namespace mind_the_ast
         }
         result.translation_units = static_cast<uint32_t>(targets.size());
 
-        // A database with sources but nothing mind-the-ast reads is not something to report
+        // A database with sources but nothing envy-ast reads is not something to report
         // zero findings for: it is the wrong tool for that project, and saying so is the
         // useful answer.
         if (targets.empty() && (result.skipped_units > 0U))
@@ -2153,7 +2153,7 @@ namespace mind_the_ast
 
         // Every unit has been read, and a command the driver answered on stdout may
         // have set it to binary for the rest of the process: everything the run prints
-        // from here on is mind-the-ast's own, and is text.
+        // from here on is envy-ast's own, and is text.
         restore_text_stdout();
 
         if (!cwd_ec)
@@ -2741,4 +2741,4 @@ namespace mind_the_ast
         return run_over_database(database, paths, catalog, exclude_globs, no_report_globs,
                                  cache, 0U, standards, progress, unused_header_macros);
     }
-} // namespace mind_the_ast
+} // namespace envy_ast

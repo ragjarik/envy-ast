@@ -33,7 +33,7 @@
 #include <string>
 #include <vector>
 
-namespace mind_the_ast::ui
+namespace envy_ast::ui
 {
     /** @brief Which page of the project the reader is on. */
     enum class Page
@@ -474,4 +474,4 @@ namespace mind_the_ast::ui
         uint32_t deviated  = 0U; ///< …covered by an approved deviation.
         uint32_t covered   = 0U; ///< …covered by any record, approved or proposed.
     };
-} // namespace mind_the_ast::ui
+} // namespace envy_ast::ui

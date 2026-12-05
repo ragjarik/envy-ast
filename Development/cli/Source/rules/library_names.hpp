@@ -22,7 +22,7 @@
 #include <llvm/ADT/StringRef.h>
 #include <llvm/Support/Path.h>
 
-namespace mind_the_ast
+namespace envy_ast
 {
     namespace detail
     {
@@ -82,7 +82,7 @@ namespace mind_the_ast
 
         /*
          *   One Standard Library identifier a chapter-21 rule forbids: the rule that
-         *   forbids it, and what mind-the-ast suggests in its place.
+         *   forbids it, and what envy-ast suggests in its place.
          */
         struct BannedLibraryFunction
         {
@@ -106,7 +106,7 @@ namespace mind_the_ast
 
         /**
          * @brief  The MISRA C++ rule that forbids the same names as a chapter-21 C rule.
-         * @param  c_rule_id The mind-the-ast ID of the MISRA C rule.
+         * @param  c_rule_id The envy-ast ID of the MISRA C rule.
          * @return The MISRA C++ ID, or nullptr if C++ does not state the same thing.
          *
          * Only where the requirement is genuinely the same over the same names. Two
@@ -152,7 +152,7 @@ namespace mind_the_ast
 
         /**
          * @brief  Which rule forbids a name, for the language of the unit in hand.
-         * @return The mind-the-ast rule ID, or nullptr if that language does not forbid it.
+         * @return The envy-ast rule ID, or nullptr if that language does not forbid it.
          */
         template <typename Entry>
         inline const char* library_rule_for(const Entry& entry, bool cpp)
@@ -633,4 +633,4 @@ namespace mind_the_ast
             return nullptr;
         }
     } // namespace detail
-} // namespace mind_the_ast
+} // namespace envy_ast

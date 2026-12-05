@@ -3,7 +3,7 @@
 * © Iaroslav Zaikin, 2026
 *
 * Name: render.hpp
-* Description: The evidence model set as mind-the-ast-evidence.pdf.
+* Description: The evidence model set as envy-ast-evidence.pdf.
 ********************************************************************************
 */
 
@@ -17,7 +17,7 @@
 #include <date/date.hpp>
 #include <evidence/evidence.hpp>
 
-namespace mind_the_ast
+namespace envy_ast
 {
     /*
      *   What the PDF prints beyond the model: the issue's date and number, which the
@@ -34,7 +34,7 @@ namespace mind_the_ast
         // carries what the PDF prints. Empty, page 1 hatches it "not stated" and the
         // page header leaves it out.
 
-        // SHA-256 of mind-the-ast-evidence.json, which E.2 prints as its last row and
+        // SHA-256 of envy-ast-evidence.json, which E.2 prints as its last row and
         // which is not part of the document ID: the JSON carries the ID.
         std::string json_sha256;
 
@@ -50,7 +50,7 @@ namespace mind_the_ast
         std::size_t pages = 0U;
 
         // One line per placed run of text: page, field, box and the text as drawn.
-        // Diagnostic, for MIND_THE_AST_EVIDENCE_TRACE and the tests; never part of the
+        // Diagnostic, for ENVY_AST_EVIDENCE_TRACE and the tests; never part of the
         // document.
         std::string trace;
     };
@@ -60,10 +60,10 @@ namespace mind_the_ast
      * @param  inputs  The finalized model, the issue, and the faces.
      * @param  out     Receives the document.
      * @param  problem Says what failed: a face that cannot be read, a label of
-     *                 mind-the-ast's own that no face can draw, a line that does not add
+     *                 envy-ast's own that no face can draw, a line that does not add
      *                 up, or text that does not fit where it is set.
      * @return false when no document may be written; the caller exits 3.
      */
     bool compose_evidence_pdf(const EvidencePdfInputs& inputs, EvidencePdf& out,
                               std::string& problem);
-} // namespace mind_the_ast
+} // namespace envy_ast

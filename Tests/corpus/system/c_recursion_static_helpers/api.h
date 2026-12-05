@@ -11,8 +11,8 @@
    function with internal linkage is an entity of its own unit, so 'helper' in one unit
    calling the external function, and that function calling 'helper' in its own unit, is no
    cycle -- reading the two helpers as one would make one up. */
-#ifndef MIND_THE_AST_CORPUS_API_H
-#define MIND_THE_AST_CORPUS_API_H
+#ifndef ENVY_AST_CORPUS_API_H
+#define ENVY_AST_CORPUS_API_H
 
 #include <stdint.h>
 

@@ -35,7 +35,7 @@
 #include "rule_reporter.hpp"
 #include "rules.hpp"
 
-namespace mind_the_ast
+namespace envy_ast
 {
     namespace
     {
@@ -908,4 +908,4 @@ namespace mind_the_ast
                                                   directives, std::move(remapped), compiler),
                               /* ShouldOwnClient */ true);
     }
-} // namespace mind_the_ast
+} // namespace envy_ast

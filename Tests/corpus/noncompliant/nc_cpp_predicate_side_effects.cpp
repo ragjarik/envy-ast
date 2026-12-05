@@ -13,7 +13,7 @@
  * volatile one. The library may copy a predicate and calls it as often, and in whatever
  * order, it chooses, so such an effect has no settled meaning.
  *
- * The standard's own shape first, in mind-the-ast's words: a lambda handed to std::any_of
+ * The standard's own shape first, in envy-ast's words: a lambda handed to std::any_of
  * that counts, through a capture by reference, the elements it accepts -- reported at
  * the lambda, where the standard marks it. Then the other ways an object outlives the
  * call: a default capture by reference, the lambda's own static, an object of namespace

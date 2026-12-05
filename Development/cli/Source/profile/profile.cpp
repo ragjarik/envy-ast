@@ -35,9 +35,9 @@ namespace fs = std::filesystem;
 // rather than an arbitrary JSON blob. Naming the members explicitly also fixes the
 // wire format against a future member rename, which matters more here than
 // elsewhere because this file is committed by customers.
-template <> struct glz::meta<mind_the_ast::Profile>
+template <> struct glz::meta<envy_ast::Profile>
 {
-    using T = mind_the_ast::Profile;
+    using T = envy_ast::Profile;
 
     static constexpr auto value = object("$schema", &T::schema,            //
                                          "name", &T::name,                 //
@@ -48,7 +48,7 @@ template <> struct glz::meta<mind_the_ast::Profile>
                                          "deviations", &T::deviations);
 };
 
-namespace mind_the_ast
+namespace envy_ast
 {
     namespace
     {
@@ -127,8 +127,8 @@ namespace mind_the_ast
         // problem, solved once for both.
         std::string builtin_profile_directory()
         {
-#ifdef MIND_THE_AST_PROFILES_DIR
-            return shipped_path("profiles", MIND_THE_AST_PROFILES_DIR);
+#ifdef ENVY_AST_PROFILES_DIR
+            return shipped_path("profiles", ENVY_AST_PROFILES_DIR);
 #else
             return shipped_path("profiles", std::string());
 #endif
@@ -182,7 +182,7 @@ namespace mind_the_ast
         }
 
         // How a plan refers to a guideline, for a message. The reference as written is
-        // what the author will search their file for, so it leads; the resolved mind-the-ast
+        // what the author will search their file for, so it leads; the resolved envy-ast
         // ID follows, because that is what the finding will carry.
         std::string describe(const std::string& reference, const RuleInfo* rule)
         {
@@ -257,7 +257,7 @@ namespace mind_the_ast
 
     std::string project_profile_path()
     {
-        return (fs::path(".") / "mind-the-ast-profile.json").string();
+        return (fs::path(".") / "envy-ast-profile.json").string();
     }
 
     bool load_profile(const std::string& path, Profile& out, std::string& error)
@@ -316,7 +316,7 @@ namespace mind_the_ast
         if (!is_builtin_name(profile.extends))
         {
             std::string message = "profile '" + profile.name + "' extends '" + profile.extends +
-                                  "', which is not a profile shipped with mind-the-ast.";
+                                  "', which is not a profile shipped with envy-ast.";
             message += " Available:";
 
             for (const std::string& name : builtin_profile_names())
@@ -344,7 +344,7 @@ namespace mind_the_ast
         }
 
         // One level deep, a built-in name only — so there are no chains and no cycles
-        // to detect. A built-in that extended another would be a mind-the-ast defect, and
+        // to detect. A built-in that extended another would be a envy-ast defect, and
         // is refused here rather than followed.
         if (!base.extends.empty())
         {
@@ -454,7 +454,7 @@ namespace mind_the_ast
             if (!may_move(rule->category, entry.to))
             {
                 // The message says which way the standard permits, because that is the
-                // fact the author is missing — not that mind-the-ast disagreed with them.
+                // fact the author is missing — not that envy-ast disagreed with them.
                 std::string message =
                     "re-categorization of " + describe(entry.guideline, rule) + " from " +
                     rule->category + " to " + entry.to + " is not permitted. ";
@@ -1091,4 +1091,4 @@ namespace mind_the_ast
 
         return profile.name + " (extends " + profile.extends + ")";
     }
-} // namespace mind_the_ast
+} // namespace envy_ast

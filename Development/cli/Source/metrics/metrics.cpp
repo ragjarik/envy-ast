@@ -28,7 +28,7 @@
 
 #include <config/config.hpp>
 
-namespace mind_the_ast
+namespace envy_ast
 {
     namespace
     {
@@ -520,4 +520,4 @@ namespace mind_the_ast
                                                { return excluded(function.file); }),
                                 metrics.functions.end());
     }
-} // namespace mind_the_ast
+} // namespace envy_ast

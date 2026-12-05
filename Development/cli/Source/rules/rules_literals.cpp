@@ -12,7 +12,7 @@
 #include "literal_form.hpp"
 #include "rule_visitor.hpp"
 
-namespace mind_the_ast
+namespace envy_ast
 {
     namespace detail
     {
@@ -528,4 +528,4 @@ namespace mind_the_ast
                    "character type, or copy the text into an array of its own.";
         }
     } // namespace detail
-} // namespace mind_the_ast
+} // namespace envy_ast

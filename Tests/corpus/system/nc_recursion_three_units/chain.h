@@ -9,8 +9,8 @@
 
 /* R016 non-compliant (Rule 17.2): a cycle of three functions, one in each of three units.
    The function that only enters the cycle is not in it and is not reported. */
-#ifndef MIND_THE_AST_CORPUS_CHAIN_H
-#define MIND_THE_AST_CORPUS_CHAIN_H
+#ifndef ENVY_AST_CORPUS_CHAIN_H
+#define ENVY_AST_CORPUS_CHAIN_H
 
 #include <stdint.h>
 

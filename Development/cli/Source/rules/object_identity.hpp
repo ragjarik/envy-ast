@@ -15,7 +15,7 @@
 #include <clang/AST/ASTContext.h>
 #include <clang/AST/Expr.h>
 
-namespace mind_the_ast
+namespace envy_ast
 {
     namespace detail
     {
@@ -46,4 +46,4 @@ namespace mind_the_ast
          */
         std::string object_spelling(const clang::Expr* expr, clang::ASTContext& context);
     } // namespace detail
-} // namespace mind_the_ast
+} // namespace envy_ast

@@ -14,7 +14,7 @@
 #include "significant_name.hpp"
 #include "standard_library_names.hpp"
 
-namespace mind_the_ast
+namespace envy_ast
 {
     namespace detail
     {
@@ -1608,4 +1608,4 @@ namespace mind_the_ast
             }
         }
     } // namespace detail
-} // namespace mind_the_ast
+} // namespace envy_ast

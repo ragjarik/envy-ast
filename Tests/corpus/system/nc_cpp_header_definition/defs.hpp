@@ -16,8 +16,8 @@
    safe. 'inline' says so outright, a member function written in its class body
    and a constexpr object say it implicitly, and a template is meant to be seen
    wherever it is instantiated. */
-#ifndef MIND_THE_AST_NC_CPP_HEADER_DEFINITION_DEFS_H
-#define MIND_THE_AST_NC_CPP_HEADER_DEFINITION_DEFS_H
+#ifndef ENVY_AST_NC_CPP_HEADER_DEFINITION_DEFS_H
+#define ENVY_AST_NC_CPP_HEADER_DEFINITION_DEFS_H
 
 #include <cstdint>
 
@@ -61,4 +61,4 @@ namespace corpus
     void use_them();
 } // namespace corpus
 
-#endif /* MIND_THE_AST_NC_CPP_HEADER_DEFINITION_DEFS_H */
+#endif /* ENVY_AST_NC_CPP_HEADER_DEFINITION_DEFS_H */

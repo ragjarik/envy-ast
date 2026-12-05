@@ -12,7 +12,7 @@
  * whose call operator is not const, and one whose const call operator still writes
  * something that outlives the call.
  *
- * The standard's own second shape first, in mind-the-ast's words: a comparison class with a
+ * The standard's own second shape first, in envy-ast's words: a comparison class with a
  * call operator that is not const, named as the comparison of a std::set and reported at
  * the class, where the standard marks it, not at the set. On this toolchain the library
  * rejects an ordered container that is used with such a comparison, so set, multiset,

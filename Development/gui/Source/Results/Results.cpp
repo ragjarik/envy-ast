@@ -32,7 +32,7 @@
 #include <cstdio>
 #include <utility>
 
-namespace mind_the_ast::ui
+namespace envy_ast::ui
 {
     namespace
     {
@@ -2910,7 +2910,7 @@ namespace mind_the_ast::ui
         ImGui::TextDisabled("%s", left);
 
         char right[64];
-        std::snprintf(right, sizeof(right), "mind-the-ast.exe %s", build::version);
+        std::snprintf(right, sizeof(right), "envy-ast.exe %s", build::version);
 
         const float wide = ImGui::CalcTextSize(right).x;
 
@@ -3166,4 +3166,4 @@ namespace mind_the_ast::ui
             ImGui::PopFont();
         }
     }
-} // namespace mind_the_ast::ui
+} // namespace envy_ast::ui

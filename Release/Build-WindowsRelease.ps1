@@ -45,21 +45,21 @@ $repoRoot = Split-Path -Parent $PSScriptRoot
 $cliLists = Join-Path $repoRoot 'Development/cli/CMakeLists.txt'
 $project = [regex]::Match(
     (Get-Content -LiteralPath $cliLists -Raw),
-    '(?ms)\bproject\s*\(\s*mind-the-ast\s+VERSION\s+([0-9]+\.[0-9]+\.[0-9]+)')
+    '(?ms)\bproject\s*\(\s*envy-ast\s+VERSION\s+([0-9]+\.[0-9]+\.[0-9]+)')
 
 if (-not $project.Success) {
     throw "Could not read the product version from $cliLists"
 }
 
 $version = $project.Groups[1].Value
-$packageName = "mind-the-ast-$version-windows-x64"
+$packageName = "envy-ast-$version-windows-x64"
 $releaseRoot = Join-Path $PSScriptRoot 'windows'
 $stage = Join-Path $releaseRoot $packageName
 $archive = Join-Path $releaseRoot "$packageName.zip"
 $cliBuild = Join-Path $repoRoot 'Development/cli/build/windows'
 $guiBuild = Join-Path $repoRoot 'Development/gui/build/windows'
-$cli = Join-Path $cliBuild 'mind-the-ast.exe'
-$ui = Join-Path $guiBuild 'mind-the-ast-ui.exe'
+$cli = Join-Path $cliBuild 'envy-ast.exe'
+$ui = Join-Path $guiBuild 'envy-ast-ui.exe'
 $cmake = (Get-Command cmake -ErrorAction Stop).Source
 $ctest = (Get-Command ctest -ErrorAction Stop).Source
 
@@ -74,13 +74,13 @@ Invoke-Checked $cmake @('-S', (Join-Path $repoRoot 'Development/gui'), '-B', (Jo
 Invoke-Checked $cmake @('--build', (Join-Path $repoRoot 'Development/gui/out'), '--config', $Configuration, '--parallel')
 
 $buildInfo = (& $cli --version | Out-String)
-if ($buildInfo -notmatch "(?m)^mind-the-ast $([regex]::Escape($version))\r?$") {
+if ($buildInfo -notmatch "(?m)^envy-ast $([regex]::Escape($version))\r?$") {
     throw "The CLI does not report the expected version $version."
 }
 
 $clang = [regex]::Match($buildInfo, '(?m)^Clang/LLVM ([0-9]+)\.')
 if (-not $clang.Success) {
-    throw 'Could not determine the Clang resource directory version from mind-the-ast --version.'
+    throw 'Could not determine the Clang resource directory version from envy-ast --version.'
 }
 
 $resourceSource = Join-Path $repoRoot "Development/third_party/clang/lib/clang/$($clang.Groups[1].Value)"

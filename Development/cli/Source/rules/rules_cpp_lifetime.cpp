@@ -41,7 +41,7 @@
 #include "const_eval.hpp"
 #include "rule_visitor.hpp"
 
-namespace mind_the_ast
+namespace envy_ast
 {
     namespace detail
     {
@@ -5469,4 +5469,4 @@ namespace mind_the_ast
                    (reference && frame_objects_returned(value, false, objects, every));
         }
     } // namespace detail
-} // namespace mind_the_ast
+} // namespace envy_ast

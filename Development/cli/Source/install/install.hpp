@@ -11,7 +11,7 @@
 
 #include <string>
 
-namespace mind_the_ast
+namespace envy_ast
 {
     /*
      *   Where a shipped component was found, which the CLI reports when asked.
@@ -32,7 +32,7 @@ namespace mind_the_ast
     std::string installation_directory();
 
     /**
-     * @brief  Locate a file or directory shipped with mind-the-ast.
+     * @brief  Locate a file or directory shipped with envy-ast.
      * @param  relative  Its name relative to the installation, e.g. "rules.json".
      * @param  fallback  The build-time absolute path, used when it is not beside
      *                   the executable. May be empty.
@@ -41,4 +41,4 @@ namespace mind_the_ast
      */
     std::string shipped_path(const std::string& relative, const std::string& fallback,
                              InstallOrigin* origin = nullptr);
-} // namespace mind_the_ast
+} // namespace envy_ast

@@ -15,7 +15,7 @@
 #include <string>
 #include <vector>
 
-namespace mind_the_ast
+namespace envy_ast
 {
     /*
      *   One translation unit as the project describes it: the file, and the
@@ -94,4 +94,4 @@ namespace mind_the_ast
      * @return True when the file was written.
      */
     bool write_compilation_database(const ImportResult& result, const std::string& path);
-} // namespace mind_the_ast
+} // namespace envy_ast

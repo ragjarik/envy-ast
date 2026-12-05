@@ -22,7 +22,7 @@
 
 #include <imgui.h>
 
-namespace mind_the_ast::ui
+namespace envy_ast::ui
 {
     unsigned int Palette::Color(Accent accent, bool dark)
     {
@@ -124,4 +124,4 @@ namespace mind_the_ast::ui
 
         return ImGui::ColorConvertFloat4ToU32(parts);
     }
-} // namespace mind_the_ast::ui
+} // namespace envy_ast::ui

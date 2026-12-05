@@ -15,7 +15,7 @@
 #include <string>
 #include <vector>
 
-namespace mind_the_ast::ui
+namespace envy_ast::ui
 {
     /*
      *   How many translation units a project holds, and in which languages.
@@ -23,7 +23,7 @@ namespace mind_the_ast::ui
      *   Every figure the analyser worked out before parsing anything. `skipped` is
      *   units in neither language — assembly, a resource script — and it is worth
      *   showing: a database of four hundred assembly files and three C ones is a
-     *   project mind-the-ast is nearly the wrong tool for, and learning that from a
+     *   project envy-ast is nearly the wrong tool for, and learning that from a
      *   finished report is learning it late.
      */
     struct Units
@@ -35,7 +35,7 @@ namespace mind_the_ast::ui
     };
 
     /*
-     *   One `mind-the-ast describe` and what it said.
+     *   One `envy-ast describe` and what it said.
      *
      *   Asynchronous like every other child this window starts: Start() returns at
      *   once and Pump() is called from the frame loop until Finished() answers true.
@@ -47,7 +47,7 @@ namespace mind_the_ast::ui
     public: // Running
         /**
          * @brief Ask the analyser what a path is.
-         * @param analyser Where mind-the-ast.exe was found.
+         * @param analyser Where envy-ast.exe was found.
          * @param path     The project, as the intake screen resolved it.
          * @return true when the child started; Problem() says why not otherwise.
          */
@@ -129,4 +129,4 @@ namespace mind_the_ast::ui
 
         std::vector<std::string> warnings; ///< What the analyser said about the project.
     };
-} // namespace mind_the_ast::ui
+} // namespace envy_ast::ui

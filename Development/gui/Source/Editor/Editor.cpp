@@ -33,7 +33,7 @@
 #include <set>
 #include <utility>
 
-namespace mind_the_ast::ui
+namespace envy_ast::ui
 {
     namespace
     {
@@ -1416,7 +1416,7 @@ namespace mind_the_ast::ui
                                                "Agreed on" };
 
         static const char* const kNotes[] = {
-            "Written to mind-the-ast-profile.json in the project root, where every run finds it.",
+            "Written to envy-ast-profile.json in the project root, where every run finds it.",
             "Its entries are shown in place and marked. They are not copied.", "",
             "A plan is agreed between two parties, and an auditor reads this first.", ""
         };
@@ -2133,7 +2133,7 @@ namespace mind_the_ast::ui
 
         Source own;
 
-        own.label = "mind-the-ast-deviations.json";
+        own.label = "envy-ast-deviations.json";
         own.ours  = true;
         own.holds = deviations.Held();
 
@@ -2514,4 +2514,4 @@ namespace mind_the_ast::ui
 
         ImGui::EndChild();
     }
-} // namespace mind_the_ast::ui
+} // namespace envy_ast::ui

@@ -18,7 +18,7 @@
 
 #include <charconv>
 
-namespace mind_the_ast
+namespace envy_ast
 {
     namespace
     {
@@ -182,4 +182,4 @@ namespace mind_the_ast
         return padded(date.day, 2U) + "-" + padded(date.month, 2U) + "-" +
                padded(date.year, 4U);
     }
-} // namespace mind_the_ast
+} // namespace envy_ast

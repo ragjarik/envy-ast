@@ -18,8 +18,8 @@
    a string literal any piece of which the preprocessor made -- "from " __FILE__
    begins with one it did not -- and a name it pasted together. The anonymous union
    is compared, and no longer by the place its type was written. */
-#ifndef MIND_THE_AST_C_CPP_ODR_UNITS_PREPROCESSOR_SHARED_H
-#define MIND_THE_AST_C_CPP_ODR_UNITS_PREPROCESSOR_SHARED_H
+#ifndef ENVY_AST_C_CPP_ODR_UNITS_PREPROCESSOR_SHARED_H
+#define ENVY_AST_C_CPP_ODR_UNITS_PREPROCESSOR_SHARED_H
 
 #include <cstdint>
 
@@ -83,4 +83,4 @@ namespace corpus
     std::int32_t use_two();
 } // namespace corpus
 
-#endif /* MIND_THE_AST_C_CPP_ODR_UNITS_PREPROCESSOR_SHARED_H */
+#endif /* ENVY_AST_C_CPP_ODR_UNITS_PREPROCESSOR_SHARED_H */

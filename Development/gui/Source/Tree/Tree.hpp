@@ -26,7 +26,7 @@
 #include <string>
 #include <vector>
 
-namespace mind_the_ast::ui
+namespace envy_ast::ui
 {
     /*
      *   One row of the tree: a directory or a file.
@@ -189,4 +189,4 @@ namespace mind_the_ast::ui
         uint32_t              selected = kNoNode; ///< What the page is scoped to.
         std::string           root_path; ///< The root, forward-slashed, no trailing slash.
     };
-} // namespace mind_the_ast::ui
+} // namespace envy_ast::ui

@@ -11,8 +11,8 @@
    language guarantees will be identical in every translation unit that includes
    it — an inline function, a member function written in its class body, a
    template, and a constexpr object with no external linkage. */
-#ifndef MIND_THE_AST_C_CPP_HEADER_DEFINITION_DEFS_H
-#define MIND_THE_AST_C_CPP_HEADER_DEFINITION_DEFS_H
+#ifndef ENVY_AST_C_CPP_HEADER_DEFINITION_DEFS_H
+#define ENVY_AST_C_CPP_HEADER_DEFINITION_DEFS_H
 
 #include <cstdint>
 
@@ -52,4 +52,4 @@ namespace corpus
     std::int32_t use_them();
 } // namespace corpus
 
-#endif /* MIND_THE_AST_C_CPP_HEADER_DEFINITION_DEFS_H */
+#endif /* ENVY_AST_C_CPP_HEADER_DEFINITION_DEFS_H */

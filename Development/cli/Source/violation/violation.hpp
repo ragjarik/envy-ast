@@ -3,7 +3,7 @@
 * © Iaroslav Zaikin, 2026
 *
 * Name: violation.hpp
-* Description: The mind_the_ast::Violation finding type and its collection.
+* Description: The envy_ast::Violation finding type and its collection.
 *
 * Comment: One Violation is one rule broken at one source location. This is the
 *          user-facing and internal term for a diagnostic.
@@ -17,7 +17,7 @@
 #include <string>
 #include <vector>
 
-namespace mind_the_ast
+namespace envy_ast
 {
     /*
      *   A place a finding is related to, besides its own: where a macro that produced
@@ -29,24 +29,24 @@ namespace mind_the_ast
         std::string file;        // Source file path, spelled as Violation::file is
         uint32_t    line   = 0U; // 1-based line
         uint32_t    column = 0U; // 1-based column
-        std::string message;     // Original mind-the-ast wording: what this place is
+        std::string message;     // Original envy-ast wording: what this place is
     };
 
     /*
      *   A single finding: one rule broken at one source location. Every field
      *   appears in every output format. `message` is
-     *   always original mind-the-ast wording — never text from the referenced standard.
+     *   always original envy-ast wording — never text from the referenced standard.
      */
     struct Violation
     {
-        std::string rule_id;      // mind-the-ast rule ID, e.g. "R001"
+        std::string rule_id;      // envy-ast rule ID, e.g. "R001"
         std::string standard_ref; // External reference, number only
         std::string category;     // "Mandatory" | "Required" | "Advisory"
-        std::string severity;     // mind-the-ast severity, e.g. "warning"
+        std::string severity;     // envy-ast severity, e.g. "warning"
         std::string file;         // Source file path
         uint32_t    line   = 0U;  // 1-based line
         uint32_t    column = 0U;  // 1-based column
-        std::string message;      // Original mind-the-ast wording
+        std::string message;      // Original envy-ast wording
 
         // The same file, canonically — the identity behind the spelling in `file`.
         //
@@ -72,7 +72,7 @@ namespace mind_the_ast
         // "off" loses the argument, "on" without deviations makes the build fail
         // forever, and this is the missing third state.
         //
-        // Approved and proposed are kept apart because mind-the-ast *ships* deviation
+        // Approved and proposed are kept apart because envy-ast *ships* deviation
         // records in its built-in profiles. They are starting points to be reviewed
         // and signed, so an unsigned one must document the intent without quietly
         // weakening the build.
@@ -142,4 +142,4 @@ namespace mind_the_ast
      * Stable ordering is required so CI diffs stay meaningful.
      */
     void sort_violations(Violations& violations);
-} // namespace mind_the_ast
+} // namespace envy_ast

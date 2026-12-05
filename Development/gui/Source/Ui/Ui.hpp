@@ -26,7 +26,7 @@
 #include <string>
 #include <vector>
 
-namespace mind_the_ast::ui
+namespace envy_ast::ui
 {
     /** @brief Which screen the content pane is showing. */
     enum class Screen
@@ -136,4 +136,4 @@ namespace mind_the_ast::ui
 
         RunState seen = RunState::Idle; ///< Run state as of the previous frame.
     };
-} // namespace mind_the_ast::ui
+} // namespace envy_ast::ui

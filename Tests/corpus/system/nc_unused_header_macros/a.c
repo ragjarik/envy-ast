@@ -8,7 +8,7 @@
 */
 
 /* R055 (2.5) non-compliant, asked of the program's headers as well as of each main file
-   -- the group asks for it with the directive below, as 'mind-the-ast analyse
+   -- the group asks for it with the directive below, as 'envy-ast analyse
    --unused-header-macros' does.
 
    A header's macro is reported when no unit of the program expands, tests or removes its

@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/media/hero-dark.png">
-  <img alt="mind-the-ast — 375 guidelines. One exit code. No network. A static analyser for MISRA C:2025 and MISRA C++:2023; beside it, its viewer on Lua 5.4.8: 33 translation units, 8 238 findings, 0 parse failures." src=".github/media/hero-light.png" width="100%">
+  <img alt="envy-ast — 375 guidelines. One exit code. No network. A static analyser for MISRA C:2025 and MISRA C++:2023; beside it, its viewer on Lua 5.4.8: 33 translation units, 8 238 findings, 0 parse failures." src=".github/media/hero-light.png" width="100%">
 </picture>
 
 <br>
@@ -39,25 +39,25 @@
 
 ## Three commands from a build to a verdict.
 
-mind-the-ast reads a **compilation database**, because C and C++ mean what their flags say they mean. Scanning a folder for `.c` files is not analysing a program.
+envy-ast reads a **compilation database**, because C and C++ mean what their flags say they mean. Scanning a folder for `.c` files is not analysing a program.
 
 **01 · Get the compile commands** — from CMake with a Ninja or Makefile generator, or from an MSBuild project or solution, property sheets included.
 
 ```powershell
 cmake -S . -B build -G Ninja -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
-mind-the-ast import app.sln --out=build/compile_commands.json
+envy-ast import app.sln --out=build/compile_commands.json
 ```
 
 **02 · Analyse, and write the reports** — one command, because a tool whose exit code is a verdict cannot gate its output on that verdict. The reports are on disk before the build is failed.
 
 ```powershell
-mind-the-ast analyse --compile-db=build/compile_commands.json --format=sarif,html --out=reports
+envy-ast analyse --compile-db=build/compile_commands.json --format=sarif,html --out=reports
 ```
 
-**03 · Read the SARIF, or just the exit code** — every finding has a rule, the level its category maps to, a message in mind-the-ast's own words, and a file, line and column.
+**03 · Read the SARIF, or just the exit code** — every finding has a rule, the level its category maps to, a message in envy-ast's own words, and a file, line and column.
 
 ```powershell
-jq '.runs[0].results | length' reports/mind-the-ast.sarif     # 8238 on Lua 5.4.8
+jq '.runs[0].results | length' reports/envy-ast.sarif     # 8238 on Lua 5.4.8
 ```
 
 What a run says at the end — here on Lua 5.4.8, 33 translation units:
@@ -66,11 +66,11 @@ What a run says at the end — here on Lua 5.4.8, 33 translation units:
 Analysed 33 translation unit(s); 8238 violation(s); 0 parse failure(s).
 Compliance: 0 Mandatory, 4306 Required, 3932 Advisory.
 This run does not satisfy the plan: 4306 finding(s) must be fixed or covered by an approved deviation.
-Wrote sarif report to reports\mind-the-ast.sarif
-Wrote html report to reports\mind-the-ast.html
+Wrote sarif report to reports\envy-ast.sarif
+Wrote html report to reports\envy-ast.html
 ```
 
-No build set up yet? Name the sources directly — `mind-the-ast analyse src -r --std=c11 -I include` — but a guessed file list is a different program from the one that is built, so the whole-program guidelines are least reliable that way. `mind-the-ast help` and `mind-the-ast <command> --help` describe every command and flag.
+No build set up yet? Name the sources directly — `envy-ast analyse src -r --std=c11 -I include` — but a guessed file list is a different program from the one that is built, so the whole-program guidelines are least reliable that way. `envy-ast help` and `envy-ast <command> --help` describe every command and flag.
 
 <br>
 
@@ -86,11 +86,11 @@ A translation unit's language is decided the way the build decides it — a `-x`
   <img alt="MISRA C:2025, R001 to R212: 202 of the 212 catalogued guidelines detected; of the ten without a detector, eight are declined on purpose and two are unreachable on this toolchain. MISRA C++:2023, R300 to R478: 173 of 179 detected, all five Mandatory guidelines among them; the six without a detector are declined on purpose." src=".github/media/standards-light.png" width="100%">
 </picture>
 
-**The catalog is not the whole of MISRA C:2025.** The standard publishes 223 guidelines, 22 directives and 201 rules. The catalog holds every rule and 11 of the directives, so 202 of 212 is a share of the catalog; of the whole standard, 202 of 223 have a detector. The other 11 are directives the catalog does not hold at all, Dir 1.1, 3.1, 4.1, 4.2, 4.7, 4.11, 4.13, 4.14, 4.15, 5.1 and 5.2: process or documentation directives that no source file can answer, or ones that need whole-program value, taint or concurrency analysis, which mind-the-ast does not perform. A project answers those by its own process, and `mind-the-ast rules --help` and the evidence report both say so. MISRA C++:2023 publishes 179 guidelines, all of them catalogued.
+**The catalog is not the whole of MISRA C:2025.** The standard publishes 223 guidelines, 22 directives and 201 rules. The catalog holds every rule and 11 of the directives, so 202 of 212 is a share of the catalog; of the whole standard, 202 of 223 have a detector. The other 11 are directives the catalog does not hold at all, Dir 1.1, 3.1, 4.1, 4.2, 4.7, 4.11, 4.13, 4.14, 4.15, 5.1 and 5.2: process or documentation directives that no source file can answer, or ones that need whole-program value, taint or concurrency analysis, which envy-ast does not perform. A project answers those by its own process, and `envy-ast rules --help` and the evidence report both say so. MISRA C++:2023 publishes 179 guidelines, all of them catalogued.
 
 **26 of the 27 Mandatory guidelines are detected** — the category a project may never deviate from. The 27th, MISRA C:2025 Rule 21.22, is about `<tgmath.h>`, which does not compile against the MSVC runtime; Rule 21.11 bans that header outright, so a conforming project never reaches it.
 
-The declined guidelines ask for a judgement the source does not record — telling commented-out code from prose, or where start-up ends — or would only repeat what other guidelines already report. Each has its reason in [`undetected_reasons.inc`](Development/cli/Source/catalog/undetected_reasons.inc), and `mind-the-ast rules` lists exactly what an installation detects.
+The declined guidelines ask for a judgement the source does not record — telling commented-out code from prose, or where start-up ends — or would only repeat what other guidelines already report. Each has its reason in [`undetected_reasons.inc`](Development/cli/Source/catalog/undetected_reasons.inc), and `envy-ast rules` lists exactly what an installation detects.
 
 ### Six places a guideline can be seen from
 
@@ -101,7 +101,7 @@ Choosing where a detector goes is a question of which layer can see the construc
   <img alt="01 Syntax tree: one traversal per unit, where most rules live and the essential type model is applied. 02 Whole program: declarations and uses merged across files. 03 Preprocessor: directives, includes and macro expansions. 04 Tokens: a directive re-lexed exactly as written. 05 Comments: answered here or nowhere. 06 Diagnostics: constructs the language rejects, matched one stable diagnostic at a time." src=".github/media/layers-light.png" width="100%">
 </picture>
 
-**Built on a real front end.** mind-the-ast is not a pattern matcher over text: it parses with Clang/LLVM 22.1.8, linked in statically, so it sees what the compiler sees — the essential type of a bit-field, a macro that expands to nothing, a declaration whose linkage decides whether two files are talking about the same entity. A unit that faults is named, skipped and reported as a defect in the analyser rather than in your code; it never takes the run with it.
+**Built on a real front end.** envy-ast is not a pattern matcher over text: it parses with Clang/LLVM 22.1.8, linked in statically, so it sees what the compiler sees — the essential type of a bit-field, a macro that expands to nothing, a declaration whose linkage decides whether two files are talking about the same entity. A unit that faults is named, skipped and reported as a defect in the analyser rather than in your code; it never takes the run with it.
 
 <br>
 
@@ -138,7 +138,7 @@ The guideline, everywhere, written into the project's plan. The standard permits
 
 <sub>The plan editor offers only the moves the standard permits, and shows what each would do to the run on screen before anything is written. Here Dir 4.6 is previewed as Disapplied: 3 932 Advisory findings become 1 922, and the exit code stays 1 because Required still dominates.</sub>
 
-A plan lives in the project as `mind-the-ast-profile.json` and is committed with it. Raising a guideline is always allowed; any move the standard does not permit is refused **before a single source file is read**, with exit code 2. Three plans ship — `strict`, `embedded` and `desktop` — and a project's own can extend one:
+A plan lives in the project as `envy-ast-profile.json` and is committed with it. Raising a guideline is always allowed; any move the standard does not permit is refused **before a single source file is read**, with exit code 2. Three plans ship — `strict`, `embedded` and `desktop` — and a project's own can extend one:
 
 ```json
 {
@@ -186,7 +186,7 @@ Every capability is reachable from the command line, because the command line is
 **GitHub Actions**
 
 ```yaml
-- uses: ragjarik/mind-the-ast@v1
+- uses: ragjarik/envy-ast@v1
   with:
     version: 1.0.2
     compile-db: build/compile_commands.json
@@ -197,8 +197,8 @@ Every capability is reachable from the command line, because the command line is
 - uses: actions/upload-artifact@v4
   if: always()
   with:
-    name: mind-the-ast-sarif
-    path: reports/mind-the-ast.sarif
+    name: envy-ast-sarif
+    path: reports/envy-ast.sarif
 ```
 
 Use a Windows runner such as `windows-latest`. The Action downloads the selected release, verifies its SHA-256, and returns the analyser's own exit code. `version` selects the `v<version>` release; `args` accepts any additional `analyse` flags. The `report-dir` and `exit-code` outputs are available to later steps.
@@ -212,12 +212,12 @@ Use a Windows runner such as `windows-latest`. The Action downloads the selected
 compliance:
   script:
     - >
-      mind-the-ast analyse
+      envy-ast analyse
       --compile-db=compile_commands.json
       --format=sarif --out=reports
   artifacts:
     when: always
-    paths: [ reports/mind-the-ast.sarif ]
+    paths: [ reports/envy-ast.sarif ]
 ```
 
 </td>
@@ -233,7 +233,7 @@ The analyser needs no service, daemon, licence server or network call; the GitHu
 
 ## Speed, measured rather than claimed.
 
-Each project on its own compilation database, the public build, one machine with six cores and twelve threads, the median of three runs. Lines are counted by mind-the-ast's own metrics, headers included.
+Each project on its own compilation database, the public build, one machine with six cores and twelve threads, the median of three runs. Lines are counted by envy-ast's own metrics, headers included.
 
 | Project | Units | Files | Lines | Findings | Time |
 |---|--:|--:|--:|--:|--:|
@@ -254,14 +254,14 @@ A second run with `--incremental` caches the whole-program facts as well as the 
 
 ## It starts where a project does: drop one in.
 
-`mind-the-ast-ui.exe` is a native window over the command line, and computes nothing itself: it runs `mind-the-ast.exe` as a separate process and reads back the reports it wrote. Drop a folder, a `.sln`, a `.vcxproj` or a `compile_commands.json` on it, choose a plan, and read the findings by file, rule or text.
+`envy-ast-ui.exe` is a native window over the command line, and computes nothing itself: it runs `envy-ast.exe` as a separate process and reads back the reports it wrote. Drop a folder, a `.sln`, a `.vcxproj` or a `compile_commands.json` on it, choose a plan, and read the findings by file, rule or text.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/media/project-dark.png">
   <img alt="The project page on Lua 5.4.8: the project tree with findings per file, the metrics of the whole project, the counts by category — 0 Mandatory, 4 306 Required, 3 932 Advisory — and the findings with their guideline, message and location." src=".github/media/project-light.png" width="100%">
 </picture>
 
-A finding opens in full — the guideline's requirement in mind-the-ast's own words, the analyser's message, the source around it — with the one instrument its category admits: **Deviate** for a Required guideline, **Disapply** for an Advisory one, nothing at all for a Mandatory one.
+A finding opens in full — the guideline's requirement in envy-ast's own words, the analyser's message, the source around it — with the one instrument its category admits: **Deviate** for a Required guideline, **Disapply** for an Advisory one, nothing at all for a Mandatory one.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/media/detail-dark.png">
@@ -277,13 +277,13 @@ A finding opens in full — the guideline's requirement in mind-the-ast's own wo
 
 ## The tool produces the evidence. A person signs for it.
 
-`mind-the-ast analyse --format=sarif,evidence,pdf` writes `mind-the-ast-evidence.json` and `mind-the-ast-evidence.pdf`: what was analysed and by what, the verdict, every guideline's status, the plan and its records, and a sign-off page. The PDF is PDF/A-2b, written by mind-the-ast's own writer with embedded fonts. Every figure in it is checked against one computed another way, and a run where they disagree writes no document at all.
+`envy-ast analyse --format=sarif,evidence,pdf` writes `envy-ast-evidence.json` and `envy-ast-evidence.pdf`: what was analysed and by what, the verdict, every guideline's status, the plan and its records, and a sign-off page. The PDF is PDF/A-2b, written by envy-ast's own writer with embedded fonts. Every figure in it is checked against one computed another way, and a run where they disagree writes no document at all.
 
 <p align="center">
   <img alt="The first two pages of the evidence report for Lua 5.4.8: identification, the verdict — does not satisfy the published categories, 4 306 findings to fix or cover — Statement 1 with the findings by category, Statement 2 on deviation records, Statement 3 with the status of all 212 catalogued guidelines, and the sign-off." src=".github/media/evidence.png" width="100%">
 </p>
 
-The document records the evidence; a compliance claim is still made by the project, for the project, on its own process. mind-the-ast certifies nothing.
+The document records the evidence; a compliance claim is still made by the project, for the project, on its own process. envy-ast certifies nothing.
 
 <br>
 
@@ -334,8 +334,8 @@ powershell -ExecutionPolicy Bypass -File Release/Build-WindowsRelease.ps1
 The script configures and builds both executables in `Release`, runs the full corpus, verifies the CLI's reported version, and assembles both programs, the rule catalogs, profiles, PDF fonts, Clang resource headers, licences and notices. It writes these files under `Release/windows/`:
 
 ```text
-mind-the-ast-1.0.2-windows-x64.zip
-mind-the-ast-1.0.2-windows-x64.zip.sha256
+envy-ast-1.0.2-windows-x64.zip
+envy-ast-1.0.2-windows-x64.zip.sha256
 ```
 
 Publish both as assets of the GitHub Release tagged `v1.0.2`. The consumer Action in the root `action.yml` downloads exactly that archive and checksum; no release workflow is required. `-SkipTests` is available for local packaging iterations, not for a release candidate.
@@ -347,11 +347,11 @@ Publish both as assets of the GitHub Release tagged `v1.0.2`. The consumer Actio
 
 ## Not affiliated, not yet qualified, not a certificate.
 
-MISRA is a registered trademark of The MISRA Consortium Limited. **mind-the-ast is not affiliated with, endorsed by or certified by The MISRA Consortium.**
+MISRA is a registered trademark of The MISRA Consortium Limited. **envy-ast is not affiliated with, endorsed by or certified by The MISRA Consortium.**
 
-mind-the-ast contains no part of the MISRA guidelines. Guideline numbers, categories and editions are cited only to identify what is checked; every description in its catalogs is mind-the-ast's own wording. To read what a guideline requires — its amplification, exceptions and examples — buy the standard from MISRA.
+envy-ast contains no part of the MISRA guidelines. Guideline numbers, categories and editions are cited only to identify what is checked; every description in its catalogs is envy-ast's own wording. To read what a guideline requires — its amplification, exceptions and examples — buy the standard from MISRA.
 
-mind-the-ast is **not a qualified tool yet**: no qualification evidence is supplied for any safety standard today, and nothing here is a certificate of compliance. Its findings are evidence for the people who answer for the code.
+envy-ast is **not a qualified tool yet**: no qualification evidence is supplied for any safety standard today, and nothing here is a certificate of compliance. Its findings are evidence for the people who answer for the code.
 
 **A qualification package is proposed.** It would be the evidence a safety process asks of a tool before relying on its output — the tool qualification DO-178C asks for through DO-330, the confidence in a software tool of ISO 26262-8 or IEC 61508-3. It is planned, and not available yet.
 

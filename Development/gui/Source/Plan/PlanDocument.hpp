@@ -23,7 +23,7 @@
 #include <string>
 #include <vector>
 
-namespace mind_the_ast::ui
+namespace envy_ast::ui
 {
     namespace plan
     {
@@ -81,7 +81,7 @@ namespace mind_the_ast::ui
             std::vector<Deviation>        deviations;
         };
     } // namespace plan
-} // namespace mind_the_ast::ui
+} // namespace envy_ast::ui
 
 /* "$schema" is not a legal member name, so it is named here. It is optional: a
    file this window creates carries none, because a project's plan is committed
@@ -90,9 +90,9 @@ namespace mind_the_ast::ui
    project put it there. An absent value is not written back. This
    specialisation and the one in profile.cpp are the same wire format written
    twice, which is the one duplication this header cannot remove. */
-template <> struct glz::meta<mind_the_ast::ui::plan::Profile>
+template <> struct glz::meta<envy_ast::ui::plan::Profile>
 {
-    using T = mind_the_ast::ui::plan::Profile;
+    using T = envy_ast::ui::plan::Profile;
 
     static constexpr auto value = object("$schema", &T::schema,            //
                                          "name", &T::name,                 //

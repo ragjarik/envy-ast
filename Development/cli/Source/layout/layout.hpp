@@ -20,7 +20,7 @@
 #include <pdf/pdf.hpp>
 #include <truetype/truetype.hpp>
 
-namespace mind_the_ast::layout
+namespace envy_ast::layout
 {
     using pdf::Colour;
     using pdf::Unit;
@@ -31,7 +31,7 @@ namespace mind_the_ast::layout
      */
     enum class FaceRole : uint8_t
     {
-        Title, // Bricolage Grotesque SemiBold -- mind-the-ast's fixed English titles only
+        Title, // Bricolage Grotesque SemiBold -- envy-ast's fixed English titles only
         Body,
         BodySemiBold,
         BodyBold,
@@ -123,7 +123,7 @@ namespace mind_the_ast::layout
      */
     enum class Origin : uint8_t
     {
-        Own,     // mind-the-ast's fixed wording: every code point must be drawable
+        Own,     // envy-ast's fixed wording: every code point must be drawable
         Customer // the project's: what cannot be drawn is substituted, never refused
     };
 
@@ -182,7 +182,7 @@ namespace mind_the_ast::layout
     struct Wrapped
     {
         std::vector<std::vector<Glyph>> lines;
-        bool                            own = true; // every span was mind-the-ast's own wording
+        bool                            own = true; // every span was envy-ast's own wording
     };
 
     /*
@@ -206,7 +206,7 @@ namespace mind_the_ast::layout
         Box         cell; // what they were given
         std::string field;
         std::string text;              // as drawn, after substitution, UTF-8
-        bool        own       = false; // every span of it was mind-the-ast's own wording
+        bool        own       = false; // every span of it was envy-ast's own wording
         bool        truncated = false; // it ends in the ellipsis the rule adds
     };
 
@@ -253,12 +253,12 @@ namespace mind_the_ast::layout
         /**
          * @brief  Shape text: pick each code point's face from its role's chain,
          *         substitute what a customer's text cannot draw, refuse what
-         *         mind-the-ast's own cannot.
+         *         envy-ast's own cannot.
          * @param  spans   The text.
          * @param  field   What it is, for the refusal and the registry.
          * @param  glyphs  Receives the glyphs.
          * @param  problem Names the code point and the field when refused.
-         * @return false when mind-the-ast's own text needs a glyph no face carries.
+         * @return false when envy-ast's own text needs a glyph no face carries.
          */
         bool shape(const std::vector<Span>& spans, const std::string& field,
                    std::vector<Glyph>& glyphs, std::string& problem);
@@ -377,7 +377,7 @@ namespace mind_the_ast::layout
 
         /**
          * @brief  Check every placed run: inside its cell, clear of every other,
-         *         and -- when it is mind-the-ast's own wording -- not cut short.
+         *         and -- when it is envy-ast's own wording -- not cut short.
          * @param  problem Names the first run that is not.
          * @return true when the pages can be printed.
          */
@@ -485,4 +485,4 @@ namespace mind_the_ast::layout
      * @return Its bytes.
      */
     std::string utf8(uint32_t code_point);
-} // namespace mind_the_ast::layout
+} // namespace envy_ast::layout

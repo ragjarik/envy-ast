@@ -23,7 +23,7 @@
 #include <fstream>
 #include <iterator>
 
-namespace mind_the_ast::ui
+namespace envy_ast::ui
 {
     namespace
     {
@@ -103,8 +103,8 @@ namespace mind_the_ast::ui
             }
         }
 
-#ifdef MIND_THE_AST_UI_PROFILES_DIR
-        const std::filesystem::path recorded(MIND_THE_AST_UI_PROFILES_DIR);
+#ifdef ENVY_AST_UI_PROFILES_DIR
+        const std::filesystem::path recorded(ENVY_AST_UI_PROFILES_DIR);
 
         if (!recorded.empty() && std::filesystem::is_directory(recorded, error))
         {
@@ -151,7 +151,7 @@ namespace mind_the_ast::ui
             }
 
             /* Named by its file rather than by what it calls itself. A
-               reader recognises `mind-the-ast-profile.json` — it is the name the
+               reader recognises `envy-ast-profile.json` — it is the name the
                analyser auto-loads and the name in their repository — where
                the `name` inside it is whatever somebody once typed. */
             choice.name = kFileName;
@@ -688,4 +688,4 @@ namespace mind_the_ast::ui
 
         return true;
     }
-} // namespace mind_the_ast::ui
+} // namespace envy_ast::ui

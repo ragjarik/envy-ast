@@ -18,8 +18,8 @@
    and read the two copies of every function here as two definitions until the review
    of the batch compared what the names resolve to as well. Record is the control: a
    type was always compared canonically. */
-#ifndef MIND_THE_AST_C_CPP_ODR_UNITS_LOOKUP_SHARED_H
-#define MIND_THE_AST_C_CPP_ODR_UNITS_LOOKUP_SHARED_H
+#ifndef ENVY_AST_C_CPP_ODR_UNITS_LOOKUP_SHARED_H
+#define ENVY_AST_C_CPP_ODR_UNITS_LOOKUP_SHARED_H
 
 #include <cstddef>
 #include <cstdint>
@@ -52,4 +52,4 @@ namespace corpus
     std::int32_t use_two();
 } // namespace corpus
 
-#endif /* MIND_THE_AST_C_CPP_ODR_UNITS_LOOKUP_SHARED_H */
+#endif /* ENVY_AST_C_CPP_ODR_UNITS_LOOKUP_SHARED_H */

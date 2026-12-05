@@ -4,7 +4,7 @@
 * © Iaroslav Zaikin, 2026
 *
 * Name: platform_win32.manifest
-* Description: The application manifest merged into mind-the-ast.exe on Windows.
+* Description: The application manifest merged into envy-ast.exe on Windows.
 *
 * Comment: It declares one thing: the process's ANSI code page is UTF-8
 *          (activeCodePage, honoured from Windows 10 version 1903). Without it
@@ -15,7 +15,7 @@
 *          reads every narrow path as UTF-8, disagreed with both. Declared here,
 *          argv, getenv, the ANSI file APIs and the path constructor are UTF-8 for
 *          the whole process on a machine of any locale, which is what the
-*          compilation database and every file mind-the-ast reads already are
+*          compilation database and every file envy-ast reads already are
 *
 *          Merged by the linker with the manifest it generates itself (the UAC
 *          asInvoker section), so this file carries nothing else. It is added to

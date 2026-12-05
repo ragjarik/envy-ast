@@ -53,14 +53,14 @@
 
 namespace fs = std::filesystem;
 
-namespace mind_the_ast
+namespace envy_ast
 {
     /*
      *   The exported shape of `rules`, deliberately separate from RuleInfo.
      *
      *   RuleInfo may be reorganised; this is a contract, and `schema` is what lets
      *   a consumer tell one version of it from another without guessing from the
-     *   fields present. The same convention `mind-the-ast-metrics.json` already follows.
+     *   fields present. The same convention `envy-ast-metrics.json` already follows.
      */
     /*
      *   The exported shape of `describe`.
@@ -106,7 +106,7 @@ namespace mind_the_ast
 
         struct DescribeDocument
         {
-            std::string schema = "mind-the-ast-describe/1";
+            std::string schema = "envy-ast-describe/1";
 
             // The subject, echoed. It carries nothing the caller lacks -- and a document
             // that does not name what it describes cannot be filed, pasted into a report,
@@ -165,7 +165,7 @@ namespace mind_the_ast
 
         struct RulesDocument
         {
-            std::string              schema = "mind-the-ast-rules/1";
+            std::string              schema = "envy-ast-rules/1";
             std::string              profile;
             std::vector<std::string> standards;
             uint32_t                 count = 0U;
@@ -191,7 +191,7 @@ namespace mind_the_ast
          *   it started (refuse_unreadable_installation).
          */
         constexpr const char* legacy_cause_note =
-            "note: this Windows does not run mind-the-ast in UTF-8, which it does from Windows 10 "
+            "note: this Windows does not run envy-ast in UTF-8, which it does from Windows 10 "
             "version 1903, so a name outside ASCII that the run read -- an argument, the "
             "working directory, a path in the compilation database or in a file it read -- "
             "may be the cause; the run did not complete.\n";
@@ -265,7 +265,7 @@ namespace mind_the_ast
         void on_llvm_fatal_error(void* /*user_data*/, const char* reason, bool /*crash_diag*/)
         {
             end_on_fatal_error(
-                "error: mind-the-ast stopped on a fatal error Clang/LLVM reported: ", reason,
+                "error: envy-ast stopped on a fatal error Clang/LLVM reported: ", reason,
                 process_code_page_is_utf8()
                     ? "note: the message is Clang/LLVM's own and says what it "
                       "could not do; the run did not complete.\n"
@@ -278,7 +278,7 @@ namespace mind_the_ast
 
         void on_llvm_bad_alloc(void* /*user_data*/, const char* reason, bool /*crash_diag*/)
         {
-            end_on_fatal_error("error: mind-the-ast ran out of memory: ", reason, out_of_memory_note);
+            end_on_fatal_error("error: envy-ast ran out of memory: ", reason, out_of_memory_note);
         }
 
         /*
@@ -287,7 +287,7 @@ namespace mind_the_ast
          *   which run_unit_guarded catches and the run names as a unit that ran out
          *   of memory, every other unit analysed and every report written. Anywhere
          *   else nothing catches it as what it is -- the backstop called it a defect
-         *   in mind-the-ast, and a worker thread past the guard ended the process with
+         *   in envy-ast, and a worker thread past the guard ended the process with
          *   0xC0000409 -- so the run ends here, with the one out-of-memory error and
          *   exit 3, as LLVM's own allocators end it.
          */
@@ -298,13 +298,13 @@ namespace mind_the_ast
                 throw std::bad_alloc();
             }
 
-            end_on_fatal_error("error: mind-the-ast ran out of memory: ", "Allocation failed",
+            end_on_fatal_error("error: envy-ast ran out of memory: ", "Allocation failed",
                                out_of_memory_note);
         }
 
-        const std::string mind_the_ast_dir()
+        const std::string envy_ast_dir()
         {
-            return (fs::path(".") / ".mind-the-ast").string();
+            return (fs::path(".") / ".envy-ast").string();
         }
 
         /*
@@ -369,8 +369,8 @@ namespace mind_the_ast
                             return false;
                         }
 
-                        // .mind-the-ast holds this tool's own state, never the project's source.
-                        if (it->is_directory(ec) && (it->path().filename() == ".mind-the-ast"))
+                        // .envy-ast holds this tool's own state, never the project's source.
+                        if (it->is_directory(ec) && (it->path().filename() == ".envy-ast"))
                         {
                             it.disable_recursion_pending();
                             continue;
@@ -414,7 +414,7 @@ namespace mind_the_ast
          *   decision, not a matter of taste.** Reading the value from the *next*
          *   argument cannot tell a missing value from the flag that follows it, so
          *
-         *       mind-the-ast analyse --compile-db --incremental
+         *       envy-ast analyse --compile-db --incremental
          *
          *   silently analyses a compilation database named "--incremental". Nothing
          *   stops; the run simply reports about a program that does not exist. Every
@@ -459,7 +459,7 @@ namespace mind_the_ast
         {
             return usage_error("'" + key + "' takes its value with '=': write " + key + "=<" +
                                    placeholder + ">.",
-                               "Try 'mind-the-ast help " + std::string(command) + "'.");
+                               "Try 'envy-ast help " + std::string(command) + "'.");
         }
 
         /*
@@ -470,7 +470,7 @@ namespace mind_the_ast
         int takes_no_value(const std::string& key, const char* command)
         {
             return usage_error("'" + key + "' is a switch and takes no value.",
-                               "Try 'mind-the-ast help " + std::string(command) + "'.");
+                               "Try 'envy-ast help " + std::string(command) + "'.");
         }
 
         bool wants_help(const std::vector<std::string>& args)
@@ -548,7 +548,7 @@ namespace mind_the_ast
         // which is what `strict` also is.
         //
         // The flag wins; with no flag the project root is checked for
-        // mind-the-ast-profile.json. Auto-loading it means CI does not need the flag — the
+        // envy-ast-profile.json. Auto-loading it means CI does not need the flag — the
         // plan is committed with the code, which is where a compliance artefact
         // belongs, and since 2026-09-03 it is the *only* thing that selects rules.
         std::string choose_profile_path(const std::string& flag_value, bool& usage_failed)
@@ -649,10 +649,10 @@ namespace mind_the_ast
          *   it has one. One wording, so the two cannot drift apart.
          */
         constexpr const char* installation_exit_line =
-            "  3  On a Windows older than 10 version 1903, mind-the-ast installed under\n"
+            "  3  On a Windows older than 10 version 1903, envy-ast installed under\n"
             "     a path holding a character outside ASCII: no command runs.\n";
         constexpr const char* installation_exit_note =
-            "     And on a Windows older than 10 version 1903, mind-the-ast installed\n"
+            "     And on a Windows older than 10 version 1903, envy-ast installed\n"
             "     under a path holding a character outside ASCII: no command runs.\n";
 
         /*
@@ -703,7 +703,7 @@ namespace mind_the_ast
 
             if (outside_ascii && !process_code_page_is_utf8())
             {
-                std::cerr << "note: this Windows does not run mind-the-ast in UTF-8, which it does "
+                std::cerr << "note: this Windows does not run envy-ast in UTF-8, which it does "
                              "from Windows 10 version 1903, so a name outside ASCII in such a "
                              "directory may be why it cannot be entered.\n";
             }
@@ -747,7 +747,7 @@ namespace mind_the_ast
             std::cerr
                 << "note: a unit is parsed for the target its command states -- with "
                    "'--target=', or by a compiler named for one, as arm-none-eabi-gcc is -- "
-                   "and for the machine mind-the-ast runs on when it states none. What the "
+                   "and for the machine envy-ast runs on when it states none. What the "
                    "driver rejects it would drop, and the unit parsed without it is not the "
                    "one the build compiles.\n";
         }
@@ -757,9 +757,9 @@ namespace mind_the_ast
             std::cout << version::product() << " " << version::tool()
                       << " - static analyser for C/C++ coding-standard compliance.\n\n"
                          "Usage:\n"
-                         "  mind-the-ast <command> [flags]\n\n"
+                         "  envy-ast <command> [flags]\n\n"
                          "Commands:\n"
-                         "  init       Initialise mind-the-ast in a project (creates .mind-the-ast/).\n"
+                         "  init       Initialise envy-ast in a project (creates .envy-ast/).\n"
                          "  analyse    Analyse a compilation database or named sources.\n"
                          "  describe   Say what a project is, without analysing it.\n"
                          "  import     Derive a compilation database from a .vcxproj/.sln.\n"
@@ -770,22 +770,22 @@ namespace mind_the_ast
                          "  -v, --version  Show what this build is, then where the parts of\n"
                          "                 its installation were found. The build comes\n"
                          "                 first, one fact a line, ended by an empty line:\n"
-                         "                   mind-the-ast <version>\n"
+                         "                   envy-ast <version>\n"
                          "                   Clang/LLVM <version>\n"
                          "                   Built: <YYYY-MM-DD, in UTC>\n"
                          "                   Commit: <git commit>[ (modified)], or unknown\n"
                          "                   Platform: <system> <architecture>\n"
                          "                   Compiler: <compiler> <version>\n"
                          "                 (modified): a tracked file differed from it.\n\n"
-                         "Run 'mind-the-ast help <command>' for details.\n";
+                         "Run 'envy-ast help <command>' for details.\n";
         }
 
         void print_init_help()
         {
             std::cout
-                << "mind-the-ast init - initialise mind-the-ast in a project directory.\n\n"
+                << "envy-ast init - initialise envy-ast in a project directory.\n\n"
                    "Usage:\n"
-                   "  mind-the-ast init [<path>] [--force]\n\n"
+                   "  envy-ast init [<path>] [--force]\n\n"
                    "Arguments:\n"
                    "  <path>      Target project directory (default: current directory).\n\n"
                    "Flags:\n"
@@ -801,12 +801,12 @@ namespace mind_the_ast
         void print_analyse_help()
         {
             std::cout
-                << "mind-the-ast analyse - parse translation units and evaluate rules.\n\n"
+                << "envy-ast analyse - parse translation units and evaluate rules.\n\n"
                    "Usage:\n"
-                   "  mind-the-ast analyse --compile-db=<path> [options]\n"
-                   "  mind-the-ast analyse <path>... [-r] [--std=<std>]... "
+                   "  envy-ast analyse --compile-db=<path> [options]\n"
+                   "  envy-ast analyse <path>... [-r] [--std=<std>]... "
                    "[--target=<triple>]\n"
-                   "                 [-I <dir>] [-D <macro>] [-- <clang flag>...] [options]\n\n"
+                   "             [-I <dir>] [-D <macro>] [-- <clang flag>...] [options]\n\n"
                    "  The first form is the one to prefer: a compilation database states\n"
                    "  the flags for every translation unit separately, which is what C\n"
                    "  and C++ actually need. The second form is for a quick look at code\n"
@@ -860,9 +860,9 @@ namespace mind_the_ast
                    "  --profile=<name|path>\n"
                    "                       The guideline re-categorization plan to judge\n"
                    "                       this run against: either the name of a plan\n"
-                   "                       shipped with mind-the-ast, or the path to the\n"
+                   "                       shipped with envy-ast, or the path to the\n"
                    "                       project's own. Without this flag an\n"
-                   "                       'mind-the-ast-profile.json' in the project root is\n"
+                   "                       'envy-ast-profile.json' in the project root is\n"
                    "                       used if there is one; '--profile=strict' is the\n"
                    "                       explicit way to ignore it.\n"
                    "  --exclude=<path|glob>\n"
@@ -901,7 +901,7 @@ namespace mind_the_ast
                    "                       analyse, which may use any macro by its name.\n"
                    "  --save               Write this run's --exclude, --no-report and\n"
                    "                       --boolean-type settings into\n"
-                   "                       .mind-the-ast/config.json, so later runs need not\n"
+                   "                       .envy-ast/config.json, so later runs need not\n"
                    "                       repeat them. Without it the flags apply to\n"
                    "                       this run only — deliberately, so that\n"
                    "                       analysing a vendor tree and an application\n"
@@ -912,7 +912,7 @@ namespace mind_the_ast
                    "                       that a build log is not filled with it.\n"
                    "  --incremental        Reuse the results of translation units that\n"
                    "                       have not changed since the last run, from a\n"
-                   "                       cache under .mind-the-ast/. A unit is reused only\n"
+                   "                       cache under .envy-ast/. A unit is reused only\n"
                    "                       when its source, every header it read, its\n"
                    "                       compile command, the rule catalog, the\n"
                    "                       disabled rules, --unused-header-macros and\n"
@@ -931,13 +931,13 @@ namespace mind_the_ast
                    "                       that exits non-zero ends the job, and that\n"
                    "                       is exactly the run whose report you want.\n"
                    "                       Each report is written whole or not at all.\n"
-                   "                       'evidence' writes mind-the-ast-evidence.json, the\n"
+                   "                       'evidence' writes envy-ast-evidence.json, the\n"
                    "                       compliance evidence: every guideline's status,\n"
                    "                       every deviation record's outcome, and the\n"
                    "                       digests of what the run rested on. It needs\n"
                    "                       'sarif' in the same list, because it carries\n"
                    "                       the SARIF's digest; 'pdf' (the document for\n"
-                   "                       signature, mind-the-ast-evidence.pdf) needs both.\n"
+                   "                       signature, envy-ast-evidence.pdf) needs both.\n"
                    "                       A run naming either first deletes the last\n"
                    "                       run's evidence from --out, writes it after\n"
                    "                       every other report, and leaves both files or\n"
@@ -1002,7 +1002,7 @@ namespace mind_the_ast
                    "  Either separator works. A path that is not on disk warns.\n\n"
                    "Ignoring rules:\n"
                    "  Rule selection is the profile's job -- see below. The\n"
-                   "  '.mind-the-astignore' file was withdrawn: a plan may Disapply only an\n"
+                   "  '.envy-astignore' file was withdrawn: a plan may Disapply only an\n"
                    "  Advisory guideline, which is what MISRA permits, while an ignore\n"
                    "  list could silence a Required one with no rationale recorded\n"
                    "  anywhere. A tool whose exit code is a compliance verdict should\n"
@@ -1040,11 +1040,11 @@ namespace mind_the_ast
 
         void print_import_help()
         {
-            std::cout << "mind-the-ast import - derive a compilation database from an MSBuild\n"
+            std::cout << "envy-ast import - derive a compilation database from an MSBuild\n"
                          "                project or solution.\n\n"
                          "Usage:\n"
-                         "  mind-the-ast import <path.vcxproj|path.sln> [--config=<name>]\n"
-                         "                [--platform=<name>] [--out=<path>]\n\n"
+                         "  envy-ast import <path.vcxproj|path.sln> [--config=<name>]\n"
+                         "            [--platform=<name>] [--out=<path>]\n\n"
                          "Flags:\n"
                          "  --config=<name>      Configuration to take settings from, e.g.\n"
                          "                       Release. Defaults to the first Release the\n"
@@ -1059,7 +1059,7 @@ namespace mind_the_ast
                          "  it makes them wrong -- on Lua a bad list loses 40 genuine\n"
                          "  findings and manufactures one. Open the database, check the\n"
                          "  file count and the include paths, then run:\n"
-                         "    mind-the-ast analyse --compile-db=compile_commands.json\n\n"
+                         "    envy-ast analyse --compile-db=compile_commands.json\n\n"
                          "What is read, and what is not:\n"
                          "  Read: ClCompile sources, AdditionalIncludeDirectories (-I),\n"
                          "  ExternalIncludeDirectories (-isystem), PreprocessorDefinitions,\n"
@@ -1079,8 +1079,8 @@ namespace mind_the_ast
                          "  MSVC puts every include path in /I, so unless the project sets\n"
                          "  ExternalIncludeDirectories, vendor headers arrive as your own\n"
                          "  code and get reported on. The follow-up is:\n"
-                         "    mind-the-ast analyse --compile-db=<db> --no-report=\"*/vendor/*\"\n"
-                         "  Measured on mind-the-ast itself: with vendor headers as -I a probe\n"
+                         "    envy-ast analyse --compile-db=<db> --no-report=\"*/vendor/*\"\n"
+                         "  Measured on envy-ast itself: with vendor headers as -I a probe\n"
                          "  reports 55 133 findings instead of 1 003, 98 % of them inside\n"
                          "  headers the project did not write.\n\n"
                          "Exit codes:\n"
@@ -1102,10 +1102,10 @@ namespace mind_the_ast
             const size_t not_checked = not_checked_count();
 
             std::cout
-                << "mind-the-ast rules - list the guidelines this installation checks.\n\n"
+                << "envy-ast rules - list the guidelines this installation checks.\n\n"
                    "Usage:\n"
-                   "  mind-the-ast rules [--format=json] [--profile=<name|path>]\n\n"
-                   "  Prints what mind-the-ast actually detects, not what it has catalogued.\n"
+                   "  envy-ast rules [--format=json] [--profile=<name|path>]\n\n"
+                   "  Prints what envy-ast actually detects, not what it has catalogued.\n"
                    "  The two differ: "
                 << (detected + not_checked) << " guidelines are catalogued and " << detected
                 << " have a\n"
@@ -1149,11 +1149,11 @@ namespace mind_the_ast
         void print_describe_help()
         {
             std::cout
-                << "mind-the-ast describe - say what this project is, without analysing it.\n\n"
+                << "envy-ast describe - say what this project is, without analysing it.\n\n"
                    "Usage:\n"
-                   "  mind-the-ast describe <path> [--format=json] [-r]\n"
-                   "  mind-the-ast describe <project.vcxproj|solution.sln> [--config=<name>]\n"
-                   "                                                 [--platform=<name>]\n\n"
+                   "  envy-ast describe <path> [--format=json] [-r]\n"
+                   "  envy-ast describe <project.vcxproj|solution.sln> [--config=<name>]\n"
+                   "                                             [--platform=<name>]\n\n"
                    "  <path> is a compile_commands.json, a .vcxproj, a .sln, a source\n"
                    "  file, or a directory. Nothing is parsed and nothing is written:\n"
                    "  the command reports how many translation units there are and\n"
@@ -1196,7 +1196,7 @@ namespace mind_the_ast
         }
 
         /*
-         *   R  ·  mind-the-ast describe -- what the analyser makes of a path.
+         *   R  ·  envy-ast describe -- what the analyser makes of a path.
          *
          *   Modelled on cmd_rules and NOT on cmd_analyse, deliberately: the identical
          *   "C++ catalog not loaded" note goes to stderr in one and to stdout in the
@@ -1262,7 +1262,7 @@ namespace mind_the_ast
                     {
                         return usage_error("unknown format \'" + option.value +
                                                "\'. The only machine format is json.",
-                                           "Try \'mind-the-ast help describe\'.");
+                                           "Try \'envy-ast help describe\'.");
                     }
 
                     as_json = true;
@@ -1297,7 +1297,7 @@ namespace mind_the_ast
                 else if (!arg.empty() && (arg.front() == '-'))
                 {
                     return usage_error("unknown flag \'" + arg + "\' for \'describe\'.",
-                                       "Try \'mind-the-ast help describe\'.");
+                                       "Try \'envy-ast help describe\'.");
                 }
                 else
                 {
@@ -1308,13 +1308,13 @@ namespace mind_the_ast
             if (inputs.empty())
             {
                 return usage_error("describe needs a path.",
-                                   "mind-the-ast describe <path>\nTry \'mind-the-ast help describe\'.");
+                                   "envy-ast describe <path>\nTry \'envy-ast help describe\'.");
             }
 
             if (inputs.size() > 1U)
             {
                 return usage_error("describe takes one path.",
-                                   "Describe them one at a time.\nTry \'mind-the-ast help "
+                                   "Describe them one at a time.\nTry \'envy-ast help "
                                    "describe\'.");
             }
 
@@ -1325,7 +1325,7 @@ namespace mind_the_ast
             if (ec || !fs::exists(given, ec))
             {
                 return usage_error("\'" + inputs.front() + "\' does not exist.",
-                                   "Try \'mind-the-ast help describe\'.");
+                                   "Try \'envy-ast help describe\'.");
             }
 
             describe_out::DescribeDocument document;
@@ -1414,7 +1414,7 @@ namespace mind_the_ast
 
                 if (!collect_translation_units(inputs, recursive, units, problem))
                 {
-                    return usage_error(problem, "Try \'mind-the-ast help describe\'.");
+                    return usage_error(problem, "Try \'envy-ast help describe\'.");
                 }
 
                 const UnitSurvey survey = survey_sources(units);
@@ -1539,7 +1539,7 @@ namespace mind_the_ast
                     {
                         return usage_error("unknown format \'" + option.value +
                                                "\'. The only machine format is json.",
-                                           "Try \'mind-the-ast help rules\'.");
+                                           "Try \'envy-ast help rules\'.");
                     }
 
                     as_json = true;
@@ -1556,7 +1556,7 @@ namespace mind_the_ast
                 else
                 {
                     return usage_error("unknown flag \'" + arg + "\' for \'rules\'.",
-                                       "Try \'mind-the-ast help rules\'.");
+                                       "Try \'envy-ast help rules\'.");
                 }
             }
 
@@ -1679,7 +1679,7 @@ namespace mind_the_ast
 
             // The human form. Deliberately terse -- the descriptions are what
             // --format=json is for, and a table carrying 375 paragraphs is unreadable.
-            std::cout << "mind-the-ast detects " << document.count << " guideline(s)";
+            std::cout << "envy-ast detects " << document.count << " guideline(s)";
 
             if (!plan_name.empty())
             {
@@ -1731,7 +1731,7 @@ namespace mind_the_ast
                 else if (!arg.empty() && arg[0] == '-')
                 {
                     return usage_error("unknown flag '" + arg + "' for 'init'.",
-                                       "Try 'mind-the-ast help init'.");
+                                       "Try 'envy-ast help init'.");
                 }
                 else if (!have_path)
                 {
@@ -1741,15 +1741,15 @@ namespace mind_the_ast
                 else
                 {
                     return usage_error("unexpected argument '" + arg + "'.",
-                                       "Try 'mind-the-ast help init'.");
+                                       "Try 'envy-ast help init'.");
                 }
             }
 
-            const std::string dir = (fs::path(project) / ".mind-the-ast").string();
+            const std::string dir = (fs::path(project) / ".envy-ast").string();
             const fs::path    cfg = fs::path(dir) / "config.json";
             if (fs::exists(cfg) && !force)
             {
-                std::cerr << "error: mind-the-ast is already initialised in '" << project
+                std::cerr << "error: envy-ast is already initialised in '" << project
                           << "' (use --force to overwrite).\n";
                 return exit_error;
             }
@@ -1758,7 +1758,7 @@ namespace mind_the_ast
                 std::cerr << "error: failed to write configuration to '" << dir << "'.\n";
                 return exit_error;
             }
-            std::cout << "Initialised mind-the-ast in " << dir << "\n";
+            std::cout << "Initialised envy-ast in " << dir << "\n";
             return exit_ok;
         }
 
@@ -1820,7 +1820,7 @@ namespace mind_the_ast
                 return -1;
             }
 
-            const char* const names[] = { "mind-the-ast-evidence.json", "mind-the-ast-evidence.pdf" };
+            const char* const names[] = { "envy-ast-evidence.json", "envy-ast-evidence.pdf" };
 
             fs::path        file;
             fs::file_status status;
@@ -1911,9 +1911,9 @@ namespace mind_the_ast
          *   up, text that does not fit -- fails HERE, and the run exits 3 with
          *   neither file on disk.
          *
-         *   MIND_THE_AST_EVIDENCE_TRACE=<file> writes the box registry the page was
+         *   ENVY_AST_EVIDENCE_TRACE=<file> writes the box registry the page was
          *   checked against: one line per placed run of text. Diagnostic, in the
-         *   spirit of the viewer's MIND_THE_AST_UI_PROBE, and what the tests read instead
+         *   spirit of the viewer's ENVY_AST_UI_PROBE, and what the tests read instead
          *   of parsing the PDF; failing to write it costs a warning and nothing else.
          */
         bool render_evidence_pdf(const ComplianceEvidence& evidence, const Date& issue_date,
@@ -1936,7 +1936,7 @@ namespace mind_the_ast
 
             pdf = std::move(rendered.bytes);
 
-            const char* const trace = std::getenv("MIND_THE_AST_EVIDENCE_TRACE");
+            const char* const trace = std::getenv("ENVY_AST_EVIDENCE_TRACE");
 
             if ((trace != nullptr) && (*trace != '\0'))
             {
@@ -2083,7 +2083,7 @@ namespace mind_the_ast
                     if (i + 1U >= args.size())
                     {
                         return usage_error("-I requires a directory.",
-                                           "Try 'mind-the-ast help analyse'.");
+                                           "Try 'envy-ast help analyse'.");
                     }
 
                     clang_args.push_back("-I" + args[++i]);
@@ -2106,7 +2106,7 @@ namespace mind_the_ast
                     if (i + 1U >= args.size())
                     {
                         return usage_error("-D requires a macro definition.",
-                                           "Try 'mind-the-ast help analyse'.");
+                                           "Try 'envy-ast help analyse'.");
                     }
 
                     clang_args.push_back("-D" + args[++i]);
@@ -2147,7 +2147,7 @@ namespace mind_the_ast
                             "as C -- which reports MISRA C findings about correct C++. If that "
                             "really is what you want, everything after '--' is handed to the "
                             "parser unchanged.",
-                        "Try 'mind-the-ast help analyse'.");
+                        "Try 'envy-ast help analyse'.");
                 }
                 else if (option.key == "--std")
                 {
@@ -2176,7 +2176,7 @@ namespace mind_the_ast
                                 "' and '" + option.value +
                                 "'. One standard per language; a tree holding both "
                                 "takes both, as --std=c11 --std=c++17.",
-                            "Try 'mind-the-ast help analyse'.");
+                            "Try 'envy-ast help analyse'.");
                     }
 
                     slot = option.value;
@@ -2279,7 +2279,7 @@ namespace mind_the_ast
                     if (option.value.find_first_not_of("0123456789") != std::string::npos)
                     {
                         return usage_error("--jobs takes a positive whole number.",
-                                           "Try \'mind-the-ast help analyse\'.");
+                                           "Try \'envy-ast help analyse\'.");
                     }
 
                     const unsigned long requested = std::stoul(option.value);
@@ -2287,7 +2287,7 @@ namespace mind_the_ast
                     if ((requested == 0UL) || (requested > 1024UL))
                     {
                         return usage_error("--jobs must be between 1 and 1024.",
-                                           "Try \'mind-the-ast help analyse\'.");
+                                           "Try \'envy-ast help analyse\'.");
                     }
 
                     jobs = static_cast<uint32_t>(requested);
@@ -2371,7 +2371,7 @@ namespace mind_the_ast
                 else
                 {
                     return usage_error("unknown flag '" + arg + "' for 'analyse'.",
-                                       "Try 'mind-the-ast help analyse'.");
+                                       "Try 'envy-ast help analyse'.");
                 }
             }
 
@@ -2383,7 +2383,7 @@ namespace mind_the_ast
             {
                 return usage_error("--compile-db and a source path are alternatives; "
                                    "give one or the other.",
-                                   "Try 'mind-the-ast help analyse'.");
+                                   "Try 'envy-ast help analyse'.");
             }
 
             // --std is checked here as well as through clang_args, because it stopped
@@ -2395,14 +2395,14 @@ namespace mind_the_ast
             {
                 return usage_error("compiler flags cannot be combined with --compile-db, "
                                    "which already carries the flags for every unit.",
-                                   "Try 'mind-the-ast help analyse'.");
+                                   "Try 'envy-ast help analyse'.");
             }
 
             if (compile_db.empty() && source_inputs.empty())
             {
                 return usage_error("nothing to analyse: give a source path, or "
                                    "--compile-db=<path>.",
-                                   "Try 'mind-the-ast help analyse'.");
+                                   "Try 'envy-ast help analyse'.");
             }
 
             std::vector<std::string> source_files;
@@ -2411,13 +2411,13 @@ namespace mind_the_ast
                 std::string problem;
                 if (!collect_translation_units(source_inputs, recursive, source_files, problem))
                 {
-                    return usage_error(problem, "Try 'mind-the-ast help analyse'.");
+                    return usage_error(problem, "Try 'envy-ast help analyse'.");
                 }
 
                 if (source_files.empty())
                 {
                     return usage_error("no C or C++ sources found under the given path(s).",
-                                       "Try 'mind-the-ast help analyse'.");
+                                       "Try 'envy-ast help analyse'.");
                 }
             }
 
@@ -2438,20 +2438,20 @@ namespace mind_the_ast
                 {
                     return usage_error("unknown format '" + format +
                                            "'. Expected html, sarif, metrics, evidence or pdf.",
-                                       "Try 'mind-the-ast help analyse'.");
+                                       "Try 'envy-ast help analyse'.");
                 }
             }
 
             if (!report_formats.empty() && report_dir.empty())
             {
                 return usage_error("--format also needs --out=<dir>.",
-                                   "Try 'mind-the-ast help analyse'.");
+                                   "Try 'envy-ast help analyse'.");
             }
 
             if (report_formats.empty() && !report_dir.empty())
             {
                 return usage_error("--out has nothing to write without --format.",
-                                   "Try 'mind-the-ast help analyse'.");
+                                   "Try 'envy-ast help analyse'.");
             }
 
             const auto names_format = [&report_formats](const char* format)
@@ -2481,43 +2481,43 @@ namespace mind_the_ast
                                        "carries the SARIF's digest. Write "
                                        "--format=sarif,evidence" +
                                        std::string(wants_pdf ? ",pdf" : "") + ".",
-                                   "Try 'mind-the-ast help analyse'.");
+                                   "Try 'envy-ast help analyse'.");
             }
 
             if (wants_pdf && !wants_evidence)
             {
                 return usage_error("'pdf' needs 'evidence' in the same --format: the PDF is "
-                                   "the rendering of mind-the-ast-evidence.json. Write "
+                                   "the rendering of envy-ast-evidence.json. Write "
                                    "--format=sarif,evidence,pdf.",
-                                   "Try 'mind-the-ast help analyse'.");
+                                   "Try 'envy-ast help analyse'.");
             }
 
             if (report_date_given && !wants_pdf)
             {
                 return usage_error("--report-date needs 'pdf' in --format: it is the date of "
                                    "an issue of the PDF, and nothing else carries one.",
-                                   "Try 'mind-the-ast help analyse'.");
+                                   "Try 'envy-ast help analyse'.");
             }
 
             if (issue_given && !wants_pdf)
             {
                 return usage_error("--issue needs 'pdf' in --format: it numbers an issue of "
                                    "the PDF, and nothing else carries one.",
-                                   "Try 'mind-the-ast help analyse'.");
+                                   "Try 'envy-ast help analyse'.");
             }
 
             if (revision_given && !wants_evidence)
             {
                 return usage_error("--revision needs 'evidence' in --format: it is printed on "
                                    "the evidence and nowhere else.",
-                                   "Try 'mind-the-ast help analyse'.");
+                                   "Try 'envy-ast help analyse'.");
             }
 
             if (project_name_given && !wants_evidence)
             {
                 return usage_error("--project-name needs 'evidence' in --format: it is printed "
                                    "on the evidence and nowhere else.",
-                                   "Try 'mind-the-ast help analyse'.");
+                                   "Try 'envy-ast help analyse'.");
             }
 
             Date issue_date;
@@ -2529,14 +2529,14 @@ namespace mind_the_ast
                     return usage_error("--report-date '" + report_date_argument +
                                            "' is not a date in the form dd-mm-yyyy; write, "
                                            "for example, --report-date=23-09-2026.",
-                                       "Try 'mind-the-ast help analyse'.");
+                                       "Try 'envy-ast help analyse'.");
                 }
 
                 if (!parse_report_date(report_date_argument, issue_date))
                 {
                     return usage_error("--report-date '" + report_date_argument +
                                            "' is not a real calendar date.",
-                                       "Try 'mind-the-ast help analyse'.");
+                                       "Try 'envy-ast help analyse'.");
                 }
             }
 
@@ -2547,7 +2547,7 @@ namespace mind_the_ast
                 return usage_error("--issue '" + issue_argument +
                                        "' is not a positive whole number; write, for "
                                        "example, --issue=1.",
-                                   "Try 'mind-the-ast help analyse'.");
+                                   "Try 'envy-ast help analyse'.");
             }
 
             // The issue date, read once and only when a PDF will carry it: the JSON
@@ -2634,7 +2634,7 @@ namespace mind_the_ast
                 {
                     return usage_error("could not read the deviations file '" +
                                            deviations_path + "': " + error,
-                                       "Try 'mind-the-ast help analyse'.");
+                                       "Try 'envy-ast help analyse'.");
                 }
 
                 if (!extra.recategorize.empty())
@@ -2642,7 +2642,7 @@ namespace mind_the_ast
                     return usage_error("the deviations file '" + deviations_path +
                                            "' re-categorizes guidelines; that belongs in the "
                                            "plan, where it can be read as one document.",
-                                       "Try 'mind-the-ast help analyse'.");
+                                       "Try 'envy-ast help analyse'.");
                 }
 
                 // Remembering where the file's records begin, so the merged plan can
@@ -2678,7 +2678,7 @@ namespace mind_the_ast
 
                     return usage_error("the deviations in '" + deviations_path +
                                            "' are not conforming records.",
-                                       "Try 'mind-the-ast help analyse'.");
+                                       "Try 'envy-ast help analyse'.");
                 }
 
                 for (const std::string& warning : diagnostics.warnings)
@@ -2687,7 +2687,7 @@ namespace mind_the_ast
                 }
             }
 
-            const std::string dir = mind_the_ast_dir();
+            const std::string dir = envy_ast_dir();
             std::string       config_problem;
             Config            config = read_config(dir, config_problem);
 
@@ -2878,7 +2878,7 @@ namespace mind_the_ast
                           << "\n";
                 return exit_error;
             }
-            // A database that lists sources but not one mind-the-ast reads. This is a usage
+            // A database that lists sources but not one envy-ast reads. This is a usage
             // error rather than an empty result: answering with a clean report of
             // nothing found would say the project is fine when in truth it was never
             // read.
@@ -2889,7 +2889,7 @@ namespace mind_the_ast
                                                  : compile_db)
                           << "'; " << result.skipped_units
                           << " unit(s) are written in another language.\n"
-                          << "note: mind-the-ast analyses C (MISRA C:2025) and C++ "
+                          << "note: envy-ast analyses C (MISRA C:2025) and C++ "
                              "(MISRA C++:2023).\n";
                 return exit_usage;
             }
@@ -2897,7 +2897,7 @@ namespace mind_the_ast
             /*
              *   A unit the analyser could not finish is named, loudly, and the run
              *   carries on. That is deliberate product behaviour rather than
-             *   leniency: mind-the-ast is pointed at code its author has never seen, so
+             *   leniency: envy-ast is pointed at code its author has never seen, so
              *   the useful answer to a defect is every other finding plus the name
              *   of the file to report — never an empty console and a dead process.
              *
@@ -2906,7 +2906,7 @@ namespace mind_the_ast
              *
              *   **And it is one on a process that is not UTF-8 too**, where the
              *   backstop in run_cli no longer says so: a unit faults inside the
-             *   guarded call, where mind-the-ast's own code -- the rule layers, the
+             *   guarded call, where envy-ast's own code -- the rule layers, the
              *   metrics, the frontend action -- converts no name to a
              *   std::filesystem::path, and Clang converts the names it opens itself,
              *   a name it cannot read being a file not found and a parse failure,
@@ -2946,20 +2946,20 @@ namespace mind_the_ast
 
                 if (any_fault && !any_out_of_memory)
                 {
-                    std::cerr << "note: this is a defect in mind-the-ast, not in your code. "
+                    std::cerr << "note: this is a defect in envy-ast, not in your code. "
                                  "Everything else was analysed; please report the file "
                                  "above.\n";
                 }
                 else if (any_fault)
                 {
-                    std::cerr << "note: a unit that faulted is a defect in mind-the-ast, not in your "
+                    std::cerr << "note: a unit that faulted is a defect in envy-ast, not in your "
                                  "code; please report it. Everything else was analysed.\n";
                 }
 
                 if (any_out_of_memory)
                 {
                     std::cerr << "note: a unit that ran out of memory is not a defect in your "
-                                 "code or in mind-the-ast; fewer units analysed at once -- analyse "
+                                 "code or in envy-ast; fewer units analysed at once -- analyse "
                                  "--jobs=<n> -- need less memory. Everything else was "
                                  "analysed.\n";
                 }
@@ -3425,7 +3425,7 @@ namespace mind_the_ast
                     std::cerr << "error: the compliance evidence does not add up: "
                               << evidence_problem
                               << ". Neither evidence file was written; this is a defect in "
-                                 "mind-the-ast, please report it.\n";
+                                 "envy-ast, please report it.\n";
                     evidence_failed = true;
                 }
 
@@ -3473,23 +3473,23 @@ namespace mind_the_ast
                 {
                     wrote     = write_html(result.violations, snapshot_catalog, report_dir,
                                            result.profile_name);
-                    file_name = "mind-the-ast.html";
+                    file_name = "envy-ast.html";
                 }
                 else if (format == "sarif")
                 {
                     wrote     = write_sarif(result.violations, snapshot_catalog, report_dir,
                                             result.profile_name, provenance);
-                    file_name = "mind-the-ast.sarif";
+                    file_name = "envy-ast.sarif";
                 }
                 else
                 {
                     wrote     = write_metrics(result.metrics, report_dir);
-                    file_name = "mind-the-ast-metrics.json";
+                    file_name = "envy-ast-metrics.json";
                 }
 
                 // Failing to write is the tool failing, not the code failing, so it
                 // is exit 3 and never the compliance verdict. CI must be able to
-                // tell "your code has findings" from "mind-the-ast could not do its job".
+                // tell "your code has findings" from "envy-ast could not do its job".
                 if (!wrote)
                 {
                     std::cerr << "error: failed to write " << format << " report to '"
@@ -3514,7 +3514,7 @@ namespace mind_the_ast
 
             if (wants_evidence)
             {
-                const fs::path sarif_path = fs::path(report_dir) / "mind-the-ast.sarif";
+                const fs::path sarif_path = fs::path(report_dir) / "envy-ast.sarif";
                 std::string    sarif_digest;
 
                 if (!sha256_hex_of_file(sarif_path.string(), sarif_digest))
@@ -3546,17 +3546,17 @@ namespace mind_the_ast
                     return exit_error;
                 }
 
-                if (!write_file_atomic(report_dir, "mind-the-ast-evidence.json", json))
+                if (!write_file_atomic(report_dir, "envy-ast-evidence.json", json))
                 {
                     std::cerr << "error: failed to write evidence report to '" << report_dir
                               << "'.\n";
                     return exit_error;
                 }
 
-                if (wants_pdf && !write_file_atomic(report_dir, "mind-the-ast-evidence.pdf", pdf))
+                if (wants_pdf && !write_file_atomic(report_dir, "envy-ast-evidence.pdf", pdf))
                 {
                     std::error_code remove_ec;
-                    fs::remove(fs::path(report_dir) / "mind-the-ast-evidence.json", remove_ec);
+                    fs::remove(fs::path(report_dir) / "envy-ast-evidence.json", remove_ec);
 
                     // Said only when it is so. The previous run's files were deleted
                     // before the catalog loaded, but a file can still be in the way --
@@ -3566,10 +3566,10 @@ namespace mind_the_ast
                     std::error_code pdf_ec;
 
                     const bool json_left =
-                        fs::status(fs::path(report_dir) / "mind-the-ast-evidence.json", json_ec)
+                        fs::status(fs::path(report_dir) / "envy-ast-evidence.json", json_ec)
                             .type() != fs::file_type::not_found;
                     const bool pdf_left =
-                        fs::status(fs::path(report_dir) / "mind-the-ast-evidence.pdf", pdf_ec)
+                        fs::status(fs::path(report_dir) / "envy-ast-evidence.pdf", pdf_ec)
                             .type() != fs::file_type::not_found;
 
                     std::cerr << "error: failed to write the evidence PDF to '" << report_dir
@@ -3591,19 +3591,19 @@ namespace mind_the_ast
                 }
 
                 std::cout << "Wrote evidence report to "
-                          << (fs::path(report_dir) / "mind-the-ast-evidence.json").string() << "\n";
+                          << (fs::path(report_dir) / "envy-ast-evidence.json").string() << "\n";
 
                 if (wants_pdf)
                 {
                     std::cout << "Wrote pdf report to "
-                              << (fs::path(report_dir) / "mind-the-ast-evidence.pdf").string()
+                              << (fs::path(report_dir) / "envy-ast-evidence.pdf").string()
                               << "\n";
                 }
             }
 
             // A unit that faulted is the tool failing at its job, exactly as a parse
             // failure is, so the run did not complete and must not report success.
-            // CI has to be able to tell "your code has findings" from "mind-the-ast could
+            // CI has to be able to tell "your code has findings" from "envy-ast could
             // not read all of it".
             if ((result.parse_failures > 0U) || !result.faulted_units.empty())
             {
@@ -3666,13 +3666,13 @@ namespace mind_the_ast
                 if (!arg.empty() && (arg.front() == '-'))
                 {
                     return usage_error("unknown flag '" + arg + "' for 'import'.",
-                                       "Try 'mind-the-ast help import'.");
+                                       "Try 'envy-ast help import'.");
                 }
 
                 if (!project.empty())
                 {
                     return usage_error("import takes one project or solution, not several.",
-                                       "Try 'mind-the-ast help import'.");
+                                       "Try 'envy-ast help import'.");
                 }
                 project = arg;
             }
@@ -3680,7 +3680,7 @@ namespace mind_the_ast
             if (project.empty())
             {
                 return usage_error("missing the project to import.",
-                                   "Try 'mind-the-ast help import'.");
+                                   "Try 'envy-ast help import'.");
             }
 
             const ImportResult result = import_msbuild(project, configuration, platform);
@@ -3750,7 +3750,7 @@ namespace mind_the_ast
                 std::cerr << "warning: " << warning << "\n";
             }
 
-            std::cout << "Next: mind-the-ast analyse --compile-db=" << target << "\n";
+            std::cout << "Next: envy-ast analyse --compile-db=" << target << "\n";
 
             return exit_ok;
         }
@@ -3895,7 +3895,7 @@ namespace mind_the_ast
          *   name or a directory above it -- run_cli has already stopped, with an
          *   error of its own, before this is reached.
          *
-         *   Said on every Windows, even where it works: mind-the-ast reads such a name
+         *   Said on every Windows, even where it works: envy-ast reads such a name
          *   correctly wherever Windows runs it in UTF-8, and another tool in the
          *   same build may not. A Windows older than 10 version 1903 ignores the
          *   manifest that asks for UTF-8, and there the same warning says such a
@@ -3930,7 +3930,7 @@ namespace mind_the_ast
                 if (!args.empty() && (args[0] == "analyse"))
                 {
                     std::vector<std::string> filters =
-                        read_config(mind_the_ast_dir(), problem).exclude_paths;
+                        read_config(envy_ast_dir(), problem).exclude_paths;
 
                     remember_path_filters(filters, excludes);
 
@@ -4000,7 +4000,7 @@ namespace mind_the_ast
             if (first == "-v" || first == "--version")
             {
                 // All from the build, and a contract rather than prose: the release step
-                // reads the first line, "mind-the-ast <version>", to name the package, and
+                // reads the first line, "envy-ast <version>", to name the package, and
                 // the viewer reads every line before the empty one to show this build
                 // on its settings page -- by its prefix, so a line added later breaks
                 // neither. The global help states the format; change both or neither.
@@ -4111,7 +4111,7 @@ namespace mind_the_ast
                     return exit_ok;
                 }
 
-                // `mind-the-ast help --help` is the flag form of `mind-the-ast help help`,
+                // `envy-ast help --help` is the flag form of `envy-ast help help`,
                 // and was an unknown command until 2026-10-22.
                 if ((topic == "help") || (topic == "-h") || (topic == "--help"))
                 {
@@ -4123,11 +4123,11 @@ namespace mind_the_ast
                 if (topic == "report")
                 {
                     return usage_error("the 'report' command was withdrawn.",
-                                       "See 'mind-the-ast help analyse' — --format writes the "
+                                       "See 'envy-ast help analyse' — --format writes the "
                                        "reports.");
                 }
 
-                return usage_error("unknown command '" + topic + "'.", "Try 'mind-the-ast help'.");
+                return usage_error("unknown command '" + topic + "'.", "Try 'envy-ast help'.");
             }
 
             const std::vector<std::string> rest(args.begin() + 1, args.end());
@@ -4176,11 +4176,11 @@ namespace mind_the_ast
             {
                 return usage_error("the 'report' command was withdrawn.",
                                    "Reports are written by the run that produces them: "
-                                   "mind-the-ast analyse --compile-db=<path> --format=<list> "
-                                   "--out=<dir>.\nTry 'mind-the-ast help analyse'.");
+                                   "envy-ast analyse --compile-db=<path> --format=<list> "
+                                   "--out=<dir>.\nTry 'envy-ast help analyse'.");
             }
 
-            return usage_error("unknown command '" + first + "'.", "Try 'mind-the-ast help'.");
+            return usage_error("unknown command '" + first + "'.", "Try 'envy-ast help'.");
         }
     } // namespace
 
@@ -4198,7 +4198,7 @@ namespace mind_the_ast
         // **And operator new is given a handler of its own** (on_allocation_failure).
         // Measured under a job's memory limit before the handlers: out of memory
         // surfaced as std::bad_alloc three ways -- caught inside a unit's analysis by
-        // the fault guard, named "a defect in mind-the-ast" and skipped while every other
+        // the fault guard, named "a defect in envy-ast" and skipped while every other
         // unit was analysed; caught by run_cli's backstop and named a defect too; and
         // thrown in a worker thread past anything that catches, which ended the
         // process with 0xC0000409 -- none of them a defect, and the last outside
@@ -4234,7 +4234,7 @@ namespace mind_the_ast
              *   built from a name outside ASCII throws -- measured: a project in a Cyrillic
              *   directory, analysed or described, stopped here with "No mapping for the
              *   Unicode character" -- and the cause is the name and the Windows, which the
-             *   note says, not mind-the-ast. On a UTF-8 process every name is read, and an
+             *   note says, not envy-ast. On a UTF-8 process every name is read, and an
              *   exception reaching this point is a defect.
              */
             try
@@ -4264,13 +4264,13 @@ namespace mind_the_ast
             }
             catch (const std::exception& failure)
             {
-                std::cerr << "error: mind-the-ast stopped on a failure it did not expect: "
+                std::cerr << "error: envy-ast stopped on a failure it did not expect: "
                           << failure.what() << "\n";
 
                 if (process_code_page_is_utf8())
                 {
                     std::cerr
-                        << "note: this is a defect in mind-the-ast, not in your code; the run did "
+                        << "note: this is a defect in envy-ast, not in your code; the run did "
                            "not complete.\n";
                 }
                 else
@@ -4333,4 +4333,4 @@ namespace mind_the_ast
 
         return code;
     }
-} // namespace mind_the_ast
+} // namespace envy_ast

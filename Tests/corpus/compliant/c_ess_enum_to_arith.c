@@ -51,7 +51,7 @@ static unsigned int width_of(baud_t rate)   //@ R207
        stylistic choice: a 4-bit field's essential type is the lowest-rank type able to
        represent it, so the destination here is essentially 8 bits wide however it was
        declared. Casting to unsigned int would hand it a 32-bit value, which is Rule 10.3 -- a
-       narrowing assignment mind-the-ast was once blind to, because the destination reached the
+       narrowing assignment envy-ast was once blind to, because the destination reached the
        check as its declared type. */
     bits.freq = (unsigned char)rate;
     bits.mode = 0U;

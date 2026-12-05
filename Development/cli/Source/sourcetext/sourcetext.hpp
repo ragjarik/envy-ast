@@ -18,7 +18,7 @@
 #include <string_view>
 #include <vector>
 
-namespace mind_the_ast
+namespace envy_ast
 {
     /*
      *   The lines of the source files a run's records point at, trimmed, read once.
@@ -83,7 +83,7 @@ namespace mind_the_ast
     std::size_t first_invalid_utf8(std::string_view text);
 
     /**
-     * @brief  Why a file mind-the-ast reads as UTF-8 cannot be, in a sentence.
+     * @brief  Why a file envy-ast reads as UTF-8 cannot be, in a sentence.
      * @param  text The whole file.
      * @return An empty string when the text is UTF-8; otherwise the reason,
      *         naming the line of the first byte that is not, for the caller to
@@ -97,4 +97,4 @@ namespace mind_the_ast
      * would name nothing.
      */
     std::string utf8_problem(std::string_view text);
-} // namespace mind_the_ast
+} // namespace envy_ast

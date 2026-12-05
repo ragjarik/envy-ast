@@ -20,7 +20,7 @@
 #include <llvm/ADT/StringExtras.h>
 #include <llvm/Support/Casting.h>
 
-namespace mind_the_ast
+namespace envy_ast
 {
     namespace detail
     {
@@ -1436,4 +1436,4 @@ namespace mind_the_ast
             return false;
         }
     } // namespace detail
-} // namespace mind_the_ast
+} // namespace envy_ast

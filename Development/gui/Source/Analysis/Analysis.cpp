@@ -32,7 +32,7 @@
 #include <fstream>
 #include <system_error>
 
-namespace mind_the_ast::ui
+namespace envy_ast::ui
 {
     namespace
     {
@@ -115,19 +115,19 @@ namespace mind_the_ast::ui
 
     std::filesystem::path Analysis::WorkDir(const std::filesystem::path& root)
     {
-        /* The project's own `.mind-the-ast/`, which is where everything a run produces
+        /* The project's own `.envy-ast/`, which is where everything a run produces
            belongs: the derived compilation database, the reports and the log of
            what the analyser said. The user's decision, 2026-09-08 — one place
            per project rather than a scratch directory somewhere else, so that
            what a run left behind is beside the code it was about and survives
            the window being closed.
-           `.mind-the-ast/` is the analyser's own directory and its layout is internal,
+           `.envy-ast/` is the analyser's own directory and its layout is internal,
            so the interface keeps to a subdirectory of its own inside it. */
         std::error_code error;
 
         if (!root.empty())
         {
-            const std::filesystem::path where = root / ".mind-the-ast" / "ui";
+            const std::filesystem::path where = root / ".envy-ast" / "ui";
 
             std::filesystem::create_directories(where, error);
 
@@ -371,15 +371,15 @@ namespace mind_the_ast::ui
         {
             state = RunState::Failed;
             problem =
-                "mind-the-ast.exe was not found beside this window, so there is nothing to run. "
+                "envy-ast.exe was not found beside this window, so there is nothing to run. "
                 "This interface analyses nothing itself.";
 
             return;
         }
 
         /* Started **in the project**, not wherever this window was launched
-           from. The analyser auto-loads `./mind-the-ast-profile.json` and
-           `./.mind-the-ast/config.json`, and a child inheriting the viewer's own
+           from. The analyser auto-loads `./envy-ast-profile.json` and
+           `./.envy-ast/config.json`, and a child inheriting the viewer's own
            directory finds neither — so a project that committed a plan was
            judged without it while the window said otherwise, and the command
            this window prints for a pipeline, which does run from the project,
@@ -534,7 +534,7 @@ namespace mind_the_ast::ui
            unreachable. */
         first_arguments = arguments;
 
-        /* Into the project's own `.mind-the-ast/ui/`, never beside the project file:
+        /* Into the project's own `.envy-ast/ui/`, never beside the project file:
            a compile_commands.json already sitting there is somebody else's,
            written by their tools, and overwriting it would change a build this
            window was only asked to look at. */
@@ -584,7 +584,7 @@ namespace mind_the_ast::ui
         {
             /* The importer said it succeeded and wrote nothing. Report that as
                it stands rather than analysing a database that is not there. */
-            output += "\nmind-the-ast import reported success but wrote no database at ";
+            output += "\nenvy-ast import reported success but wrote no database at ";
             output += Platform::ToUtf8(derived);
             output += ".\n";
 
@@ -707,7 +707,7 @@ namespace mind_the_ast::ui
         /* An importing run is **restarted, not replayed**, and the replay was
            wrong in three ways at once: `first_arguments` was taken before
            `--out=` was appended to it, so the repeat ran a bare
-           `mind-the-ast import <project>` — which writes `compile_commands.json`
+           `envy-ast import <project>` — which writes `compile_commands.json`
            beside the project file, over whatever the reader's own tools had put
            there; `Run(fresh)` clears `derived`, which is the path
            `FollowImport` tests, so the analysis half never started; and the
@@ -1011,4 +1011,4 @@ namespace mind_the_ast::ui
         return unusual.empty() ? "The analyser exited with an unrecognised code."
                                : unusual.c_str();
     }
-} // namespace mind_the_ast::ui
+} // namespace envy_ast::ui

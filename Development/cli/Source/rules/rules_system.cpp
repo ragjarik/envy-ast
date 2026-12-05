@@ -53,7 +53,7 @@
 #include "significant_name.hpp"
 #include "system_rules.hpp"
 
-namespace mind_the_ast
+namespace envy_ast
 {
     namespace
     {
@@ -1024,7 +1024,7 @@ namespace mind_the_ast
             // makes that point about the *private member* shape, and it holds for the
             // other three: an override of Clang's PPCallbacks::InclusionDirective lives
             // in an unnamed namespace and is called several thousand times a run, by
-            // code that names only the base. All twelve of mind-the-ast's own overrides were
+            // code that names only the base. All twelve of envy-ast's own overrides were
             // reported before this test existed.
             if ((method != nullptr) && method->isVirtual())
             {
@@ -3672,4 +3672,4 @@ namespace mind_the_ast
             }
         }
     }
-} // namespace mind_the_ast
+} // namespace envy_ast

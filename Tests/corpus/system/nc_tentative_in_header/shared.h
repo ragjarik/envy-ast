@@ -14,8 +14,8 @@
    state that was never meant to be shared.
 
    The finding is reported once, at the header, however many units include it. */
-#ifndef MIND_THE_AST_CORPUS_TENTATIVE_H
-#define MIND_THE_AST_CORPUS_TENTATIVE_H
+#ifndef ENVY_AST_CORPUS_TENTATIVE_H
+#define ENVY_AST_CORPUS_TENTATIVE_H
 
 int shared_counter;   //@ R042 R087 R207
 

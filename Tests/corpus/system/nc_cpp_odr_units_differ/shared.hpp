@@ -29,8 +29,8 @@
    which is part of that function's one definition and holds a member of another type.
    Holder is reported and local_size itself is not: its body names the class, and the
    class is what differs. */
-#ifndef MIND_THE_AST_NC_CPP_ODR_UNITS_DIFFER_SHARED_H
-#define MIND_THE_AST_NC_CPP_ODR_UNITS_DIFFER_SHARED_H
+#ifndef ENVY_AST_NC_CPP_ODR_UNITS_DIFFER_SHARED_H
+#define ENVY_AST_NC_CPP_ODR_UNITS_DIFFER_SHARED_H
 
 #include <cstdint>
 
@@ -132,4 +132,4 @@ namespace corpus
     std::int32_t use_two();
 } // namespace corpus
 
-#endif /* MIND_THE_AST_NC_CPP_ODR_UNITS_DIFFER_SHARED_H */
+#endif /* ENVY_AST_NC_CPP_ODR_UNITS_DIFFER_SHARED_H */

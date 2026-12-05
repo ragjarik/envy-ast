@@ -10,19 +10,19 @@
 /* R140 compliant: the conditional is resolved before the macro is invoked, so every
    argument is a plain sequence of tokens and the preprocessor has nothing undefined
    to do with it. This is the rewrite the rule asks for. */
-#define MIND_THE_AST_WIDE 1
+#define ENVY_AST_WIDE 1
 #define SELECT(a, b) ((a) + (b))
 
-#if MIND_THE_AST_WIDE
-#define MIND_THE_AST_STEP 32
+#if ENVY_AST_WIDE
+#define ENVY_AST_STEP 32
 #else
-#define MIND_THE_AST_STEP 16
+#define ENVY_AST_STEP 16
 #endif
 
 static int choose(void);                    //@ R207
 static int choose(void)                     //@ R207
 {
-    return SELECT(1, MIND_THE_AST_STEP);
+    return SELECT(1, ENVY_AST_STEP);
 }
 
 /* An argument spanning several lines is fine as long as no line in it begins with a
@@ -31,6 +31,6 @@ static int spread(void);                    //@ R207
 static int spread(void)                     //@ R207
 {
     return SELECT(1,
-                  MIND_THE_AST_STEP
+                  ENVY_AST_STEP
                       + 2);
 }

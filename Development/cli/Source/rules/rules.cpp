@@ -15,7 +15,7 @@
 #include "essential_type.hpp"
 #include "rule_visitor.hpp"
 
-namespace mind_the_ast
+namespace envy_ast
 {
     namespace detail
     {
@@ -287,7 +287,7 @@ namespace mind_the_ast
         // setAllAlwaysAdd, which moved where Rule 0.0.1 reports four statements of the
         // suite. With it every finding of every other flow rule -- Rules 0.0.1, 0.1.1,
         // 11.6.2 and 30.0.2 -- was measured unchanged, place and message alike, on the
-        // ten reference builds, the 375 C++ fixtures of the suite and mind-the-ast's own 70
+        // ten reference builds, the 375 C++ fixtures of the suite and envy-ast's own 70
         // units. A C unit's graph is exactly what it was.
         clang::AnalysisDeclContext* RuleVisitor::analysis_for(clang::FunctionDecl* function)
         {
@@ -378,4 +378,4 @@ namespace mind_the_ast
     {
         detail::set_boolean_type_name(name);
     }
-} // namespace mind_the_ast
+} // namespace envy_ast

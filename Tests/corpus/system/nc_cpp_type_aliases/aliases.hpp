@@ -15,8 +15,8 @@
    to resolve each alias first. A top-level qualifier is not part of the
    comparison: it is not part of the type either, and the standard's own example
    calls a pair that differs only by 'const' compliant. */
-#ifndef MIND_THE_AST_NC_CPP_TYPE_ALIASES_ALIASES_H
-#define MIND_THE_AST_NC_CPP_TYPE_ALIASES_ALIASES_H
+#ifndef ENVY_AST_NC_CPP_TYPE_ALIASES_ALIASES_H
+#define ENVY_AST_NC_CPP_TYPE_ALIASES_ALIASES_H
 
 #include <cstdint>
 
@@ -35,4 +35,4 @@ namespace corpus
     Count measured(Index given);
 } // namespace corpus
 
-#endif /* MIND_THE_AST_NC_CPP_TYPE_ALIASES_ALIASES_H */
+#endif /* ENVY_AST_NC_CPP_TYPE_ALIASES_ALIASES_H */

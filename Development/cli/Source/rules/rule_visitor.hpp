@@ -55,7 +55,7 @@
 #include "rule_reporter.hpp"
 #include "rules.hpp"
 
-namespace mind_the_ast
+namespace envy_ast
 {
     namespace detail
     {
@@ -4476,4 +4476,4 @@ namespace mind_the_ast
             clang::Preprocessor& preprocessor;
         };
     } // namespace detail
-} // namespace mind_the_ast
+} // namespace envy_ast

@@ -3,7 +3,7 @@
 * © Iaroslav Zaikin, 2026
 *
 * Name: Report.cpp
-* Description: Reading `mind-the-ast.sarif` and `mind-the-ast-metrics.json` back.
+* Description: Reading `envy-ast.sarif` and `envy-ast-metrics.json` back.
 *
 * Comment:
 *   The wire structures below are the CLI's report format written out as C++.
@@ -25,7 +25,7 @@
 #include <fstream>
 #include <unordered_map>
 
-namespace mind_the_ast::ui
+namespace envy_ast::ui
 {
     /*
      *   The report formats, as they are on the wire.
@@ -563,4 +563,4 @@ namespace mind_the_ast::ui
     {
         return severity_rank(left) > severity_rank(right);
     }
-} // namespace mind_the_ast::ui
+} // namespace envy_ast::ui

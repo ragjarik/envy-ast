@@ -21,8 +21,8 @@
    type: two functions, each defined once, though Clang gives them a linkage that
    reads as external. And the class local to the static function local_bytes()
    belongs to a function that is another entity in each unit, so the class is too. */
-#ifndef MIND_THE_AST_C_CPP_ODR_UNITS_INTERNAL_SHARED_H
-#define MIND_THE_AST_C_CPP_ODR_UNITS_INTERNAL_SHARED_H
+#ifndef ENVY_AST_C_CPP_ODR_UNITS_INTERNAL_SHARED_H
+#define ENVY_AST_C_CPP_ODR_UNITS_INTERNAL_SHARED_H
 
 #include <cstdint>
 
@@ -77,4 +77,4 @@ namespace corpus
     std::int64_t use_two();
 } // namespace corpus
 
-#endif /* MIND_THE_AST_C_CPP_ODR_UNITS_INTERNAL_SHARED_H */
+#endif /* ENVY_AST_C_CPP_ODR_UNITS_INTERNAL_SHARED_H */

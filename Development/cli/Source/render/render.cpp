@@ -28,7 +28,7 @@
 #include <pdf/pdf.hpp>
 #include <version/version.hpp>
 
-namespace mind_the_ast
+namespace envy_ast
 {
     namespace
     {
@@ -249,7 +249,7 @@ namespace mind_the_ast
         }
 
         // A shipped plan's rationale begins by naming the standard it concerns
-        // ("MISRA C. ..."), which the page says already. Applied to mind-the-ast's own
+        // ("MISRA C. ..."), which the page says already. Applied to envy-ast's own
         // wording only: a project's rationale is printed exactly as it is recorded.
         std::string without_standard(const std::string& text)
         {
@@ -3357,7 +3357,7 @@ namespace mind_the_ast
             };
 
             // decoration: 0 none, 1 the raised tint of recorded text, 2 the muted
-            // rule beside mind-the-ast's own wording.
+            // rule beside envy-ast's own wording.
             const auto add_lines = [this](std::vector<std::function<bool(uint32_t)>>& column,
                                           const Wrapped* w, Unit cx0, Unit cx1,
                                           const std::string& what, int32_t decoration)
@@ -3632,7 +3632,7 @@ namespace mind_the_ast
                 const Wrapped* more = wrapped(
                     { own(cell_muted, ellipsis + "and " +
                                           layout::figure(record.findings.size() - shown) +
-                                          " more, listed in mind-the-ast-evidence.json") },
+                                          " more, listed in envy-ast-evidence.json") },
                     lx1 - lx0);
 
                 if (more == nullptr)
@@ -4226,7 +4226,7 @@ namespace mind_the_ast
                 if (!text_in_columns(
                         { own(cell_muted, ellipsis + "and " + layout::figure(count) +
                                               " more carrying " + token_text(token) +
-                                              ", listed in mind-the-ast-evidence.json") },
+                                              ", listed in envy-ast-evidence.json") },
                         "Schedule C: left out", 1U, 12U, line + 1U, 1U, Align::Left, lines))
                 {
                     return false;
@@ -4269,7 +4269,7 @@ namespace mind_the_ast
                                  layout::figure(required) + " Required and " +
                                      layout::figure(advisory) +
                                      " Advisory findings carry no record. They are counted per "
-                                     "guideline in Schedule D and listed in mind-the-ast.sarif, "
+                                     "guideline in Schedule D and listed in envy-ast.sarif, "
                                      "identified in E.2.") },
                            "Schedule C: the rest", Layout::text_left(), Layout::text_right(),
                            line + 3U, lines))
@@ -4961,7 +4961,7 @@ namespace mind_the_ast
                 }
             }
 
-            if (!digest_row("EVIDENCE, FOR MACHINES", "mind-the-ast-evidence.json",
+            if (!digest_row("EVIDENCE, FOR MACHINES", "envy-ast-evidence.json",
                             inputs.json_sha256,
                             "not part of the document ID: this file carries it"))
             {
@@ -4973,7 +4973,7 @@ namespace mind_the_ast
                              own(small_style,
                                  " = the first 12 hexadecimal digits of SHA-256 over the role, "
                                  "name and digest of every row above but the last. The "
-                                 "database and mind-the-ast.sarif name files by absolute path, so "
+                                 "database and envy-ast.sarif name files by absolute path, so "
                                  "the same inputs give the same ID in the same place, and not "
                                  "in another checkout.") },
                            "Schedule E: the ID", Layout::text_left(), Layout::text_right(),
@@ -5280,7 +5280,7 @@ namespace mind_the_ast
                                                "are computed in the same run") } });
 
             // A row holds three lines. A statement of what a guideline checks in part names
-            // what it leaves out, and is mind-the-ast's own wording, which may not be cut, so it
+            // what it leaves out, and is envy-ast's own wording, which may not be cut, so it
             // is given eight: Rule 6.4.3's needs seven.
             uint32_t most = 0U;
 
@@ -5468,7 +5468,7 @@ namespace mind_the_ast
         {
             const char* const lines_of[4] = {
                 "No guideline wording: guidelines are cited by number only.",
-                "No list of the findings that carry no record: they are in mind-the-ast.sarif.",
+                "No list of the findings that carry no record: they are in envy-ast.sarif.",
                 "No investigation records, permits or staff-competence records: the project "
                 "keeps them.",
                 "No run timing and no host data."
@@ -6023,7 +6023,7 @@ namespace mind_the_ast
                         { own(
                             small_style,
                             "Text no font of this document can draw is shown as <U+XXXX>, and "
-                            "bytes that are not UTF-8 as \\xNN; mind-the-ast-evidence.json keeps the "
+                            "bytes that are not UTF-8 as \\xNN; envy-ast-evidence.json keeps the "
                             "original.") },
                         "the substitution note", 1U, 12U, (i == 0U) ? 59U : 61U, 1U,
                         Align::Left, lines))
@@ -6223,4 +6223,4 @@ namespace mind_the_ast
         problem = "the evidence PDF's page count did not settle";
         return false;
     }
-} // namespace mind_the_ast
+} // namespace envy_ast

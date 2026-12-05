@@ -9,7 +9,7 @@
 
 /*
  * R344 non-compliant — MISRA C++:2023 Rule 6.8.4, the standard's example written
- * afresh in mind-the-ast's words.
+ * afresh in envy-ast's words.
  *
  * One class with every case the standard's example covers: an lvalue-qualified
  * accessor of a subobject; a const-qualified one with its rvalue overload; an

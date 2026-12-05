@@ -18,7 +18,7 @@
 #include <clang/AST/Expr.h>
 #include <clang/AST/Type.h>
 
-namespace mind_the_ast
+namespace envy_ast
 {
     namespace detail
     {
@@ -209,4 +209,4 @@ namespace mind_the_ast
             return context.getCorrespondingUnsignedType(signed_type);
         }
     } // namespace detail
-} // namespace mind_the_ast
+} // namespace envy_ast

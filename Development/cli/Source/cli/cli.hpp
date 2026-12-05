@@ -15,10 +15,10 @@
 #include <string>
 #include <vector>
 
-namespace mind_the_ast
+namespace envy_ast
 {
     /**
-     * @brief  Run the mind-the-ast command-line interface.
+     * @brief  Run the envy-ast command-line interface.
      * @param  argc Argument count from main().
      * @param  argv Argument vector from main().
      * @return Process exit code: 0 clean, 1 violations, 2 usage error, 3 execution error.
@@ -38,4 +38,4 @@ namespace mind_the_ast
      * Safe to call more than once; only the first call installs anything.
      */
     void install_fatal_error_handlers();
-} // namespace mind_the_ast
+} // namespace envy_ast

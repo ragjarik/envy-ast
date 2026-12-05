@@ -18,8 +18,8 @@
  * That is also why the detector's message may hold nothing derived from the including
  * unit — the message is part of the key. This group is what would fail if it ever did.
  */
-#ifndef MIND_THE_AST_CORPUS_C_CPP_UNNAMED_NAMESPACE_SHARED_HPP
-#define MIND_THE_AST_CORPUS_C_CPP_UNNAMED_NAMESPACE_SHARED_HPP
+#ifndef ENVY_AST_CORPUS_C_CPP_UNNAMED_NAMESPACE_SHARED_HPP
+#define ENVY_AST_CORPUS_C_CPP_UNNAMED_NAMESPACE_SHARED_HPP
 
 #include <cstdint>
 

@@ -15,8 +15,8 @@
    reported as having nothing to stop it being included twice; until the review of 2026-10-17
    each drew the message for a header whose guard another header took, which is false of all
    four. The #include inside the initializer is Rule 20.1's (R135). */
-#define MIND_THE_AST_CORPUS_QUEUE_LEN 16U
-#define MIND_THE_AST_CORPUS_ENTRY( n ) ( n ),
+#define ENVY_AST_CORPUS_QUEUE_LEN 16U
+#define ENVY_AST_CORPUS_ENTRY( n ) ( n ),
 
 #include "ppdir/pp_cfg_values.h"
 #include "ppdir/pp_cfg_defaults.h"         //@ R210
@@ -29,6 +29,6 @@ static const uint32_t entries[] = {
 
 uint32_t defaults_version(void)
 {
-    return MIND_THE_AST_CORPUS_RETRY_COUNT + MIND_THE_AST_CORPUS_TIMEOUT + MIND_THE_AST_CORPUS_FEATURE +
-           MIND_THE_AST_CORPUS_QUEUE_LEN + entries[0] + entries[1] + entries[2];
+    return ENVY_AST_CORPUS_RETRY_COUNT + ENVY_AST_CORPUS_TIMEOUT + ENVY_AST_CORPUS_FEATURE +
+           ENVY_AST_CORPUS_QUEUE_LEN + entries[0] + entries[1] + entries[2];
 }

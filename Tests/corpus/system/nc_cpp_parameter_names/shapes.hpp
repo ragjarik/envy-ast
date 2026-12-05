@@ -14,8 +14,8 @@
    Two names for one argument leave a reader to work out which of them describes
    it — and in an override a new name suggests a meaning the base never gave it,
    which is the case the fact set records an override link for. */
-#ifndef MIND_THE_AST_NC_CPP_PARAMETER_NAMES_SHAPES_H
-#define MIND_THE_AST_NC_CPP_PARAMETER_NAMES_SHAPES_H
+#ifndef ENVY_AST_NC_CPP_PARAMETER_NAMES_SHAPES_H
+#define ENVY_AST_NC_CPP_PARAMETER_NAMES_SHAPES_H
 
 #include <cstdint>
 
@@ -48,4 +48,4 @@ namespace corpus
     };
 } // namespace corpus
 
-#endif /* MIND_THE_AST_NC_CPP_PARAMETER_NAMES_SHAPES_H */
+#endif /* ENVY_AST_NC_CPP_PARAMETER_NAMES_SHAPES_H */

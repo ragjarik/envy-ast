@@ -28,7 +28,7 @@
 struct GLFWwindow;
 struct ImFont;
 
-namespace mind_the_ast::ui
+namespace envy_ast::ui
 {
     /*
      *   Which stage of bring-up failed, and therefore what the reader is told.
@@ -419,4 +419,4 @@ namespace mind_the_ast::ui
         /** @brief Frames drawn before the window is first shown. */
         static constexpr int32_t kRevealFrames = 3;
     };
-} // namespace mind_the_ast::ui
+} // namespace envy_ast::ui

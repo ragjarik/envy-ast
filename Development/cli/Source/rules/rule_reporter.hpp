@@ -28,7 +28,7 @@
 #include <catalog/catalog.hpp>
 #include <violation/violation.hpp>
 
-namespace mind_the_ast
+namespace envy_ast
 {
     namespace detail
     {
@@ -52,7 +52,7 @@ namespace mind_the_ast
          *   project ships but did not write.
          *
          *   It is also the **language gate**, and that is a correctness guarantee rather
-         *   than a tidiness one. mind-the-ast now analyses C and C++ in one run, but a rule
+         *   than a tidiness one. envy-ast now analyses C and C++ in one run, but a rule
          *   states a guideline of exactly one standard: MISRA C's Rule 8.4 says an external
          *   definition must be preceded by a declaration, which in C++ a member function
          *   satisfies merely by being in its class — measured, that one rule produced seven
@@ -531,4 +531,4 @@ namespace mind_the_ast
             std::set<std::string> seen;
         };
     } // namespace detail
-} // namespace mind_the_ast
+} // namespace envy_ast

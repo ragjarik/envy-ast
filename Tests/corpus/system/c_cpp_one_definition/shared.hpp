@@ -14,8 +14,8 @@
    the whole-program facts are deduplicated by physical location before anything
    counts them: a header included by two translation units yields one definition,
    not two. */
-#ifndef MIND_THE_AST_C_CPP_ONE_DEFINITION_SHARED_H
-#define MIND_THE_AST_C_CPP_ONE_DEFINITION_SHARED_H
+#ifndef ENVY_AST_C_CPP_ONE_DEFINITION_SHARED_H
+#define ENVY_AST_C_CPP_ONE_DEFINITION_SHARED_H
 
 #include <cstdint>
 
@@ -84,4 +84,4 @@ namespace corpus
     std::int32_t use_two();
 } // namespace corpus
 
-#endif /* MIND_THE_AST_C_CPP_ONE_DEFINITION_SHARED_H */
+#endif /* ENVY_AST_C_CPP_ONE_DEFINITION_SHARED_H */

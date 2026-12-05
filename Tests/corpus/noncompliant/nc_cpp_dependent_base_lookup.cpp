@@ -9,7 +9,7 @@
 
 /*
  * R336 non-compliant — MISRA C++:2023 Rule 6.4.3, the shapes and verdicts of the
- * standard's own example in mind-the-ast's code. Reader<T> derives from Store<T>, which
+ * standard's own example in envy-ast's code. Reader<T> derives from Store<T>, which
  * depends on T, so where Reader is defined Store is not searched and an unqualified name
  * Reader does not declare itself binds to the namespace's. The verdict is the
  * specialization's: Store<int32_t> declares Item, count, limit and red, so each of them

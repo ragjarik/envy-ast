@@ -18,8 +18,8 @@
  * 10.3.1 forbids that here. The two together say the same thing: a header is not the
  * place to give anything internal linkage.
  */
-#ifndef MIND_THE_AST_CORPUS_C_CPP_UNNAMED_NAMESPACE_ALTERNATIVES_HPP
-#define MIND_THE_AST_CORPUS_C_CPP_UNNAMED_NAMESPACE_ALTERNATIVES_HPP
+#ifndef ENVY_AST_CORPUS_C_CPP_UNNAMED_NAMESPACE_ALTERNATIVES_HPP
+#define ENVY_AST_CORPUS_C_CPP_UNNAMED_NAMESPACE_ALTERNATIVES_HPP
 
 #include <cstdint>
 

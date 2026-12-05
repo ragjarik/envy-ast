@@ -13,8 +13,8 @@
    the declarations beside the definitions in one file. The defining file is left
    out of the count of declaring files for exactly that case, which the user kept on
    2026-10-17 (73.1). */
-#ifndef MIND_THE_AST_CORPUS_API2_H
-#define MIND_THE_AST_CORPUS_API2_H
+#ifndef ENVY_AST_CORPUS_API2_H
+#define ENVY_AST_CORPUS_API2_H
 
 int calc(int x);   //@ R207 R207
 

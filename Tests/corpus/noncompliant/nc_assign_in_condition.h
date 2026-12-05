@@ -13,8 +13,8 @@
    written into the source file that uses it -- a local copy of an interface can
    drift from the real definition with nothing to notice. Rule 8.4 still wants the
    declaration visible, and including this file is how both are satisfied. */
-#ifndef MIND_THE_AST_CORPUS_NC_ASSIGN_IN_CONDITION_H
-#define MIND_THE_AST_CORPUS_NC_ASSIGN_IN_CONDITION_H
+#ifndef ENVY_AST_CORPUS_NC_ASSIGN_IN_CONDITION_H
+#define ENVY_AST_CORPUS_NC_ASSIGN_IN_CONDITION_H
 
 extern int fetch(void);   //@ R207
 

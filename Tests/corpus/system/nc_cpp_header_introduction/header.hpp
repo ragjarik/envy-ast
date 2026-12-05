@@ -14,8 +14,8 @@
    unit's idea of the interface against this definition. Without one, nothing is
    checked and Rule 6.2.2's undefined behaviour becomes reachable. Where no other
    unit needs it, the answer is the other direction — an unnamed namespace. */
-#ifndef MIND_THE_AST_NC_CPP_HEADER_INTRODUCTION_HEADER_H
-#define MIND_THE_AST_NC_CPP_HEADER_INTRODUCTION_HEADER_H
+#ifndef ENVY_AST_NC_CPP_HEADER_INTRODUCTION_HEADER_H
+#define ENVY_AST_NC_CPP_HEADER_INTRODUCTION_HEADER_H
 
 #include <cstdint>
 
@@ -26,4 +26,4 @@ namespace corpus
     void published(); // compliant — introduced in a header
 } // namespace corpus
 
-#endif /* MIND_THE_AST_NC_CPP_HEADER_INTRODUCTION_HEADER_H */
+#endif /* ENVY_AST_NC_CPP_HEADER_INTRODUCTION_HEADER_H */

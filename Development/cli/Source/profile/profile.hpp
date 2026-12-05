@@ -19,13 +19,13 @@
 #include <catalog/catalog.hpp>
 #include <violation/violation.hpp>
 
-namespace mind_the_ast
+namespace envy_ast
 {
     /*
      *   Who approved a deviation, and when. An unapproved record is a *proposal*:
      *   Compliance 2020 wants a deviation agreed, not merely written, so a record
      *   with no approver is reported as proposed and does not stop the build
-     *   failing. That is what lets mind-the-ast ship deviation records in a built-in
+     *   failing. That is what lets envy-ast ship deviation records in a built-in
      *   profile without silently weakening anyone's build.
      */
     struct Approval
@@ -51,7 +51,7 @@ namespace mind_the_ast
      */
     struct Recategorization
     {
-        std::string guideline; // "Rule 5.1", "Dir 4.6", or a mind-the-ast ID
+        std::string guideline; // "Rule 5.1", "Dir 4.6", or a envy-ast ID
         std::string to;        // "Mandatory" | "Required" | "Advisory" | "Disapplied"
         std::string rationale; // required when moving to Disapplied
     };
@@ -92,7 +92,7 @@ namespace mind_the_ast
      */
     struct Deviation
     {
-        std::string     guideline;   // "Rule 11.4", "Dir 4.3", or a mind-the-ast ID
+        std::string     guideline;   // "Rule 11.4", "Dir 4.3", or a envy-ast ID
         std::string     scope;       // path or glob; empty means the whole project
         DeviationAnchor anchor;      // one finding; empty `file` means none
         std::string     rationale;   // required — an empty string is not documentation
@@ -247,7 +247,7 @@ namespace mind_the_ast
      * @param  deviation The record.
      * @return true when it names an approver.
      *
-     * The distinction matters because mind-the-ast ships deviation records in its built-in
+     * The distinction matters because envy-ast ships deviation records in its built-in
      * profiles: they are starting points a project reviews and signs. An unapproved
      * record documents the intent and tags the finding; only an approved one stops
      * that finding failing the build.
@@ -261,7 +261,7 @@ namespace mind_the_ast
     std::vector<std::string> builtin_profile_names();
 
     /**
-     * @brief  Where the profiles shipped with mind-the-ast were found.
+     * @brief  Where the profiles shipped with envy-ast were found.
      * @return The directory, or empty when the installation has none.
      *
      * Exposed so the CLI can report it: a package that resolved this to a build
@@ -285,7 +285,7 @@ namespace mind_the_ast
 
     /**
      * @brief  The plan a project commits, picked up without a flag.
-     * @return "./mind-the-ast-profile.json".
+     * @return "./envy-ast-profile.json".
      *
      * Auto-loaded from the project root, which means CI does not
      * need the flag: the plan travels with the code, which is where a compliance
@@ -460,4 +460,4 @@ namespace mind_the_ast
      * @return e.g. "board-boot (extends embedded)", or an empty string for no plan.
      */
     std::string plan_label(const Profile& profile);
-} // namespace mind_the_ast
+} // namespace envy_ast

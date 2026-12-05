@@ -9,8 +9,8 @@
 
 /* Support file for c_dir_guarded_header.c — the ordinary include guard, which is
    the precaution Dir 4.10 asks for. Not a test case itself. */
-#ifndef MIND_THE_AST_CORPUS_GUARDED_H
-#define MIND_THE_AST_CORPUS_GUARDED_H
+#ifndef ENVY_AST_CORPUS_GUARDED_H
+#define ENVY_AST_CORPUS_GUARDED_H
 
 typedef unsigned int Counter;   //@ R207
 

@@ -44,8 +44,8 @@ static void consume_lconv(const struct lconv* data)
 static void two_environment_values(void);
 static void two_environment_values(void)
 {
-    const char* first  = getenv("MIND_THE_AST_FIRST");
-    const char* second = getenv("MIND_THE_AST_SECOND");
+    const char* first  = getenv("ENVY_AST_FIRST");
+    const char* second = getenv("ENVY_AST_SECOND");
 
     consume(first);                         //@ R167
     consume(second);

@@ -24,7 +24,7 @@
 #include <digest/digest.hpp>
 #include <install/install.hpp>
 
-namespace mind_the_ast::pdf
+namespace envy_ast::pdf
 {
     namespace
     {
@@ -92,7 +92,7 @@ namespace mind_the_ast::pdf
 
         // UTF-8 to code points. A byte that does not begin or continue a sequence
         // becomes U+FFFD; only ASCII reaches here in practice (titles are
-        // mind-the-ast's own), and a malformed title must still be a well-formed string.
+        // envy-ast's own), and a malformed title must still be a well-formed string.
         std::vector<uint32_t> code_points_of(const std::string& text)
         {
             std::vector<uint32_t> out;
@@ -934,7 +934,7 @@ namespace mind_the_ast::pdf
         }
 
         // /ID: the first half names the document, the second this issue of it.
-        const std::string prefix = "mind-the-ast-evidence-pdf/1\n";
+        const std::string prefix = "envy-ast-evidence-pdf/1\n";
 
         out += "trailer\n<< /Size " + integer(static_cast<int64_t>(bodies.size()) + 1) +
                " /Root " + reference(catalog) + " /Info " + reference(info_obj) + " /ID [<" +
@@ -945,4 +945,4 @@ namespace mind_the_ast::pdf
 
         return true;
     }
-} // namespace mind_the_ast::pdf
+} // namespace envy_ast::pdf

@@ -21,7 +21,7 @@
 
 #include <digest/digest.hpp>
 
-namespace mind_the_ast::truetype
+namespace envy_ast::truetype
 {
     namespace
     {
@@ -771,4 +771,4 @@ namespace mind_the_ast::truetype
 
         return subset;
     }
-} // namespace mind_the_ast::truetype
+} // namespace envy_ast::truetype
