@@ -373,19 +373,19 @@ namespace mind_the_ast
                 return;
             }
 
-            report_once("R355", cast->getBeginLoc(),
-                        closure
-                            ? "A lambda is converted to a pointer to function here without "
-                              "saying so. The pointer is never null, so a test of it is "
-                              "always true, and an operator applied to the lambda reads like "
-                              "a call whose parentheses were forgotten — write static_cast, "
-                              "or hand the lambda to an object or a parameter of "
-                              "pointer-to-function type."
-                            : "A function is converted to a pointer here without saying so. A "
-                              "bare function name in this position reads either as a test of "
-                              "its address or as a call whose parentheses were forgotten — "
-                              "take its address with &, write static_cast, or hand it to an "
-                              "object or a parameter of pointer-to-function type.");
+            report_at_use(
+                "R355", cast->getBeginLoc(),
+                closure ? "A lambda is converted to a pointer to function here without "
+                          "saying so. The pointer is never null, so a test of it is "
+                          "always true, and an operator applied to the lambda reads like "
+                          "a call whose parentheses were forgotten — write static_cast, "
+                          "or hand the lambda to an object or a parameter of "
+                          "pointer-to-function type."
+                        : "A function is converted to a pointer here without saying so. A "
+                          "bare function name in this position reads either as a test of "
+                          "its address or as a call whose parentheses were forgotten — "
+                          "take its address with &, write static_cast, or hand it to an "
+                          "object or a parameter of pointer-to-function type.");
         }
 
         // R354 · MISRA C++:2023 Rule 7.11.2 — an array passed as a function argument

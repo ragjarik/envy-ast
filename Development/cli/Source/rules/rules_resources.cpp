@@ -139,7 +139,7 @@ namespace mind_the_ast
                 return;
             }
 
-            report_once("R178", expr->getBeginLoc(), file_dereference_message());
+            report_at_use("R178", expr->getBeginLoc(), file_dereference_message());
         }
 
         // The byte-wise functions the amplification names. Passing a stream pointer to
@@ -167,7 +167,7 @@ namespace mind_the_ast
                 const clang::Expr* argument = call->getArg(index)->IgnoreParenImpCasts();
                 if (is_file_pointer(argument->getType()))
                 {
-                    report_once("R178", argument->getBeginLoc(), file_dereference_message());
+                    report_at_use("R178", argument->getBeginLoc(), file_dereference_message());
                 }
             }
         }
@@ -215,7 +215,8 @@ namespace mind_the_ast
             {
                 if (declared_storage_of(address_of->getSubExpr()))
                 {
-                    report_once("R175", argument->getBeginLoc(), release_unallocated_message());
+                    report_at_use("R175", argument->getBeginLoc(),
+                                  release_unallocated_message());
                 }
                 return;
             }
@@ -223,7 +224,7 @@ namespace mind_the_ast
             // A string literal has static storage duration.
             if (llvm::isa<clang::StringLiteral>(argument))
             {
-                report_once("R175", argument->getBeginLoc(), release_unallocated_message());
+                report_at_use("R175", argument->getBeginLoc(), release_unallocated_message());
                 return;
             }
 
@@ -234,7 +235,8 @@ namespace mind_the_ast
             {
                 if (declared_storage_of(argument))
                 {
-                    report_once("R175", argument->getBeginLoc(), release_unallocated_message());
+                    report_at_use("R175", argument->getBeginLoc(),
+                                  release_unallocated_message());
                 }
                 return;
             }
@@ -2224,7 +2226,7 @@ namespace mind_the_ast
                 if ((variable != nullptr) && stream_held_read_only(variable) &&
                     !handoff_may_precede(variable, call))
                 {
-                    report_once("R177", call->getBeginLoc(), write_read_only_message());
+                    report_at_use("R177", call->getBeginLoc(), write_read_only_message());
                 }
             }
         }
@@ -2720,7 +2722,7 @@ namespace mind_the_ast
                 return; // an int is what those functions return; nothing was converted
             }
 
-            report_once("R180", op->getOperatorLoc(), eof_comparison_message());
+            report_at_use("R180", op->getOperatorLoc(), eof_comparison_message());
         }
 
         // R179 · MISRA C:2025 Rule 22.6 — a stream pointer's value must not be used once

@@ -45,10 +45,15 @@ namespace mind_the_ast
 
             const std::string spelling = literal_spelling(literal->getBeginLoc());
 
-            check_octal_constant(spelling, written);
-            check_unsigned_suffix(literal, spelling, written);
-            check_literal_suffix(spelling, written);
-            check_long_long_suffix(literal, spelling, written);
+            // Reported through the literal's own location, which the reporter resolves to
+            // where it was written exactly as literal_written_at does, and which still
+            // knows the macros the literal came through.
+            static_cast<void>(written);
+
+            check_octal_constant(spelling, literal->getBeginLoc());
+            check_unsigned_suffix(literal, spelling, literal->getBeginLoc());
+            check_literal_suffix(spelling, literal->getBeginLoc());
+            check_long_long_suffix(literal, spelling, literal->getBeginLoc());
 
             return true;
         }
@@ -66,7 +71,10 @@ namespace mind_the_ast
                 return true;
             }
 
-            check_literal_suffix(literal_spelling(literal->getBeginLoc()), written);
+            static_cast<void>(written);
+
+            check_literal_suffix(literal_spelling(literal->getBeginLoc()),
+                                 literal->getBeginLoc());
 
             return true;
         }
@@ -112,8 +120,11 @@ namespace mind_the_ast
         // there puts the finding on the line that has to be changed, which the
         // expansion site does not even contain.
         //
-        // Used by the rules that are about *what was written*: chapter 7's constants
-        // and chapter 10's operands.
+        // Used by the rules that are about *what was written*: chapter 7's constants,
+        // escape sequences, type names, extensions, an operator not to be written at all.
+        // Chapter 10's operands were reported here too until their findings moved to the
+        // use (report_at_use): an essential type is decided by the expression the macro
+        // is expanded into, not by the text of its definition.
         void RuleVisitor::report_once(const std::string&    rule_id,
                                       clang::SourceLocation location, std::string message)
         {
@@ -126,7 +137,134 @@ namespace mind_the_ast
                 return;
             }
 
-            reporter.report(rule_id, written, std::move(message));
+            // The location itself rather than its spelling, so that the reporter can name
+            // the macro chain besides the place it reports at.
+            reporter.report(rule_id, location, std::move(message),
+                            RuleReporter::Placement::Written);
+        }
+
+        void RuleVisitor::report_at_use(const std::string&    rule_id,
+                                        clang::SourceLocation location, std::string message,
+                                        std::initializer_list<const clang::Stmt*>    parts,
+                                        std::initializer_list<clang::SourceLocation> tokens)
+        {
+            // What a library macro forms is the library's (written_by_implementation).
+            if (reporter.written_by_implementation(location))
+            {
+                return;
+            }
+
+            // A construct the macro's own tokens form is its definition's, reported once.
+            if (location.isMacroID() && ((parts.size() + tokens.size()) != 0U) &&
+                formed_in_macro(parts, tokens))
+            {
+                report_once(rule_id, location, std::move(message));
+                return;
+            }
+
+            reporter.report(rule_id, location, std::move(message),
+                            RuleReporter::Placement::Use);
+        }
+
+        /*
+         *   A token is written inside the definition of the macro the use names when it
+         *   was produced by that macro's body, or by a macro the body itself invokes, or
+         *   came from an argument such a body wrote -- `#define GPIOA ( ( GPIO_TypeDef *)
+         *   PERIPH( 0x1000U ) )` hands PERIPH an argument GPIOA's definition wrote. A token
+         *   of the use's own text is not, nor one from an argument written at the use,
+         *   nor one from a macro the use passed as an argument (`FOO( REG_ADDR )`): what
+         *   each is varies with the use.
+         *
+         *   And all of it within ONE use of a macro, the outermost expansion every part
+         *   resolves to: two macros used side by side make no construct either of them
+         *   wrote. A part with no valid location says nothing and is passed over.
+         */
+        bool
+        RuleVisitor::formed_in_macro(std::initializer_list<const clang::Stmt*>    parts,
+                                     std::initializer_list<clang::SourceLocation> tokens) const
+        {
+            const clang::SourceManager& sources = context.getSourceManager();
+            clang::SourceLocation       use;
+            bool                        seen = false;
+
+            const auto written_in_definition = [&](clang::SourceLocation location)
+            {
+                if (location.isInvalid())
+                {
+                    return true;
+                }
+
+                const clang::SourceLocation outermost = sources.getExpansionLoc(location);
+
+                if (!seen)
+                {
+                    use  = outermost;
+                    seen = true;
+                }
+                else if (outermost != use)
+                {
+                    return false;
+                }
+
+                while (location.isMacroID())
+                {
+                    // From an argument: where the argument's token was written.
+                    if (sources.isMacroArgExpansion(location))
+                    {
+                        location = sources.getImmediateSpellingLoc(location);
+                        continue;
+                    }
+
+                    // From a macro's body: written in its definition, which is the use's
+                    // own macro when that macro was invoked by the use itself, and
+                    // otherwise counts only if the invocation was written in one.
+                    const clang::SourceLocation invoked =
+                        sources.getImmediateExpansionRange(location).getBegin();
+
+                    if (!invoked.isMacroID())
+                    {
+                        return invoked == use;
+                    }
+
+                    location = invoked;
+                }
+
+                return false;
+            };
+
+            for (const clang::SourceLocation token : tokens)
+            {
+                if (!written_in_definition(token))
+                {
+                    return false;
+                }
+            }
+
+            std::vector<const clang::Stmt*> pending(parts.begin(), parts.end());
+
+            while (!pending.empty())
+            {
+                const clang::Stmt* node = pending.back();
+                pending.pop_back();
+
+                if (node == nullptr)
+                {
+                    continue;
+                }
+
+                if (!written_in_definition(node->getBeginLoc()) ||
+                    !written_in_definition(node->getEndLoc()))
+                {
+                    return false;
+                }
+
+                for (const clang::Stmt* child : node->children())
+                {
+                    pending.push_back(child);
+                }
+            }
+
+            return seen;
         }
 
         void RuleVisitor::report_literal_once(const std::string&    rule_id,

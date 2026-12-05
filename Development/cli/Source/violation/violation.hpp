@@ -20,6 +20,19 @@
 namespace mind_the_ast
 {
     /*
+     *   A place a finding is related to, besides its own: where a macro that produced
+     *   the construct is defined, or where it was expanded. SARIF carries these as a
+     *   result's relatedLocations; the message says what each place is.
+     */
+    struct RelatedLocation
+    {
+        std::string file;        // Source file path, spelled as Violation::file is
+        uint32_t    line   = 0U; // 1-based line
+        uint32_t    column = 0U; // 1-based column
+        std::string message;     // Original mind-the-ast wording: what this place is
+    };
+
+    /*
      *   A single finding: one rule broken at one source location. Every field
      *   appears in every output format. `message` is
      *   always original mind-the-ast wording — never text from the referenced standard.
@@ -85,6 +98,26 @@ namespace mind_the_ast
         // after the analysis, and the cache key carries the binary's own identity, so
         // an entry from before this member existed is not read back.
         int32_t deviation_record = -1;
+
+        // The macro expansion behind the finding, when one is: each macro the construct
+        // came through, at the place in its definition the construct was written, from
+        // the outermost inwards -- and, for a finding reported where its tokens were
+        // written rather than where they were used, the place the macro was expanded.
+        // Empty for a finding no macro was involved in. See RuleReporter for which of
+        // the two places is the finding's own.
+        std::vector<RelatedLocation> related;
+
+        // For a finding reported where a macro is USED, the place in the macro its
+        // construct was written, canonically: "path:line:column". Empty otherwise.
+        //
+        // Internal, and part of every key that collapses copies of one finding. One
+        // expansion can form two violations of one guideline -- MIN2 inside CLAMP_HIGH
+        // makes three dead operations of one statement -- and all of them are reported
+        // at the one place the macro is used, with one message. Without this they were
+        // one finding, and a deviation argued for one would have covered the others
+        // unread. Canonical, like file_key, so that two units spelling the header
+        // differently still collapse their copies.
+        std::string written_at;
     };
 
     using Violations = std::vector<Violation>;

@@ -957,7 +957,56 @@ namespace mind_the_ast
          *   passed over: a shipped profile deliberately carries deviations for code the
          *   project may not contain, and warning about those would bury the ones that
          *   are the project's own.
+         *
+         *   One cause is said by name, because the record's author cannot see it: a
+         *   record anchored at a line of a macro's DEFINITION, for a guideline whose
+         *   findings are reported where the macro is used -- a conversion, an essential
+         *   type (RuleReporter). Such a finding names its definition among its related
+         *   locations, so the uses that carry it are counted, and the record's author is
+         *   told to anchor one at each: a deviation is argued per instance.
          */
+        const auto macro_definition_note =
+            [&violations](const std::string& rule_id, const DeviationAnchor& anchor)
+        {
+            if (anchor.file.empty())
+            {
+                return std::string();
+            }
+
+            const std::string anchor_glob = path_filter_to_glob(anchor.file);
+            std::size_t       uses        = 0U;
+
+            for (const Violation& violation : violations)
+            {
+                if (violation.rule_id != rule_id)
+                {
+                    continue;
+                }
+
+                for (const RelatedLocation& place : violation.related)
+                {
+                    if ((place.line == anchor.line) &&
+                        glob_match(anchor_glob,
+                                   fs::path(place.file).lexically_normal().string()))
+                    {
+                        ++uses;
+                        break;
+                    }
+                }
+            }
+
+            if (uses == 0U)
+            {
+                return std::string();
+            }
+
+            return "its line is in a macro's definition, and this guideline is reported where "
+                   "the macro is used: " +
+                   std::to_string(uses) +
+                   " finding(s) name that line. A deviation is argued per instance, so anchor "
+                   "a record at each.";
+        };
+
         for (const Resolved& record : records)
         {
             if (record.matched || (record.source < profile.inherited_deviations))
@@ -976,6 +1025,8 @@ namespace mind_the_ast
             else
             {
                 outcome.unmatched.push_back(describe_record(entry));
+                outcome.unmatched_notes.push_back(
+                    macro_definition_note(record.rule_id, record.anchor));
             }
         }
 

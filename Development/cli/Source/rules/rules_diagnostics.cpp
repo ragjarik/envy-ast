@@ -320,7 +320,8 @@ namespace mind_the_ast
 
                 const unsigned        id      = info.getID();
                 clang::SourceManager& sources = info.getSourceManager();
-                detail::RuleReporter  reporter(sources, out, catalog, language);
+                detail::RuleReporter  reporter(sources, out, catalog, language,
+                                               compiler.getLangOpts());
 
                 // --- R148 · MISRA C:2025 Rule 20.14 -------------------------------
                 //

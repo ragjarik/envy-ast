@@ -186,6 +186,11 @@ namespace mind_the_ast
             const clang::SourceLocation location = cast->getBeginLoc();
             const bool explicit_cast             = llvm::isa<clang::ExplicitCastExpr>(cast);
 
+            // A cast written out is a construct a macro can write whole, and is its
+            // definition's when it does (report_at_use); an implicit conversion has its
+            // target in the context, and is always the use's.
+            const clang::Stmt* const written_cast = explicit_cast ? cast : nullptr;
+
             // R113 · Rule 11.11 — a pointer CONVERTED TO BOOL is the first of the four
             // implicit comparisons with null the amplification lists. In C it is the one
             // of the four that leaves a conversion behind -- `bool b = p;`, a pointer
@@ -195,8 +200,8 @@ namespace mind_the_ast
             // which the arithmetic branch below still reports.
             if ((kind == clang::CK_PointerToBoolean) && !is_cpp)
             {
-                report_once("R113", source->IgnoreParenImpCasts()->getBeginLoc(),
-                            implicit_null_test_message());
+                report_at_use("R113", source->IgnoreParenImpCasts()->getBeginLoc(),
+                              implicit_null_test_message(), { written_cast });
             }
 
             // Which implicit conversions the rules below are asked about. Most of
@@ -226,7 +231,8 @@ namespace mind_the_ast
                     // was missed; the same conversion written as a cast was reported.
                     if (is_incomplete_pointer(from) && is_void_pointer(to))
                     {
-                        report_once("R105", location, incomplete_pointer_message());
+                        report_at_use("R105", location, incomplete_pointer_message(),
+                                      { written_cast });
                     }
                 }
 
@@ -240,7 +246,8 @@ namespace mind_the_ast
                 if (!is_function_pointer(from) || !is_function_pointer(to) ||
                     !context.hasSameUnqualifiedType(from, to))
                 {
-                    report_once("R104", location, function_pointer_conversion_message());
+                    report_at_use("R104", location, function_pointer_conversion_message(),
+                                  { written_cast });
                 }
                 return;
             }
@@ -271,15 +278,17 @@ namespace mind_the_ast
                     // is where `( struct s *) 1234` is reported.
                     if (is_incomplete_pointer(from) || is_incomplete_pointer(to))
                     {
-                        report_once("R105", location, incomplete_pointer_message());
+                        report_at_use("R105", location, incomplete_pointer_message(),
+                                      { written_cast });
                     }
                     return;
                 }
 
                 const bool generic = is_void_pointer(from) || is_void_pointer(to);
-                report_once(generic ? "R109" : "R107", location,
-                            generic ? void_pointer_arithmetic_message()
-                                    : pointer_arithmetic_message());
+                report_at_use(generic ? "R109" : "R107", location,
+                              generic ? void_pointer_arithmetic_message()
+                                      : pointer_arithmetic_message(),
+                              { written_cast });
                 return;
             }
 
@@ -305,7 +314,8 @@ namespace mind_the_ast
                 if (!context.hasSameUnqualifiedType(from->getPointeeType(),
                                                     to->getPointeeType()))
                 {
-                    report_once("R105", location, incomplete_pointer_message());
+                    report_at_use("R105", location, incomplete_pointer_message(),
+                                  { written_cast });
                 }
                 return;
             }
@@ -325,7 +335,8 @@ namespace mind_the_ast
             {
                 if (!is_allocator_result(source))
                 {
-                    report_once("R108", location, void_pointer_conversion_message());
+                    report_at_use("R108", location, void_pointer_conversion_message(),
+                                  { written_cast });
                 }
                 return;
             }
@@ -341,7 +352,8 @@ namespace mind_the_ast
                 if (!context.hasSameUnqualifiedType(from_pointee, to_pointee) &&
                     !to_pointee->isCharType())
                 {
-                    report_once("R106", location, object_pointer_conversion_message());
+                    report_at_use("R106", location, object_pointer_conversion_message(),
+                                  { written_cast });
                 }
             }
         }
@@ -410,7 +422,7 @@ namespace mind_the_ast
 
             if (drops_const || drops_volatile || drops_atomic)
             {
-                report_once("R110", location, qualifier_removal_message());
+                report_at_use("R110", location, qualifier_removal_message());
             }
         }
 
@@ -515,7 +527,8 @@ namespace mind_the_ast
                 return; // written the way the rule asks
             }
 
-            report_once("R111", cast->getBeginLoc(), null_pointer_constant_message());
+            report_at_use("R111", cast->getBeginLoc(), null_pointer_constant_message(),
+                          { llvm::isa<clang::ExplicitCastExpr>(cast) ? cast : nullptr });
         }
 
         // Whether an integer constant expression is the expansion of NULL -- the whole
@@ -618,7 +631,7 @@ namespace mind_the_ast
                 return;
             }
 
-            report_once("R113", inner->getBeginLoc(), implicit_null_test_message());
+            report_at_use("R113", inner->getBeginLoc(), implicit_null_test_message());
         }
 
         std::string RuleVisitor::function_pointer_conversion_message()

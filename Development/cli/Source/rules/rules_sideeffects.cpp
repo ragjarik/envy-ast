@@ -61,7 +61,7 @@ namespace mind_the_ast
                 return; // the increment is the only side effect — what the rule wants
             }
 
-            report_once("R118", op->getOperatorLoc(), increment_side_effect_message());
+            report_at_use("R118", op->getOperatorLoc(), increment_side_effect_message());
         }
 
         // R119 · MISRA C:2025 Rule 13.4 — an assignment is written for its effect, not
@@ -84,8 +84,8 @@ namespace mind_the_ast
                 return;
             }
 
-            report_once(twin("R119", "R377"), op->getOperatorLoc(),
-                        assignment_result_message());
+            report_at_use(twin("R119", "R377"), op->getOperatorLoc(),
+                          assignment_result_message());
         }
 
         // R120 · MISRA C:2025 Rule 13.5 — the right-hand operand of && or || is
@@ -133,14 +133,14 @@ namespace mind_the_ast
 
             if (finder.at != nullptr)
             {
-                report_once(twin("R120", "R375"), op->getOperatorLoc(),
-                            logical_rhs_side_effect_message());
+                report_at_use(twin("R120", "R375"), op->getOperatorLoc(),
+                              logical_rhs_side_effect_message());
                 return;
             }
 
             if ((finder.thrown != nullptr) && throw_leaves_function(op))
             {
-                report_once("R375", op->getOperatorLoc(), logical_rhs_throw_message());
+                report_at_use("R375", op->getOperatorLoc(), logical_rhs_throw_message());
             }
         }
 
@@ -161,7 +161,7 @@ namespace mind_the_ast
         //
         // The nested case needs no separate handling. An inner list is scanned by its
         // own visit and by every list enclosing it, but all of them find the *first*
-        // offending element and report it at the same place — and report_once keeps one.
+        // offending element and report it at the same place — and the reporter keeps one.
         // The same collapse covers the two forms Clang keeps of a list holding a
         // designated initializer.
         void RuleVisitor::check_initializer_side_effects(const clang::InitListExpr* list)
@@ -172,7 +172,7 @@ namespace mind_the_ast
                 return;
             }
 
-            report_once("R116", effect->getBeginLoc(), initializer_side_effect_message());
+            report_at_use("R116", effect->getBeginLoc(), initializer_side_effect_message());
         }
 
         // R117 · MISRA C:2025 Rule 13.2 — an expression must give the same value, and
@@ -414,7 +414,7 @@ namespace mind_the_ast
 
             if (effects != 0U)
             {
-                report_once("R121", expr->getBeginLoc(), sizeof_side_effect_message());
+                report_at_use("R121", expr->getBeginLoc(), sizeof_side_effect_message());
             }
         }
 

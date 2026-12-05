@@ -255,7 +255,7 @@ namespace mind_the_ast
             // of !, && or || is, and the rule's table requires it to be one. MISRA gives
             // both `ena ? A: B` and `u8a ? A: B` as non-compliant; this node was not
             // asked at all until 2026-09-17, so neither was reported.
-            check_boolean_operand(op->getCond());
+            check_boolean_operand(op->getCond(), op->getQuestionLoc());
 
             // And a pointer used the same way is Rule 11.11's, not this rule's — the
             // model excludes pointers, so 10.1 has nothing to say about `p ? a: b`.
@@ -591,8 +591,8 @@ namespace mind_the_ast
             const uint64_t width = type_width(type, context);
             if (exact.isNegative() || (exact.getActiveBits() > width))
             {
-                report_once(twin("R115", "R379"), op->getOperatorLoc(),
-                            constant_wraparound_message());
+                report_at_use(twin("R115", "R379"), op->getOperatorLoc(),
+                              constant_wraparound_message(), { op });
             }
         }
 

@@ -36,7 +36,7 @@ static uint8_t next_byte(struct reader *r)
     return c;
 }
 
-#define READ_BYTE(r) (((r)->at < (r)->end) ? *(r)->at++ : 0U)        //@ R118
+#define READ_BYTE(r) (((r)->at < (r)->end) ? *(r)->at++ : 0U)
 
 static uint32_t through_pointer(const uint8_t *p);
 static uint32_t through_pointer(const uint8_t *p)
@@ -73,7 +73,9 @@ static uint32_t by_macro(struct reader *r)
     uint32_t count = 0U;
     uint8_t  c     = 1U;
 
-    for (count = 0U; c != 0U; c = READ_BYTE(r))                       //@ R028
+    /* READ_BYTE's increment beside its read is R118's (13.3), reported here, where
+       the macro forms that full expression -- once per use, the definition beside it. */
+    for (count = 0U; c != 0U; c = READ_BYTE(r))                       //@ R028 R118
     {
         count++;
     }

@@ -1308,7 +1308,7 @@ namespace mind_the_ast
                 return; // pointer difference — the rule's exception
             }
 
-            report_once("R125", op->getOperatorLoc(), pointer_arithmetic_operator_message());
+            report_at_use("R125", op->getOperatorLoc(), pointer_arithmetic_operator_message());
         }
 
         // R130 · MISRA C:2025 Rule 18.9 — an object with temporary lifetime must not
@@ -1645,7 +1645,7 @@ namespace mind_the_ast
 
             if (value.isSigned() && value.isNegative())
             {
-                report_once(twin("R122", "R372"), where, array_bound_message());
+                report_at_use(twin("R122", "R372"), where, array_bound_message());
                 return;
             }
 
@@ -1659,7 +1659,7 @@ namespace mind_the_ast
 
             if (offset >= limit)
             {
-                report_once(twin("R122", "R372"), where, array_bound_message());
+                report_at_use(twin("R122", "R372"), where, array_bound_message());
             }
         }
 
@@ -1714,7 +1714,8 @@ namespace mind_the_ast
             // beyond that, or before the start, is invalid.
             if ((offset < 0) || (static_cast<uint64_t>(offset) > elements.value()))
             {
-                report_once(twin("R122", "R372"), op->getOperatorLoc(), array_bound_message());
+                report_at_use(twin("R122", "R372"), op->getOperatorLoc(),
+                              array_bound_message());
             }
         }
 

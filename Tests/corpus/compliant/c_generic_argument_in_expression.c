@@ -26,7 +26,10 @@
 /* The constant 1 as the controlling operand is R096's (10.1): it is essentially
    signed where the rule's table asks for a Boolean. The idiom is the standard way
    to tell a const-qualified pointer from a plain one in a _Generic, and the
-   compliant spelling writes the test out. */
+   compliant spelling writes the test out. The 1 and the ? are both this definition's
+   own tokens, nothing a use passes in reaches them, so the finding is the definition's,
+   reported once, here -- not at each use, as it would be if the operand came from the
+   argument. */
 #define POINTS_TO(p) _Generic(1 ? (p) : (const void *)(p), const void *: 1, default: 0) //@ R096
 
 static int describe(int count, long span, int *writable, const int *readable); //@ R207 R207 R207 R207 R207

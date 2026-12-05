@@ -3256,12 +3256,14 @@ namespace mind_the_ast
             //     VisitBinaryOperator / VisitUnaryOperator, where the operands are.
             void check_operand_essential_type(clang::BinaryOperator* op);
             void check_operand_essential_type(clang::UnaryOperator* op);
-            void check_boolean_operand(const clang::Expr* operand);
+            void check_boolean_operand(const clang::Expr*    operand,
+                                       clang::SourceLocation applied_by);
             void check_numeric_operand(const clang::Expr* operand, bool numeric,
                                        bool integer_only, bool character_is_numeric,
-                                       bool enum_is_numeric);
+                                       bool enum_is_numeric, clang::SourceLocation applied_by);
             void check_bit_operand(const clang::Expr* operand, bool unsigned_only,
-                                   bool magnitude, bool reject_unsigned);
+                                   bool magnitude, bool reject_unsigned,
+                                   clang::SourceLocation applied_by);
             bool is_non_negative_constant(const clang::Expr* operand) const;
             void check_same_essential_category(clang::BinaryOperator* op);
             void check_conditional_categories(const clang::ConditionalOperator* op);
@@ -3394,10 +3396,36 @@ namespace mind_the_ast
 
             // Reports a finding once per *written* location, so a construct inside a
             // macro is reported where it was written rather than once per expansion —
-            // which also puts it on the line that has to be changed. Shared by
-            // chapter 7 (constants) and chapter 10 (operands).
+            // which also puts it on the line that has to be changed. For the guidelines
+            // about how something is SPELLED: a literal's form, an escape, a type name,
+            // an extension, an operator not to be written at all (RuleReporter,
+            // Placement::Written). The macro chain goes with it.
             void report_once(const std::string& rule_id, clang::SourceLocation location,
                              std::string message);
+
+            // Reports a finding where the code is used: at the outermost expansion of a
+            // macro, once per expansion, with the macro's definition among its related
+            // locations. For the guidelines whose violation the use site forms -- a
+            // conversion, an essential type, a side effect, a value that wraps or leaves
+            // its array, a dead operation (RuleReporter, Placement::Use).
+            //
+            // Unless the construct is formed by a macro's own tokens: given its parts --
+            // the operands, the cast, the operator's token -- a construct written wholly
+            // inside macro definitions, no token of it typed at the use, nor passed in as
+            // an argument from there, is the definition's and is reported there, once
+            // (report_once). `( ( volatile uint32_t * ) 0xE000ED04U )` in a register
+            // macro converts the same constant the same way at every use; nothing about
+            // the use decides it. A caller that names no parts -- an implicit
+            // conversion, whose target is the context -- always reports at the use.
+            void report_at_use(const std::string& rule_id, clang::SourceLocation location,
+                               std::string                                  message,
+                               std::initializer_list<const clang::Stmt*>    parts  = {},
+                               std::initializer_list<clang::SourceLocation> tokens = {});
+
+            // Whether every part and token is written inside a macro definition -- a
+            // body, or an argument a definition passes on -- within one use of a macro.
+            bool formed_in_macro(std::initializer_list<const clang::Stmt*>    parts,
+                                 std::initializer_list<clang::SourceLocation> tokens) const;
             void report_literal_once(const std::string& rule_id, clang::SourceLocation written,
                                      std::string message);
             void check_octal_constant(const std::string&    spelling,

@@ -408,6 +408,11 @@ namespace mind_the_ast
         // One line per record that applied to nothing, already worded for a reader.
         std::vector<std::string> unmatched;
 
+        // Beside each of `unmatched`, by position: why the record may have stopped
+        // matching, when that can be said -- an anchor at a macro's definition, for a
+        // guideline reported where the macro is used. Empty where nothing can be said.
+        std::vector<std::string> unmatched_notes;
+
         // Records whose anchor found the line but not the text that was recorded
         // against it. Kept apart from `unmatched` because the cause is different and
         // so is the fix: the code moved on, and the record has to be re-made against

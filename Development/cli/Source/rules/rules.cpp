@@ -26,7 +26,8 @@ namespace mind_the_ast
             : context(context), is_cpp(context.getLangOpts().CPlusPlus),
               reporter(context.getSourceManager(), out, catalog,
                        context.getLangOpts().CPlusPlus ? RuleLanguage::CPlusPlus
-                                                       : RuleLanguage::C),
+                                                       : RuleLanguage::C,
+                       context.getLangOpts()),
               macros(macros), diagnostics(diagnostics), preprocessor(preprocessor)
         {
         }

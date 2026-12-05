@@ -603,7 +603,7 @@ namespace mind_the_ast
             // sub-expression that may well do something.
             if (discarded_operator_is_dead(written))
             {
-                report_once("R052", written->getBeginLoc(), dead_code_message());
+                report_at_use("R052", written->getBeginLoc(), dead_code_message());
 
                 return;
             }
@@ -631,7 +631,7 @@ namespace mind_the_ast
                 return;
             }
 
-            report_once("R052", written->getBeginLoc(), dead_code_message());
+            report_at_use("R052", written->getBeginLoc(), dead_code_message());
         }
 
         // The statement whose value a statement expression yields, when this block is the

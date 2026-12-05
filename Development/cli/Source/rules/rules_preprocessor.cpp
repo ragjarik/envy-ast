@@ -830,12 +830,14 @@ namespace mind_the_ast
                   lang_options(preprocessor.getLangOpts()),
                   reporter(preprocessor.getSourceManager(), out, catalog,
                            preprocessor.getLangOpts().CPlusPlus ? RuleLanguage::CPlusPlus
-                                                                : RuleLanguage::C),
+                                                                : RuleLanguage::C,
+                           preprocessor.getLangOpts()),
                   macros(macros), directives(directives), header_macros(header_macros),
                   main_macros(main_macros),
                   place_reporter(preprocessor.getSourceManager(), place_scratch, catalog,
                                  preprocessor.getLangOpts().CPlusPlus ? RuleLanguage::CPlusPlus
-                                                                      : RuleLanguage::C)
+                                                                      : RuleLanguage::C,
+                                 preprocessor.getLangOpts())
             {
             }
 

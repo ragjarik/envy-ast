@@ -931,6 +931,8 @@ namespace mind_the_ast
                                                 key += std::to_string(violation.column);
                                                 key += '\0';
                                                 key += violation.message;
+                                                key += '\0';
+                                                key += violation.written_at;
 
                                                 return !seen.insert(key).second;
                                             }),
@@ -970,6 +972,23 @@ namespace mind_the_ast
                 key += std::to_string(violation.column);
                 key += '\0';
                 key += violation.message;
+                key += '\0';
+                key += violation.written_at;
+
+                // And the macro chain, since a copy is exact only with it. A literal written
+                // in a header's macro arrives from every unit that expands it, each copy
+                // naming its own expansion; keeping whichever this worker met first made
+                // the report depend on which units the worker was given. All of them reach
+                // the collapse after the sort, which keeps the first in its order.
+                for (const RelatedLocation& place : violation.related)
+                {
+                    key += '\0';
+                    key += place.file;
+                    key += ':';
+                    key += std::to_string(place.line);
+                    key += ':';
+                    key += std::to_string(place.column);
+                }
 
                 if (kept.insert(key).second)
                 {

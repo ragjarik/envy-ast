@@ -42,8 +42,8 @@ namespace mind_the_ast
 
             if (op->isLogicalOp())
             {
-                check_boolean_operand(op->getLHS());
-                check_boolean_operand(op->getRHS());
+                check_boolean_operand(op->getLHS(), op->getOperatorLoc());
+                check_boolean_operand(op->getRHS(), op->getOperatorLoc());
 
                 // Chapter 11: the model excludes pointers, so a pointer operand of a
                 // logical operator is Rule 11.11's business rather than 10.1's.
@@ -80,9 +80,9 @@ namespace mind_the_ast
             const bool enum_is_numeric      = !relational;
 
             check_numeric_operand(op->getLHS(), numeric, integer_only, character_is_numeric,
-                                  enum_is_numeric);
+                                  enum_is_numeric, op->getOperatorLoc());
             check_numeric_operand(op->getRHS(), numeric, integer_only, character_is_numeric,
-                                  enum_is_numeric);
+                                  enum_is_numeric, op->getOperatorLoc());
 
             // Rationales 6 and 7 -- the bit-pattern operators, whose operands must be
             // essentially unsigned. The two rationales OVERLAP on a shift's right
@@ -95,8 +95,8 @@ namespace mind_the_ast
             // second as compliant.
             if (bitwise || shift)
             {
-                check_bit_operand(op->getLHS(), true, false, false);
-                check_bit_operand(op->getRHS(), true, shift, false);
+                check_bit_operand(op->getLHS(), true, false, false, op->getOperatorLoc());
+                check_bit_operand(op->getRHS(), true, shift, false, op->getOperatorLoc());
             }
         }
 
@@ -109,7 +109,7 @@ namespace mind_the_ast
 
             if (kind == clang::UO_LNot)
             {
-                check_boolean_operand(op->getSubExpr());
+                check_boolean_operand(op->getSubExpr(), op->getOperatorLoc());
                 check_implicit_null_test(op->getSubExpr());
                 return;
             }
@@ -131,32 +131,34 @@ namespace mind_the_ast
             const bool character_is_numeric = !op->isIncrementDecrementOp();
 
             check_numeric_operand(op->getSubExpr(), numeric, integer_only, character_is_numeric,
-                                  true);
+                                  true, op->getOperatorLoc());
 
             // Rationale 6 again for the bitwise complement, and rationale 8 for unary
             // minus, which is its mirror image: whether `-u8a` comes out negative or a
             // very large positive value depends on how wide the implementation makes int.
             if (kind == clang::UO_Not)
             {
-                check_bit_operand(op->getSubExpr(), true, false, false);
+                check_bit_operand(op->getSubExpr(), true, false, false, op->getOperatorLoc());
             }
             else if (kind == clang::UO_Minus)
             {
-                check_bit_operand(op->getSubExpr(), false, false, true);
+                check_bit_operand(op->getSubExpr(), false, false, true, op->getOperatorLoc());
             }
         }
 
         // An operand of !, && or || is interpreted as a truth value, so it has to be
         // one. A pointer is outside the model and is left to Rule 11.11.
-        void RuleVisitor::check_boolean_operand(const clang::Expr* operand)
+        void RuleVisitor::check_boolean_operand(const clang::Expr*    operand,
+                                                clang::SourceLocation applied_by)
         {
             const EssentialCategory category = essential_category_of(operand, context);
 
             if ((category != EssentialCategory::None) &&
                 (category != EssentialCategory::Boolean))
             {
-                report_once("R096", operand->getBeginLoc(),
-                            boolean_operand_message(essential_category_name(category)));
+                report_at_use("R096", operand->getBeginLoc(),
+                              boolean_operand_message(essential_category_name(category)),
+                              { operand }, { applied_by });
             }
         }
 
@@ -164,29 +166,33 @@ namespace mind_the_ast
         // value; one where the language requires an integer must not be floating either.
         void RuleVisitor::check_numeric_operand(const clang::Expr* operand, bool numeric,
                                                 bool integer_only, bool character_is_numeric,
-                                                bool enum_is_numeric)
+                                                bool                  enum_is_numeric,
+                                                clang::SourceLocation applied_by)
         {
             const EssentialCategory category = essential_category_of(operand, context);
 
             if (numeric && ((category == EssentialCategory::Boolean) ||
                             (enum_is_numeric && (category == EssentialCategory::Enum))))
             {
-                report_once("R096", operand->getBeginLoc(),
-                            numeric_operand_message(essential_category_name(category)));
+                report_at_use("R096", operand->getBeginLoc(),
+                              numeric_operand_message(essential_category_name(category)),
+                              { operand }, { applied_by });
                 return;
             }
 
             if (numeric && character_is_numeric && (category == EssentialCategory::Character))
             {
-                report_once("R096", operand->getBeginLoc(),
-                            numeric_operand_message(essential_category_name(category)));
+                report_at_use("R096", operand->getBeginLoc(),
+                              numeric_operand_message(essential_category_name(category)),
+                              { operand }, { applied_by });
                 return;
             }
 
             if (integer_only && is_floating_category(category))
             {
-                report_once("R096", operand->getBeginLoc(),
-                            integer_operand_message(essential_category_name(category)));
+                report_at_use("R096", operand->getBeginLoc(),
+                              integer_operand_message(essential_category_name(category)),
+                              { operand }, { applied_by });
             }
         }
 
@@ -199,7 +205,8 @@ namespace mind_the_ast
         // clause, and `nc_ess_enum_as_number.c` pins it; a second report of the same thing
         // would only say it twice.
         void RuleVisitor::check_bit_operand(const clang::Expr* operand, bool unsigned_only,
-                                            bool magnitude, bool reject_unsigned)
+                                            bool magnitude, bool reject_unsigned,
+                                            clang::SourceLocation applied_by)
         {
             const EssentialCategory category = essential_category_of(operand, context);
 
@@ -215,13 +222,15 @@ namespace mind_the_ast
                     return;
                 }
 
-                report_once("R096", operand->getBeginLoc(), bit_operand_message());
+                report_at_use("R096", operand->getBeginLoc(), bit_operand_message(),
+                              { operand }, { applied_by });
                 return;
             }
 
             if (reject_unsigned && (category == EssentialCategory::Unsigned))
             {
-                report_once("R096", operand->getBeginLoc(), unsigned_negation_message());
+                report_at_use("R096", operand->getBeginLoc(), unsigned_negation_message(),
+                              { operand }, { applied_by });
             }
         }
 
@@ -332,9 +341,10 @@ namespace mind_the_ast
                     return;
                 }
 
-                report_once("R099", where,
-                            mixed_enumeration_message(enumeration_name(left_enum),
-                                                      enumeration_name(right_enum)));
+                report_at_use("R099", where,
+                              mixed_enumeration_message(enumeration_name(left_enum),
+                                                        enumeration_name(right_enum)),
+                              { left_operand, right_operand }, { where });
 
                 return;
             }
@@ -353,9 +363,11 @@ namespace mind_the_ast
                 return;
             }
 
-            report_once("R099", where,
-                        mixed_category_message(spelling.c_str(), essential_category_name(left),
-                                               essential_category_name(right)));
+            report_at_use("R099", where,
+                          mixed_category_message(spelling.c_str(),
+                                                 essential_category_name(left),
+                                                 essential_category_name(right)),
+                          { left_operand, right_operand }, { where });
         }
 
         // R097 · MISRA C:2025 Rule 10.2 — character data must not be used in general
@@ -388,7 +400,8 @@ namespace mind_the_ast
             // three that return the standard type.
             if (!character_additive_is_permitted(kind, left, right))
             {
-                report_once("R097", op->getOperatorLoc(), character_arithmetic_message());
+                report_at_use("R097", op->getOperatorLoc(), character_arithmetic_message(),
+                              { op });
             }
         }
 
@@ -406,6 +419,22 @@ namespace mind_the_ast
                                                           const clang::Expr*    value,
                                                           clang::SourceLocation location)
         {
+            // Where the macro case falls (report_at_use). An assignment expression is a
+            // construct a macro can write whole, both sides of it; an initialiser, an
+            // argument or a return value converts into a destination the use declares,
+            // and is reported there whatever wrote the value.
+            const auto report_assignment = [&](const char* rule_id, std::string message)
+            {
+                if (target_expr != nullptr)
+                {
+                    report_at_use(rule_id, location, std::move(message), { value, target_expr },
+                                  { location });
+                    return;
+                }
+
+                report_at_use(rule_id, location, std::move(message));
+            };
+
             if (target.isNull() || (value == nullptr))
             {
                 return;
@@ -445,10 +474,9 @@ namespace mind_the_ast
                     return;
                 }
 
-                report_once(
-                    "R098", location,
-                    assignment_category_message(essential_category_name(value_category),
-                                                essential_category_name(target_category)));
+                report_assignment("R098", assignment_category_message(
+                                              essential_category_name(value_category),
+                                              essential_category_name(target_category)));
                 return;
             }
 
@@ -456,17 +484,16 @@ namespace mind_the_ast
 
             if ((value_width > target_width) && (target_width != 0U))
             {
-                report_once(
-                    "R098", location,
-                    assignment_narrowing_message(value_width, target_type, target_width));
+                report_assignment("R098", assignment_narrowing_message(value_width, target_type,
+                                                                       target_width));
                 return;
             }
 
             if ((value_width < target_width) && (value_width != 0U) &&
                 is_composite_expression(value, context))
             {
-                report_once("R101", location,
-                            composite_widening_message(value_width, target_type, target_width));
+                report_assignment(
+                    "R101", composite_widening_message(value_width, target_type, target_width));
             }
         }
 
@@ -645,11 +672,12 @@ namespace mind_the_ast
             {
                 const std::string spelling = clang::BinaryOperator::getOpcodeStr(kind).str();
 
-                report_once("R102", op->getOperatorLoc(),
-                            composite_operand_message(
-                                spelling.c_str(), left_triggers ? "left" : "right",
-                                left_triggers ? left_width : right_width,
-                                left_triggers ? right_width : left_width));
+                report_at_use("R102", op->getOperatorLoc(),
+                              composite_operand_message(
+                                  spelling.c_str(), left_triggers ? "left" : "right",
+                                  left_triggers ? left_width : right_width,
+                                  left_triggers ? right_width : left_width),
+                              { op });
             }
         }
 
@@ -693,9 +721,10 @@ namespace mind_the_ast
 
             if (is_inappropriate_cast(from, to, operand))
             {
-                report_once("R100", cast->getBeginLoc(),
-                            inappropriate_cast_message(essential_category_name(from),
-                                                       essential_category_name(to)));
+                report_at_use("R100", cast->getBeginLoc(),
+                              inappropriate_cast_message(essential_category_name(from),
+                                                         essential_category_name(to)),
+                              { cast });
             }
 
             if (!is_composite_expression(operand, context))
@@ -708,7 +737,7 @@ namespace mind_the_ast
 
             if ((from != to) || ((to_width > from_width) && (from_width != 0U)))
             {
-                report_once("R103", cast->getBeginLoc(), composite_cast_message());
+                report_at_use("R103", cast->getBeginLoc(), composite_cast_message(), { cast });
             }
         }
 

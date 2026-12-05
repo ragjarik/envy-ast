@@ -2835,10 +2835,16 @@ namespace mind_the_ast
                     std::cerr << "warning: deviation " << record << "\n";
                 }
 
-                for (const std::string& record : deviations.unmatched)
+                for (std::size_t at = 0U; at < deviations.unmatched.size(); ++at)
                 {
-                    std::cerr << "warning: deviation " << record
+                    std::cerr << "warning: deviation " << deviations.unmatched[at]
                               << " matched no finding in this run.\n";
+
+                    if ((at < deviations.unmatched_notes.size()) &&
+                        !deviations.unmatched_notes[at].empty())
+                    {
+                        std::cerr << "note: " << deviations.unmatched_notes[at] << "\n";
+                    }
                 }
 
                 const std::size_t idle = deviations.stale.size() + deviations.unmatched.size();

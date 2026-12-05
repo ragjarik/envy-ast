@@ -75,6 +75,16 @@ namespace mind_the_ast
             std::string text;
         };
 
+        // A place a result is related to, besides its own: the macro definitions and the
+        // expansion a finding came through (Violation::related). SARIF's own field for
+        // it; `id` numbers them within the result, as the format asks.
+        struct SarifRelatedLocation
+        {
+            uint32_t              id = 0U;
+            SarifPhysicalLocation physicalLocation;
+            SarifMessage          message;
+        };
+
         // Where the record behind a suppression was written. `index` counts within
         // `source`, so that a shipped plan gaining a record renumbers nothing a
         // project wrote; `plan` names the shipped plan an inherited record came from.
@@ -111,6 +121,10 @@ namespace mind_the_ast
             std::string                level;
             SarifMessage               message;
             std::vector<SarifLocation> locations;
+
+            // Optional for the reason suppressions is: most findings came through no
+            // macro, and an empty array on each would say nothing.
+            std::optional<std::vector<SarifRelatedLocation>> relatedLocations;
 
             // Optional so a finding no deviation covers costs nothing on the wire:
             // glaze omits a null member, and an empty array on every one of 67 000
@@ -633,6 +647,29 @@ namespace mind_the_ast
             location.physicalLocation.region.startLine     = violation.line;
             location.physicalLocation.region.startColumn   = violation.column;
             result.locations.push_back(std::move(location));
+
+            // The macro chain: where each macro the construct came through wrote it, and
+            // where a macro was expanded. The finding's own place is the one a deviation
+            // anchors to; these say how the construct got there.
+            if (!violation.related.empty())
+            {
+                std::vector<SarifRelatedLocation> related;
+
+                related.reserve(violation.related.size());
+
+                for (const RelatedLocation& place : violation.related)
+                {
+                    SarifRelatedLocation entry;
+                    entry.id = static_cast<uint32_t>(related.size());
+                    entry.physicalLocation.artifactLocation.uri = to_uri(place.file);
+                    entry.physicalLocation.region.startLine     = place.line;
+                    entry.physicalLocation.region.startColumn   = place.column;
+                    entry.message.text                          = place.message;
+                    related.push_back(std::move(entry));
+                }
+
+                result.relatedLocations = std::move(related);
+            }
 
             // A deviated finding is reported, not withheld — the deviations are the
             // evidence a compliance argument is made of — and SARIF's suppression is

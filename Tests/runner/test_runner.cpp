@@ -221,6 +221,116 @@ namespace
         return expected;
     }
 
+    // A finding that came out of a macro names the macro's places beside its own
+    // (Violation::related). A fixture states one with a 'relates:R###=<file>:<line>'
+    // token among a line's '//@' markers: every finding of that rule on that line must
+    // name that line of that file -- by its file name, as findings are compared. Not
+    // a rule ID, so it never reads as an expected finding.
+    struct RelatedExpectation
+    {
+        uint32_t    line = 0U; // the marker's line, where the finding is
+        std::string rule_id;
+        std::string file; // the related place's file name
+        uint32_t    related_line = 0U;
+    };
+
+    std::vector<RelatedExpectation> parse_related_expectations(const fs::path& file)
+    {
+        std::vector<RelatedExpectation> expected;
+        std::ifstream                   stream(file);
+        std::string                     line;
+        uint32_t                        number = 0U;
+
+        while (std::getline(stream, line))
+        {
+            ++number;
+            const std::size_t marker = line.find("//@");
+            if (marker == std::string::npos)
+            {
+                continue;
+            }
+
+            std::istringstream tokens(line.substr(marker + 3U));
+            std::string        token;
+            while (tokens >> token)
+            {
+                const std::size_t equals = token.find('=');
+                const std::size_t colon  = token.rfind(':');
+
+                if ((token.rfind("relates:", 0U) != 0U) || (equals == std::string::npos) ||
+                    (colon == std::string::npos) || (colon < equals))
+                {
+                    continue;
+                }
+
+                RelatedExpectation entry;
+                entry.line    = number;
+                entry.rule_id = token.substr(8U, equals - 8U);
+                entry.file    = token.substr(equals + 1U, colon - equals - 1U);
+                entry.related_line =
+                    static_cast<uint32_t>(std::stoul(token.substr(colon + 1U)));
+                expected.push_back(entry);
+            }
+        }
+        return expected;
+    }
+
+    // The first related expectation a run does not meet, described; empty when all are
+    // met. A finding the expectation names must exist, so that a marker cannot pass by
+    // describing nothing.
+    std::string related_defect(const std::vector<RelatedExpectation>& expected,
+                               const std::string&                     file_name,
+                               const mind_the_ast::Violations&        violations)
+    {
+        for (const RelatedExpectation& entry : expected)
+        {
+            bool found = false;
+
+            for (const mind_the_ast::Violation& v : violations)
+            {
+                if ((v.rule_id != entry.rule_id) || (v.line != entry.line) ||
+                    (fs::path(v.file).filename().string() != file_name))
+                {
+                    continue;
+                }
+
+                found = true;
+
+                const bool named = std::any_of(
+                    v.related.begin(), v.related.end(),
+                    [&entry](const mind_the_ast::RelatedLocation& place)
+                    {
+                        return (place.line == entry.related_line) &&
+                               (fs::path(place.file).filename().string() == entry.file);
+                    });
+
+                if (!named)
+                {
+                    std::string listed;
+                    for (const mind_the_ast::RelatedLocation& place : v.related)
+                    {
+                        listed += " " + fs::path(place.file).filename().string() + ":" +
+                                  std::to_string(place.line);
+                    }
+
+                    return entry.rule_id + "@" + file_name + ":" + std::to_string(entry.line) +
+                           " does not name " + entry.file + ":" +
+                           std::to_string(entry.related_line) + " (it names" +
+                           (listed.empty() ? std::string(" nothing") : listed) + ")";
+                }
+            }
+
+            if (!found)
+            {
+                return "no " + entry.rule_id + " at " + file_name + ":" +
+                       std::to_string(entry.line) + " to name " + entry.file + ":" +
+                       std::to_string(entry.related_line);
+            }
+        }
+
+        return std::string();
+    }
+
     // A produced violation must always carry catalog-derived metadata. An empty
     // standard_ref or category means a detector reported a rule ID that the
     // catalog does not define (e.g. an implemented-but-uncatalogued rule):
@@ -480,6 +590,7 @@ int main(int argc, char** argv)
         // runner has always compared that way: two files can have a finding on line 20.
         std::vector<SysExpected> expected;
         std::set<std::string>    sources_read;
+        std::string              bad_related;
 
         for (const fs::path& companion : expectation_files(file, violations))
         {
@@ -495,6 +606,12 @@ int main(int argc, char** argv)
                 expected.emplace_back(companion.filename().string(), marker.first,
                                       marker.second);
             }
+
+            if (bad_related.empty())
+            {
+                bad_related = related_defect(parse_related_expectations(companion),
+                                             companion.filename().string(), violations);
+            }
         }
 
         std::vector<SysExpected> got;
@@ -507,7 +624,7 @@ int main(int argc, char** argv)
 
         const std::string bad_metadata = metadata_defect(violations);
 
-        if (expected == got && bad_metadata.empty())
+        if (expected == got && bad_metadata.empty() && bad_related.empty())
         {
             ++passed;
             std::cout << "PASS " << file.filename().string() << " (" << got.size()
@@ -528,6 +645,10 @@ int main(int argc, char** argv)
             if (!bad_metadata.empty())
             {
                 std::cout << "  metadata defect: " << bad_metadata << "\n";
+            }
+            if (!bad_related.empty())
+            {
+                std::cout << "  related location: " << bad_related << "\n";
             }
         }
     }
