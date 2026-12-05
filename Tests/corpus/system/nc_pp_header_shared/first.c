@@ -15,5 +15,5 @@
 
 int32_t shared_first(void)
 {
-    return SHARED_LIMIT;
+    return SHARED_FOUR(SHARED_LIMIT);
 }

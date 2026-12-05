@@ -12,5 +12,5 @@
 
 int32_t shared_second(void)
 {
-    return SHARED_LIMIT + 1;
+    return SHARED_FOUR(SHARED_LIMIT) + 1;
 }

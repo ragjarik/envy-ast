@@ -971,6 +971,18 @@ namespace mind_the_ast
                 const clang::IdentifierInfo* parameter = nullptr;
             };
 
+            /*
+             *   What a definition says about Rule 20.7 before it is expanded: the
+             *   parameters it uses as an expression with no delimiter on one side, each
+             *   once, in the order the replacement list first uses them, and the names
+             *   that may yet turn a parameter into one (PendingNeighbour).
+             */
+            struct DelimiterReading
+            {
+                std::vector<const clang::IdentifierInfo*> undelimited;
+                std::vector<PendingNeighbour>             pending;
+            };
+
         private:
             // --- Chapter 21 (Standard libraries)
             static std::string banned_header_message(std::string_view name, const char* advice);
@@ -1036,10 +1048,14 @@ namespace mind_the_ast
                                         const clang::Token&            neighbour,
                                         const clang::Token&            parameter,
                                         std::vector<PendingNeighbour>& pending);
-            void check_pending_delimiters(const clang::MacroInfo* info);
+            void        check_argument_delimiters(const clang::Token&     macro_name_token,
+                                                  const clang::MacroInfo* info,
+                                                  const clang::MacroArgs* args);
+            static bool argument_needs_delimiting(const clang::Token* tokens);
             static bool        is_left_delimiter(const clang::Token& token);
             static bool        is_right_delimiter(const clang::Token& token);
-            static std::string undelimited_parameter_message(llvm::StringRef name);
+            static std::string undelimited_argument_message(llvm::StringRef parameter,
+                                                            llvm::StringRef macro);
 
             // --- Chapter 23 (Generic selections), on the replacement list
             void check_generic_argument_uses(const clang::MacroInfo* info);
@@ -1239,11 +1255,11 @@ namespace mind_the_ast
             // rather than one per include.
             std::unordered_map<uint32_t, uint32_t> code_offsets;
 
-            // Rule 20.7's definitions that passed only because a name beside a
-            // parameter is not a macro yet, keyed by the definition, for the expansions
-            // to settle (check_pending_delimiters).
-            std::unordered_map<const clang::MacroInfo*, std::vector<PendingNeighbour>>
-                pending_neighbours;
+            // Rule 20.7's reading of each definition, for its expansions to judge
+            // (check_argument_delimiters): the parameters it uses undelimited as an
+            // expression, and those it lets pass only because a name beside them is no
+            // macro yet. Kept only for a definition that has either.
+            std::unordered_map<const clang::MacroInfo*, DelimiterReading> delimiter_readings;
 
             // Every project file the unit read, once each however often it was entered:
             // the FileID of its first entry, and the unique ids already recorded.
@@ -1568,9 +1584,10 @@ namespace mind_the_ast
             // ordinarily, where the argument is itself subject to further replacement.
             check_mixed_parameter_expansion(definition.getMacroInfo(), args);
 
-            // R141 (20.7) — a definition whose exception rested on a name that has
-            // become an operator macro since.
-            check_pending_delimiters(definition.getMacroInfo());
+            // R141 (20.7) — an argument that is an expression, passed for a parameter
+            // the definition uses undelimited. Judged here, where the expansion is,
+            // since the rule is about the fully expanded macro.
+            check_argument_delimiters(macro_name_token, definition.getMacroInfo(), args);
 
             // R140 (20.6) — the invocation's range is re-lexed, since the directive's own
             // tokens have already been consumed by the time the arguments arrive.
@@ -4356,11 +4373,15 @@ namespace mind_the_ast
         // `#define M3(x) a ## x = ( x )`; and a parameter used as a member name after
         // '.' or '->' names a member, which it shows with `( S ).M`.
         //
-        // The rule is written about the *fully-expanded* macro, so a parameter left bare
-        // in the replacement list can still be compliant when every invocation passes an
-        // already-parenthesised argument. Checking definitions rather than expansions is
-        // therefore a deliberate narrowing in the strict direction: it reports a
-        // definition that only some invocations make safe.
+        // The rule is written about the *fully-expanded* macro, and the delimiter may
+        // be the argument's own: `M1( ( 1 + 2 ), ( 3 + 4 ) )` is compliant against the
+        // very definition `M1( 1 + 2, 3 + 4 )` is not. So this only READS the definition
+        // -- which parameters it uses as an expression with no delimiter on a side
+        // (DelimiterReading) -- and the finding is made at each expansion, from the
+        // argument passed (check_argument_delimiters). A macro never expanded, or never
+        // given an expression for such a parameter, yields nothing. It was judged here
+        // until 2026-12-05, which reported FreeRTOS's crQUEUE_SEND, a macro the build
+        // never expands, and every definition only some calls would have made unsafe.
         void PreprocessorRules::check_parameter_delimiters(const clang::Token& macro_name_token,
                                                            const clang::MacroInfo* info)
         {
@@ -4373,6 +4394,9 @@ namespace mind_the_ast
             const std::size_t                  count  = tokens.size();
             std::size_t                        index  = 0U;
             std::vector<PendingNeighbour>      pending;
+            DelimiterReading                   reading;
+
+            static_cast<void>(macro_name_token);
 
             // A replacement list that begins with '<' and ends with '>' makes a header
             // name -- `#define HEADER_OF( leaf) <leaf.h>` -- and no expression begins
@@ -4441,7 +4465,7 @@ namespace mind_the_ast
                 // (names_an_operator_macro). A name no macro holds yet may be defined as
                 // one before this macro is expanded -- `#define NEG( x) MINUS x` above
                 // `#define MINUS -` -- so it is asked again at each expansion
-                // (check_pending_delimiters).
+                // (check_argument_delimiters).
                 const bool declared_after_typedef =
                     (index > 0U) && tokens[index - 1U].is(clang::tok::identifier) &&
                     !names_an_operator_macro(tokens[index - 1U].getIdentifierInfo()) &&
@@ -4541,23 +4565,38 @@ namespace mind_the_ast
                     continue;
                 }
 
+                // A whole expression STATEMENT: `{ pre; grow(); pos; }`, Lua's
+                // luaD_checkstackaux. Between a '{', ';' or '}' -- or the start of the list
+                // -- and a ';', nothing is left on either side to bind into it.
+                if (((index == 0U) ||
+                     tokens[index - 1U].isOneOf(clang::tok::l_brace, clang::tok::semi,
+                                                clang::tok::r_brace)) &&
+                    ((index + 1U) < count) && tokens[index + 1U].is(clang::tok::semi))
+                {
+                    continue;
+                }
+
                 const bool left = (index > 0U) && is_left_delimiter(tokens[index - 1U]);
                 const bool right =
                     ((index + 1U) < count) && is_right_delimiter(tokens[index + 1U]);
 
                 if (!left || !right)
                 {
-                    reporter.report("R141", macro_name_token.getLocation(),
-                                    undelimited_parameter_message(
-                                        tokens[index].getIdentifierInfo()->getName()));
+                    const clang::IdentifierInfo* parameter = tokens[index].getIdentifierInfo();
 
-                    return; // one finding per definition; the whole list wants rewriting
+                    if (std::find(reading.undelimited.begin(), reading.undelimited.end(),
+                                  parameter) == reading.undelimited.end())
+                    {
+                        reading.undelimited.push_back(parameter);
+                    }
                 }
             }
 
-            if (!pending.empty())
+            reading.pending = std::move(pending);
+
+            if (!reading.undelimited.empty() || !reading.pending.empty())
             {
-                pending_neighbours[info] = std::move(pending);
+                delimiter_readings[info] = std::move(reading);
             }
         }
 
@@ -4580,35 +4619,138 @@ namespace mind_the_ast
             pending.push_back({ identifier, parameter.getIdentifierInfo() });
         }
 
-        // R141, the half of an identifier exception that waits for the expansion: a
-        // name beside a parameter that has become an operator macro since the
-        // definition makes the parameter the operand it looks like, and the definition
-        // is reported where it was written, as every R141 is.
-        void PreprocessorRules::check_pending_delimiters(const clang::MacroInfo* info)
+        // R141 at an expansion: the definition's undelimited parameters, and those a
+        // name beside them has made operands since (an operator macro defined after the
+        // macro), each asked of the argument this expansion passes for it. One finding
+        // per expansion, at the invocation -- where its text was written, so a macro
+        // whose own definition invokes another is reported once, in that definition --
+        // with the definition it expands beside it.
+        //
+        // A macro a system header or the implementation defines is not asked: its
+        // replacement list is the library's, and the argument this rule would judge is
+        // judged against text the project cannot change.
+        void PreprocessorRules::check_argument_delimiters(const clang::Token& macro_name_token,
+                                                          const clang::MacroInfo* info,
+                                                          const clang::MacroArgs* args)
         {
-            if (pending_neighbours.empty() || (info == nullptr))
+            if ((info == nullptr) || (args == nullptr) || delimiter_readings.empty())
             {
                 return;
             }
 
-            const auto entry = pending_neighbours.find(info);
-            if (entry == pending_neighbours.end())
+            const auto entry = delimiter_readings.find(info);
+            if (entry == delimiter_readings.end())
             {
                 return;
             }
 
-            for (const PendingNeighbour& candidate : entry->second)
+            const clang::SourceLocation defined = info->getDefinitionLoc();
+            if (defined.isInvalid() || source_manager.isInSystemHeader(defined) ||
+                !source_manager.getFileEntryRefForID(source_manager.getFileID(defined))
+                     .has_value())
             {
-                if (names_an_operator_macro(candidate.neighbour))
+                return;
+            }
+
+            std::vector<const clang::IdentifierInfo*> asked = entry->second.undelimited;
+
+            for (const PendingNeighbour& candidate : entry->second.pending)
+            {
+                if (names_an_operator_macro(candidate.neighbour) &&
+                    (std::find(asked.begin(), asked.end(), candidate.parameter) == asked.end()))
                 {
-                    reporter.report(
-                        "R141", info->getDefinitionLoc(),
-                        undelimited_parameter_message(candidate.parameter->getName()));
-                    pending_neighbours.erase(entry);
-
-                    return;
+                    asked.push_back(candidate.parameter);
                 }
             }
+
+            for (const clang::IdentifierInfo* parameter : asked)
+            {
+                const int number = info->getParameterNum(parameter);
+
+                if ((number < 0) ||
+                    (static_cast<unsigned>(number) >= args->getNumMacroArguments()))
+                {
+                    continue;
+                }
+
+                if (!argument_needs_delimiting(
+                        args->getUnexpArgument(static_cast<unsigned>(number))))
+                {
+                    continue;
+                }
+
+                const std::string macro =
+                    macro_name_token.getIdentifierInfo() != nullptr
+                        ? macro_name_token.getIdentifierInfo()->getName().str()
+                        : std::string();
+
+                reporter.report(
+                    "R141", macro_name_token.getLocation(),
+                    undelimited_argument_message(parameter->getName(), macro),
+                    RuleReporter::Placement::Written,
+                    { RuleReporter::Also{
+                        defined, "Macro '" + macro + "' is defined here, using '" +
+                                     parameter->getName().str() + "' undelimited." } });
+
+                return; // one finding per expansion; one parenthesis pair is the fix
+            }
+        }
+
+        // Whether an argument is an expression an operator beside it could bind into the
+        // middle of: one with a binary, conditional or assignment operator outside every
+        // bracket it holds. A name, a constant, a call, an index, a member or an argument
+        // the caller parenthesised has none -- `M1( ( 1 + 2 ), ( 3 + 4 ) )` is the
+        // standard's compliant call -- and neither has a unary operator, which binds
+        // tighter than any binary one beside it (`M1( -1, 3 )`).
+        bool PreprocessorRules::argument_needs_delimiting(const clang::Token* tokens)
+        {
+            int32_t     depth   = 0;
+            std::size_t index   = 0U;
+            bool        operand = false;
+            bool        found   = false;
+
+            if (tokens == nullptr)
+            {
+                return false;
+            }
+
+            for (index = 0U; !tokens[index].is(clang::tok::eof); ++index)
+            {
+                const clang::Token& token = tokens[index];
+
+                // A ';' or a brace outside every bracket makes the argument statements or
+                // declarations -- SQLite's MUTEX_LOGIC( sqlite3_mutex *mutex; ) -- and
+                // no expression at all: nothing in it is an operand to bind into.
+                if ((depth == 0) && token.isOneOf(clang::tok::semi, clang::tok::l_brace))
+                {
+                    return false;
+                }
+
+                if ((depth == 0) && operand && is_critical_operator(token.getKind()))
+                {
+                    found = true;
+                }
+
+                // Whether the NEXT operator would be binary: one that follows a value.
+                operand = token.isOneOf(clang::tok::identifier, clang::tok::numeric_constant,
+                                        clang::tok::string_literal, clang::tok::char_constant,
+                                        clang::tok::r_paren, clang::tok::r_square,
+                                        clang::tok::plusplus, clang::tok::minusminus) ||
+                          (token.getIdentifierInfo() != nullptr);
+
+                if (token.isOneOf(clang::tok::l_paren, clang::tok::l_square,
+                                  clang::tok::l_brace))
+                {
+                    ++depth;
+                }
+                else if (token.isOneOf(clang::tok::r_paren, clang::tok::r_square,
+                                       clang::tok::r_brace))
+                {
+                    --depth;
+                }
+            }
+
+            return found;
         }
 
         // Whether a parameter is followed by one or more '*' and then by ')' or ',' --
@@ -4946,13 +5088,15 @@ namespace mind_the_ast
                                  clang::tok::comma, clang::tok::l_square);
         }
 
-        std::string PreprocessorRules::undelimited_parameter_message(llvm::StringRef name)
+        std::string PreprocessorRules::undelimited_argument_message(llvm::StringRef parameter,
+                                                                    llvm::StringRef macro)
         {
-            return "The parameter '" + name.str() +
-                   "' is used undelimited in this replacement list. An argument arrives as "
-                   "tokens rather than a value, so an operator beside it binds into the "
-                   "middle of whatever was passed: wrap the use in parentheses, or place it "
-                   "where brackets or a comma already separate it.";
+            return "The argument passed for '" + parameter.str() + "' is an expression, and '" +
+                   macro.str() +
+                   "' uses that parameter undelimited. An argument arrives as tokens rather "
+                   "than a value, so an operator beside the parameter binds into the middle "
+                   "of this one: parenthesise the argument here, or the parameter where the "
+                   "macro is defined.";
         }
 
         // R200 · MISRA C:2025 Rule 23.7 — reports a macro whose generic

@@ -8,6 +8,7 @@
 */
 
 /* R059 R060 R062 R066 R080 R081 R135 R138 R139 R140 R141 R142 R143 R144 R145 R147 R149
+   (and R114, which SCOPE_AREA's expansion draws in SCOPE_PRODUCT's text)
    non-compliant -- and every finding is in the companion header, nc_pp_header_scope.h.
 
    Until 2026-10-16 the preprocessor layer judged the main file of a translation unit
@@ -23,5 +24,5 @@
 static scope_count_t scope_doubled(scope_count_t value);
 static scope_count_t scope_doubled(scope_count_t value)
 {
-    return value + value;
+    return value + SCOPE_AREA(value, value);
 }

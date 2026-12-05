@@ -34,7 +34,9 @@ typedef int32_t scope_count_t;
 #undef SCOPE_NEVER_DEFINED                              //@ R139
 #define SCOPE_JOIN(a, b) a ## b                         //@ R144
 #define SCOPE_TEXT(x) #x ## _text                       //@ R144 R145
-#define SCOPE_PRODUCT(a, b) ((a) * b)                   //@ R141
+#define SCOPE_PRODUCT(a, b) ((a) * b)                   //@ R114
+/* Rule 20.7 is judged at an expansion, and this one is written here, in the header. */
+#define SCOPE_AREA(w, h) SCOPE_PRODUCT(w, h + 1)        //@ R141
 
 #define SCOPE_TWO_MACRO_NAMES_THAT_AGREE_FOR_THE_FIRST_SIXTY_THREE_CHAR_A 1
 #define SCOPE_TWO_MACRO_NAMES_THAT_AGREE_FOR_THE_FIRST_SIXTY_THREE_CHAR_B 2   //@ R066
