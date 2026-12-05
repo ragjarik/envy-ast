@@ -334,6 +334,12 @@ namespace mind_the_ast
         uint32_t     detected   = 0U;
         uint32_t     units      = 0U; // translation units read in this language
 
+        // What the standard publishes, and the guidelines it publishes that the catalog
+        // does not hold (published_scope): a document that gave `catalogued` as the
+        // standard's size would claim coverage of guidelines nothing here reads.
+        uint32_t                 published = 0U;
+        std::vector<std::string> uncatalogued;
+
         FindingsStatement statement;
         StatusMatrix      matrix;
         uint32_t          illegal_counts = 0U; // guidelines at a level their category forbids

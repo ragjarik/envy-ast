@@ -362,6 +362,23 @@ namespace mind_the_ast
         return std::size(undetected_reasons);
     }
 
+    const PublishedScope& published_scope(RuleLanguage standard)
+    {
+        // Counted from the standards' own guideline listings. Stated here once, so
+        // that the help, the evidence and the README cannot each count differently.
+        static const PublishedScope c_scope = {
+            223U,
+            { "Dir 1.1", "Dir 3.1", "Dir 4.1", "Dir 4.2", "Dir 4.7", "Dir 4.11", "Dir 4.13",
+              "Dir 4.14", "Dir 4.15", "Dir 5.1", "Dir 5.2" },
+            "process or documentation directives, which no source file can answer, and "
+            "directives that ask for whole-program value, taint or concurrency analysis, "
+            "which the analyser does not perform"
+        };
+        static const PublishedScope cpp_scope = { 179U, {}, std::string() };
+
+        return (standard == RuleLanguage::CPlusPlus) ? cpp_scope : c_scope;
+    }
+
     bool chapter_of(const RuleInfo& rule, GuidelineChapter& chapter)
     {
         // "Rule 8.4" / "Dir 4.6" / "Rule 8.2.5": the kind, a space, then the

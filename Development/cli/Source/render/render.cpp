@@ -119,6 +119,36 @@ namespace mind_the_ast
         const std::string ellipsis  = "\xE2\x80\xA6";
         const std::string middle    = "\xC2\xB7";
 
+        // The guidelines a standard publishes that its catalog does not hold, said in a
+        // sentence, or nothing when it holds them all (published_scope). Wherever the
+        // document counts a standard's guidelines it counts the catalog's, and a reader
+        // who took that count for the standard's would take 11 MISRA C:2025 directives
+        // for checked, or for compliant.
+        std::string uncatalogued_note(const StandardEvidence& standard)
+        {
+            if (standard.uncatalogued.empty())
+            {
+                return std::string();
+            }
+
+            std::string listed;
+
+            for (const std::string& reference : standard.uncatalogued)
+            {
+                listed += (listed.empty() ? "" : ", ") + reference;
+            }
+
+            return " " + standard.name + " publishes " + layout::figure(standard.published) +
+                   "; the other " +
+                   layout::figure(static_cast<int64_t>(standard.uncatalogued.size())) + ", " +
+                   listed + ", are not catalogued " + em_dash +
+                   " process or documentation directives, or ones that need whole-program "
+                   "value, taint or concurrency analysis " +
+                   em_dash +
+                   " and nothing here answers them: the project does, by its own "
+                   "process.";
+        }
+
         // The last baseline content may use. 58 stays blank; on page 1, 59 carries
         // the substitution note and 60-61 the disclaimer; on every other page 59-60
         // carry a legend where the page draws marks that need one, and 61 the note.
@@ -2363,8 +2393,8 @@ namespace mind_the_ast
             }
 
             std::string note = standard.name + ", " + layout::figure(standard.catalogued) +
-                               " guidelines, counted by the category each holds under the "
-                               "plan. ";
+                               " catalogued guidelines, counted by the category each holds "
+                               "under the plan. ";
 
             if (standard.claimed)
             {
@@ -2381,6 +2411,8 @@ namespace mind_the_ast
                 note += "The table reads observed, not claimed: a claim needs no dark cell and "
                         "a level for every guideline.";
             }
+
+            note += uncatalogued_note(standard);
 
             if (!paragraph({ own(section_note, note) }, field + ": note", Layout::text_left(),
                            Layout::text_right(), line + 1U, lines))
@@ -4799,13 +4831,20 @@ namespace mind_the_ast
             for (const StandardEvidence& standard : evidence.standards)
             {
                 if (!row("CATALOG",
-                         { own(value_style,
-                               standard.name + ", " + layout::figure(standard.catalogued)) },
+                         { own(value_style, standard.name + ", " +
+                                                layout::figure(standard.catalogued) + " of " +
+                                                layout::figure(standard.published)) },
                          { own(cell_muted,
                                layout::figure(standard.detected) + " checked by " +
                                    version::product() + ", " +
                                    layout::figure(standard.catalogued - standard.detected) +
-                                   " not checked") }))
+                                   " not checked" +
+                                   (standard.uncatalogued.empty()
+                                        ? std::string()
+                                        : ", " +
+                                              layout::figure(static_cast<int64_t>(
+                                                  standard.uncatalogued.size())) +
+                                              " not catalogued")) }))
                 {
                     return false;
                 }
@@ -5746,13 +5785,14 @@ namespace mind_the_ast
 
             new_page(name, Legend::Appendix);
 
-            if (!heading(name + separator + "Every guideline of " + standard.name, destination,
-                         name + separator + standard.name, 8U) ||
+            if (!heading(name + separator + "Every catalogued guideline of " + standard.name,
+                         destination, name + separator + standard.name, 8U) ||
                 !paragraph({ own(section_note,
                                  layout::figure(standard.catalogued) +
                                      " guidelines, directives first, then chapters in order. "
                                      "Compliant rows are set quietly; every other row is in "
-                                     "full ink. No guideline wording is reproduced.") },
+                                     "full ink. No guideline wording is reproduced." +
+                                     uncatalogued_note(standard)) },
                            name + ": note", Layout::text_left(), Layout::text_right(),
                            line + 1U, lines))
             {

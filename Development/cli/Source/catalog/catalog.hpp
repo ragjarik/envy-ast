@@ -161,6 +161,35 @@ namespace mind_the_ast
     size_t not_checked_count();
 
     /*
+     *   How much of a standard the catalog holds. The catalog is not the standard: a
+     *   guideline it holds without a detector is DECLINED, with a reason in
+     *   undetected_reasons.inc, and is still counted among the catalogued; a guideline
+     *   the standard publishes and the catalog does not hold at all is UNCATALOGUED,
+     *   and is counted nowhere but here.
+     *
+     *   MISRA C:2025 publishes 223 guidelines, 22 directives and 201 rules. The
+     *   catalog holds every rule and 11 of the directives; the other 11 are process or
+     *   documentation directives no source file can answer, or ask for whole-program
+     *   value, taint or concurrency analysis the analyser does not perform. So "202 of
+     *   212" is a share of the catalog, and a report that gives the catalogued figure
+     *   as the standard's overstates its coverage by 11. MISRA C++:2023 publishes 179,
+     *   all of them catalogued.
+     */
+    struct PublishedScope
+    {
+        uint32_t                 published = 0U; // guidelines the standard publishes
+        std::vector<std::string> uncatalogued;   // those not catalogued, as "Dir 1.1"
+        std::string              why;            // why not, in mind-the-ast's words
+    };
+
+    /**
+     * @brief  What a standard publishes, against what the catalog holds of it.
+     * @param  standard The standard, by its language.
+     * @return Its scope; `published` is the catalogued count plus `uncatalogued`.
+     */
+    const PublishedScope& published_scope(RuleLanguage standard);
+
+    /*
      *   A chapter of a standard, as its guideline listing groups it. A C directive
      *   is numbered in a series of its own, so "Dir 4.6" is in directive group 4
      *   and has nothing to do with chapter 4; a C++ directive is numbered within

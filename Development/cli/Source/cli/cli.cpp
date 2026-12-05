@@ -1115,6 +1115,17 @@ namespace mind_the_ast
                    "  it by "
                 << not_checked
                 << ".\n\n"
+                   "  Nor is the catalog the whole of the standards. MISRA C:2025\n"
+                   "  publishes "
+                << published_scope(RuleLanguage::C).published << " guidelines, and "
+                << published_scope(RuleLanguage::C).uncatalogued.size()
+                << " of its directives are not\n"
+                   "  catalogued at all: process or documentation directives no source\n"
+                   "  file can answer, and directives that ask for whole-program value,\n"
+                   "  taint or concurrency analysis. MISRA C++:2023 publishes "
+                << published_scope(RuleLanguage::CPlusPlus).published
+                << ",\n"
+                   "  all catalogued.\n\n"
                    "Flags:\n"
                    "  --format=json    Machine-readable, on stdout. Without it, a table\n"
                    "                   for a person.\n"

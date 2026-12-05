@@ -11,8 +11,8 @@
 [![Platform: Windows x64](https://img.shields.io/badge/platform-Windows%20x64-3e434e?style=flat-square)](#building-from-source)
 [![C++23](https://img.shields.io/badge/C%2B%2B-23-3e434e?style=flat-square)](#building-from-source)
 [![Clang 22.1.8](https://img.shields.io/badge/Clang%2FLLVM-22.1.8-3e434e?style=flat-square)](#what-it-checks)
-[![MISRA C:2025 202/212](https://img.shields.io/badge/MISRA%20C%3A2025-202%20%2F%20212-caa864?style=flat-square)](#what-it-checks)
-[![MISRA C++:2023 173/179](https://img.shields.io/badge/MISRA%20C%2B%2B%3A2023-173%20%2F%20179-8fb6da?style=flat-square)](#what-it-checks)
+[![MISRA C:2025: 202 of 223 guidelines detected](https://img.shields.io/badge/MISRA%20C%3A2025-202%20of%20223-caa864?style=flat-square)](#what-it-checks)
+[![MISRA C++:2023: 173 of 179 guidelines detected](https://img.shields.io/badge/MISRA%20C%2B%2B%3A2023-173%20of%20179-8fb6da?style=flat-square)](#what-it-checks)
 
 [Quick start](#quick-start) ·
 [What it checks](#what-it-checks) ·
@@ -83,8 +83,10 @@ A translation unit's language is decided the way the build decides it — a `-x`
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/media/standards-dark.png">
-  <img alt="MISRA C:2025, R001 to R212: 202 of 212 guidelines detected; of the ten without a detector, eight are declined on purpose and two are unreachable on this toolchain. MISRA C++:2023, R300 to R478: 173 of 179 detected, all five Mandatory guidelines among them; the six without a detector are declined on purpose." src=".github/media/standards-light.png" width="100%">
+  <img alt="MISRA C:2025, R001 to R212: 202 of the 212 catalogued guidelines detected; of the ten without a detector, eight are declined on purpose and two are unreachable on this toolchain. MISRA C++:2023, R300 to R478: 173 of 179 detected, all five Mandatory guidelines among them; the six without a detector are declined on purpose." src=".github/media/standards-light.png" width="100%">
 </picture>
+
+**The catalog is not the whole of MISRA C:2025.** The standard publishes 223 guidelines, 22 directives and 201 rules. The catalog holds every rule and 11 of the directives, so 202 of 212 is a share of the catalog; of the whole standard, 202 of 223 have a detector. The other 11 are directives the catalog does not hold at all, Dir 1.1, 3.1, 4.1, 4.2, 4.7, 4.11, 4.13, 4.14, 4.15, 5.1 and 5.2: process or documentation directives that no source file can answer, or ones that need whole-program value, taint or concurrency analysis, which mind-the-ast does not perform. A project answers those by its own process, and `mind-the-ast rules --help` and the evidence report both say so. MISRA C++:2023 publishes 179 guidelines, all of them catalogued.
 
 **26 of the 27 Mandatory guidelines are detected** — the category a project may never deviate from. The 27th, MISRA C:2025 Rule 21.22, is about `<tgmath.h>`, which does not compile against the MSVC runtime; Rule 21.11 bans that header outright, so a conforming project never reaches it.
 
@@ -278,7 +280,7 @@ A finding opens in full — the guideline's requirement in mind-the-ast's own wo
 `mind-the-ast analyse --format=sarif,evidence,pdf` writes `mind-the-ast-evidence.json` and `mind-the-ast-evidence.pdf`: what was analysed and by what, the verdict, every guideline's status, the plan and its records, and a sign-off page. The PDF is PDF/A-2b, written by mind-the-ast's own writer with embedded fonts. Every figure in it is checked against one computed another way, and a run where they disagree writes no document at all.
 
 <p align="center">
-  <img alt="The first two pages of the evidence report for Lua 5.4.8: identification, the verdict — does not satisfy the published categories, 4 306 findings to fix or cover — Statement 1 with the findings by category, Statement 2 on deviation records, Statement 3 with the status of all 212 guidelines, and the sign-off." src=".github/media/evidence.png" width="100%">
+  <img alt="The first two pages of the evidence report for Lua 5.4.8: identification, the verdict — does not satisfy the published categories, 4 306 findings to fix or cover — Statement 1 with the findings by category, Statement 2 on deviation records, Statement 3 with the status of all 212 catalogued guidelines, and the sign-off." src=".github/media/evidence.png" width="100%">
 </p>
 
 The document records the evidence; a compliance claim is still made by the project, for the project, on its own process. mind-the-ast certifies nothing.

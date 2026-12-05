@@ -165,6 +165,8 @@ namespace mind_the_ast
         {
             std::string               standard;
             uint32_t                  catalogued = 0U;
+            uint32_t                  published  = 0U; // what the standard publishes
+            std::vector<std::string>  uncatalogued;    // published, not catalogued
             uint32_t                  detected   = 0U;
             uint32_t                  units      = 0U;
             std::string               status;    // "Observed" | "Claimed"
@@ -1675,6 +1677,8 @@ namespace mind_the_ast
             standard.language = language;
             standard.units =
                 (language == RuleLanguage::C) ? inputs.scope.c_units : inputs.scope.cpp_units;
+            standard.published    = published_scope(language).published;
+            standard.uncatalogued = published_scope(language).uncatalogued;
 
             GuidelineStatus status;
 
@@ -2976,7 +2980,9 @@ namespace mind_the_ast
         {
             StandardOut out;
             out.standard   = standard.name;
-            out.catalogued = standard.catalogued;
+            out.catalogued   = standard.catalogued;
+            out.published    = standard.published;
+            out.uncatalogued = standard.uncatalogued;
             out.detected   = standard.detected;
             out.units      = standard.units;
             out.status     = standard.claimed ? "Claimed" : "Observed";
