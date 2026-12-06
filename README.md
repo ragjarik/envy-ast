@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/media/hero-dark.png">
-  <img alt="envy-ast — 375 guidelines. One exit code. No network. A static analyser for MISRA C:2025 and MISRA C++:2023; beside it, its viewer on Lua 5.4.8: 33 translation units, 8 238 findings, 0 parse failures." src=".github/media/hero-light.png" width="100%">
+  <img alt="envy-ast — 375 guidelines. One exit code. No network. A static analyser for MISRA C:2025 and MISRA C++:2023; beside it, its viewer on Lua 5.4.8: 33 translation units, 11 168 findings, 0 parse failures." src=".github/media/hero-light.png" width="100%">
 </picture>
 
 <br>
@@ -29,7 +29,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/media/stats-dark.png">
-  <img alt="375 of 391 catalogued guidelines have a detector. 26 of 27 Mandatory guidelines are detected. 1 315 translation units of musl libc in 5.7 seconds on twelve threads. 1 336 rule-corpus cases in the suite, all green." src=".github/media/stats-light.png" width="100%">
+  <img alt="375 of the 402 guidelines in the two standards have a detector. 26 of 27 Mandatory guidelines are detected. 1 315 translation units of musl libc in 5.2 seconds on twelve threads. 1 340 rule-corpus cases in the suite, all green." src=".github/media/stats-light.png" width="100%">
 </picture>
 
 <br><br>
@@ -57,15 +57,15 @@ envy-ast analyse --compile-db=build/compile_commands.json --format=sarif,html --
 **03 · Read the SARIF, or just the exit code** — every finding has a rule, the level its category maps to, a message in envy-ast's own words, and a file, line and column.
 
 ```powershell
-jq '.runs[0].results | length' reports/envy-ast.sarif     # 8238 on Lua 5.4.8
+jq '.runs[0].results | length' reports/envy-ast.sarif     # 11168 on Lua 5.4.8
 ```
 
 What a run says at the end — here on Lua 5.4.8, 33 translation units:
 
 ```text
-Analysed 33 translation unit(s); 8238 violation(s); 0 parse failure(s).
-Compliance: 0 Mandatory, 4306 Required, 3932 Advisory.
-This run does not satisfy the plan: 4306 finding(s) must be fixed or covered by an approved deviation.
+Analysed 33 translation unit(s); 11168 violation(s); 0 parse failure(s).
+Compliance: 0 Mandatory, 6902 Required, 4266 Advisory.
+This run does not satisfy the plan: 6902 finding(s) must be fixed or covered by an approved deviation.
 Wrote sarif report to reports\envy-ast.sarif
 Wrote html report to reports\envy-ast.html
 ```
@@ -133,10 +133,10 @@ The guideline, everywhere, written into the project's plan. The standard permits
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/media/plan-dark.png">
-  <img alt="The plan editor on Lua 5.4.8: MISRA C:2025 Dir 4.6, Advisory, previewed as Disapplied. The run on screen would go from 3 932 Advisory findings to 1 922; Required stays at 4 306 and the exit code at 1." src=".github/media/plan-light.png" width="100%">
+  <img alt="The plan editor on Lua 5.4.8: MISRA C:2025 Dir 4.6, Advisory, previewed as Disapplied. The run on screen would go from 4 266 Advisory findings to 2 256; Required stays at 6 902 and the exit code at 1." src=".github/media/plan-light.png" width="100%">
 </picture>
 
-<sub>The plan editor offers only the moves the standard permits, and shows what each would do to the run on screen before anything is written. Here Dir 4.6 is previewed as Disapplied: 3 932 Advisory findings become 1 922, and the exit code stays 1 because Required still dominates.</sub>
+<sub>The plan editor offers only the moves the standard permits, and shows what each would do to the run on screen before anything is written. Here Dir 4.6 is previewed as Disapplied: 4 266 Advisory findings become 2 256, and the exit code stays 1 because Required still dominates.</sub>
 
 A plan lives in the project as `envy-ast-profile.json` and is committed with it. Raising a guideline is always allowed; any move the standard does not permit is refused **before a single source file is read**, with exit code 2. Three plans ship — `strict`, `embedded` and `desktop` — and a project's own can extend one:
 
@@ -237,15 +237,15 @@ Each project on its own compilation database, the public build, one machine with
 
 | Project | Units | Files | Lines | Findings | Time |
 |---|--:|--:|--:|--:|--:|
-| Lua 5.4.8 | 33 | 55 | 28 283 | 8 238 | 1.11 s |
-| SQLite 3.53.3 | 2 | 3 | 321 335 | 62 715 | 3.65 s |
-| musl libc 1.2.5 | 1 315 | 1 512 | 74 529 | 53 403 | 5.70 s |
-| Dear ImGui 1.92.8 | 5 | 10 | 67 517 | 33 674 | 2.07 s |
-| spdlog 1.15.1 | 7 | 59 | 16 281 | 2 719 | 2.76 s |
+| Lua 5.4.8 | 33 | 55 | 28 283 | 11 168 | 0.98 s |
+| SQLite 3.53.3 | 2 | 3 | 321 335 | 67 778 | 2.97 s |
+| musl libc 1.2.5 | 1 315 | 1 512 | 74 529 | 56 182 | 5.23 s |
+| Dear ImGui 1.92.8 | 5 | 10 | 67 517 | 33 674 | 1.74 s |
+| spdlog 1.15.1 | 7 | 59 | 16 281 | 2 719 | 2.31 s |
 
 Every unit of all five parsed. Cost tracks translation units and header re-parsing, not line count: SQLite's 321 335 lines in two units take less time than musl's 74 529 in 1 315.
 
-A second run with `--incremental` caches the whole-program facts as well as the findings, so the result is identical to a fresh run: **3.6× faster on Lua, 12.5× on spdlog**, and 1.3× on musl, where the whole-program phase over 1 315 units dominates.
+A second run with `--incremental` caches the whole-program facts as well as the findings, so the result is identical to a fresh run: **3.2× faster on Lua, 10.1× on spdlog**, and 1.4× on musl, where the whole-program phase over 1 315 units dominates.
 
 <br>
 
@@ -258,7 +258,7 @@ A second run with `--incremental` caches the whole-program facts as well as the 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/media/project-dark.png">
-  <img alt="The project page on Lua 5.4.8: the project tree with findings per file, the metrics of the whole project, the counts by category — 0 Mandatory, 4 306 Required, 3 932 Advisory — and the findings with their guideline, message and location." src=".github/media/project-light.png" width="100%">
+  <img alt="The project page on Lua 5.4.8: the project tree with findings per file, the metrics of the whole project, the counts by category — 0 Mandatory, 6 902 Required, 4 266 Advisory — and the findings with their guideline, message and location." src=".github/media/project-light.png" width="100%">
 </picture>
 
 A finding opens in full — the guideline's requirement in envy-ast's own words, the analyser's message, the source around it — with the one instrument its category admits: **Deviate** for a Required guideline, **Disapply** for an Advisory one, nothing at all for a Mandatory one.
@@ -280,7 +280,7 @@ A finding opens in full — the guideline's requirement in envy-ast's own words,
 `envy-ast analyse --format=sarif,evidence,pdf` writes `envy-ast-evidence.json` and `envy-ast-evidence.pdf`: what was analysed and by what, the verdict, every guideline's status, the plan and its records, and a sign-off page. The PDF is PDF/A-2b, written by envy-ast's own writer with embedded fonts. Every figure in it is checked against one computed another way, and a run where they disagree writes no document at all.
 
 <p align="center">
-  <img alt="The first two pages of the evidence report for Lua 5.4.8: identification, the verdict — does not satisfy the published categories, 4 306 findings to fix or cover — Statement 1 with the findings by category, Statement 2 on deviation records, Statement 3 with the status of all 212 catalogued guidelines, and the sign-off." src=".github/media/evidence.png" width="100%">
+  <img alt="The first two pages of the evidence report for Lua 5.4.8: identification, the verdict — does not satisfy the published categories, 6 902 findings to fix or cover — Statement 1 with the findings by category, Statement 2 on deviation records, Statement 3 with the status of all 212 catalogued guidelines, and the sign-off." src=".github/media/evidence.png" width="100%">
 </p>
 
 The document records the evidence; a compliance claim is still made by the project, for the project, on its own process. envy-ast certifies nothing.
@@ -321,7 +321,7 @@ cmake -S Development/gui -B Development/gui/out
 cmake --build Development/gui/out --config RelWithDebInfo
 ```
 
-Build `RelWithDebInfo` or `Release`, never `Debug`: the prebuilt Clang libraries use the release static C runtime (`/MT`), and a Debug build cannot link against them. The test suite is the rule corpus — 1 336 cases, each a C or C++ file marking the findings it expects on the lines they belong to. [`CLAUDE.md`](CLAUDE.md) describes the layout and how a rule is added.
+Build `RelWithDebInfo` or `Release`, never `Debug`: the prebuilt Clang libraries use the release static C runtime (`/MT`), and a Debug build cannot link against them. The test suite is the rule corpus — 1 340 cases, each a C or C++ file marking the findings it expects on the lines they belong to. [`CLAUDE.md`](CLAUDE.md) describes the layout and how a rule is added.
 
 ### Packaging a Windows release
 
