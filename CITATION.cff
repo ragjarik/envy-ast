@@ -1,0 +1,35 @@
+# Read by GitHub ("Cite this repository") and by Zenodo, which archives each
+# GitHub Release with this metadata. Bump version and date-released with the
+# VERSION in Development/cli/CMakeLists.txt before publishing a release.
+cff-version: 1.2.0
+message: "If you use envy-ast in your work, please cite it using the metadata from this file."
+type: software
+title: envy-ast
+abstract: >-
+  envy-ast is an offline static analyser that checks C and C++ code against
+  MISRA C:2025 and MISRA C++:2023. It reads a compilation database, so each
+  translation unit is analysed with the flags its build uses, and reports
+  findings as SARIF, HTML and metrics, judged against a compliance plan with
+  approved deviations. A viewer presents the results and the evidence for a
+  compliance argument. envy-ast is not affiliated with, endorsed by or
+  certified by The MISRA Consortium.
+authors:
+  - given-names: Iaroslav
+    family-names: Zaikin
+    orcid: "https://orcid.org/0009-0007-4106-4982"
+repository-code: "https://github.com/ragjarik/envy-ast"
+url: "https://github.com/ragjarik/envy-ast"
+license: Apache-2.0
+version: 1.1.0
+date-released: "2026-12-10"
+keywords:
+  - static analysis
+  - MISRA C
+  - MISRA C++
+  - coding standards
+  - C
+  - C++
+  - Clang
+  - SARIF
+  - functional safety
+  - embedded software
