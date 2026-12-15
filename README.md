@@ -445,7 +445,7 @@ envy-ast-1.1.0-linux-x64.tar.gz
 envy-ast-1.1.0-linux-x64.tar.gz.sha256
 ```
 
-Publish all four as assets of the GitHub Release tagged `v1.1.0`. The consumer Action in the root `action.yml` downloads the Windows archive and its checksum; no release workflow is required. `-SkipTests` on Windows and `notest` on Linux are available for local packaging iterations, not for a release candidate.
+Before tagging, set `version` and `date-released` in [CITATION.cff](CITATION.cff) to match: Zenodo archives each published GitHub Release with that metadata. Publish all four as assets of the GitHub Release tagged `v1.1.0`. The consumer Action in the root `action.yml` downloads the Windows archive and its checksum; no release workflow is required. `-SkipTests` on Windows and `notest` on Linux are available for local packaging iterations, not for a release candidate.
 
 <br>
 
@@ -461,6 +461,10 @@ envy-ast contains no part of the MISRA guidelines. Guideline numbers, categories
 envy-ast is **not a qualified tool yet**: no qualification evidence is supplied for any safety standard today, and nothing here is a certificate of compliance. Its findings are evidence for the people who answer for the code.
 
 **A qualification package is proposed.** It would be the evidence a safety process asks of a tool before relying on its output — the tool qualification DO-178C asks for through DO-330, the confidence in a software tool of ISO 26262-8 or IEC 61508-3. It is planned, and not available yet.
+
+## Citing
+
+To cite envy-ast in a paper, a thesis or a safety case, use the metadata in [CITATION.cff](CITATION.cff): GitHub's **Cite this repository** button, on the right of the repository page, gives it as APA or BibTeX. Author: Iaroslav Zaikin, ORCID [0009-0007-4106-4982](https://orcid.org/0009-0007-4106-4982).
 
 ## Licence
 
