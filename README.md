@@ -8,7 +8,8 @@
 <br>
 
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3e434e?style=flat-square)](LICENSE)
-[![Platform: Windows x64](https://img.shields.io/badge/platform-Windows%20x64-3e434e?style=flat-square)](#building-from-source)
+[![Platform: Windows x64 and Linux x86-64](https://img.shields.io/badge/platform-Windows%20x64%20%C2%B7%20Linux%20x86--64-3e434e?style=flat-square)](#which-code-it-reads)
+[![Release 1.1.0](https://img.shields.io/github/v/release/ragjarik/envy-ast?style=flat-square&color=3e434e&label=release)](https://github.com/ragjarik/envy-ast/releases/latest)
 [![C++23](https://img.shields.io/badge/C%2B%2B-23-3e434e?style=flat-square)](#building-from-source)
 [![Clang 22.1.8](https://img.shields.io/badge/Clang%2FLLVM-22.1.8-3e434e?style=flat-square)](#what-it-checks)
 [![MISRA C:2025: 202 of 223 guidelines detected](https://img.shields.io/badge/MISRA%20C%3A2025-202%20of%20223-caa864?style=flat-square)](#what-it-checks)
@@ -19,6 +20,7 @@
 [Plans and deviations](#plans) ·
 [In a pipeline](#in-a-pipeline) ·
 [Speed](#speed) ·
+[Benchmarks](#benchmarks) ·
 [The viewer](#the-viewer) ·
 [Evidence](#evidence) ·
 [Build](#building-from-source)
@@ -41,22 +43,57 @@
 
 envy-ast reads a **compilation database**, because C and C++ mean what their flags say they mean. Scanning a folder for `.c` files is not analysing a program.
 
-**01 · Get the compile commands** — from CMake with a Ninja or Makefile generator, or from an MSBuild project or solution, property sheets included.
+**00 · Unpack a release** — one archive per system on the [Releases](https://github.com/ragjarik/envy-ast/releases/latest) page, each with its SHA-256. Nothing is installed or registered, and nothing is downloaded at run time: the analyser, the viewer, the catalogs, the plans and Clang's resource headers all sit in the one folder.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+**Linux x86-64** — glibc 2.38+ for the analyser (Ubuntu 24.04, Debian 13), 2.43+ for the viewer
+
+```bash
+V=1.1.0; P=envy-ast-$V-linux-x64
+curl -fsSLO https://github.com/ragjarik/envy-ast/releases/download/v$V/$P.tar.gz
+curl -fsSLO https://github.com/ragjarik/envy-ast/releases/download/v$V/$P.tar.gz.sha256
+sha256sum -c $P.tar.gz.sha256 && tar -xzf $P.tar.gz
+export PATH="$PWD/$P:$PATH"
+```
+
+</td>
+<td width="50%" valign="top">
+
+**Windows x64**
 
 ```powershell
+$V = '1.1.0'; $P = "envy-ast-$V-windows-x64"
+$U = "https://github.com/ragjarik/envy-ast/releases/download/v$V/$P.zip"
+Invoke-WebRequest $U -OutFile "$P.zip"
+$sum = (Invoke-RestMethod "$U.sha256").Split(' ')[0]
+if ((Get-FileHash "$P.zip").Hash -ne $sum) { throw 'checksum' }
+Expand-Archive "$P.zip" -DestinationPath $P
+$env:PATH = "$PWD\$P;$env:PATH"
+```
+
+</td>
+</tr>
+</table>
+
+**01 · Get the compile commands** — from CMake with a Ninja or Makefile generator, from Bear or any other tool that writes `compile_commands.json`, or from an MSBuild project or solution, property sheets included.
+
+```shell
 cmake -S . -B build -G Ninja -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
 envy-ast import app.sln --out=build/compile_commands.json
 ```
 
 **02 · Analyse, and write the reports** — one command, because a tool whose exit code is a verdict cannot gate its output on that verdict. The reports are on disk before the build is failed.
 
-```powershell
+```shell
 envy-ast analyse --compile-db=build/compile_commands.json --format=sarif,html --out=reports
 ```
 
 **03 · Read the SARIF, or just the exit code** — every finding has a rule, the level its category maps to, a message in envy-ast's own words, and a file, line and column.
 
-```powershell
+```shell
 jq '.runs[0].results | length' reports/envy-ast.sarif     # 11168 on Lua 5.4.8
 ```
 
@@ -88,7 +125,7 @@ A translation unit's language is decided the way the build decides it — a `-x`
 
 **The catalog is not the whole of MISRA C:2025.** The standard publishes 223 guidelines, 22 directives and 201 rules. The catalog holds every rule and 11 of the directives, so 202 of 212 is a share of the catalog; of the whole standard, 202 of 223 have a detector. The other 11 are directives the catalog does not hold at all, Dir 1.1, 3.1, 4.1, 4.2, 4.7, 4.11, 4.13, 4.14, 4.15, 5.1 and 5.2: process or documentation directives that no source file can answer, or ones that need whole-program value, taint or concurrency analysis, which envy-ast does not perform. A project answers those by its own process, and `envy-ast rules --help` and the evidence report both say so. MISRA C++:2023 publishes 179 guidelines, all of them catalogued.
 
-**26 of the 27 Mandatory guidelines are detected** — the category a project may never deviate from. The 27th, MISRA C:2025 Rule 21.22, is about `<tgmath.h>`, which does not compile against the MSVC runtime; Rule 21.11 bans that header outright, so a conforming project never reaches it.
+**26 of the 27 Mandatory guidelines are detected** — the category a project may never deviate from. The 27th, MISRA C:2025 Rule 21.22, is about `<tgmath.h>`. That header does not compile against the MSVC runtime, and where it does, as with glibc on Linux, the rule has no detector yet; Rule 21.11 bans the header outright and is reported on both systems, so a conforming project never reaches it.
 
 The declined guidelines ask for a judgement the source does not record — telling commented-out code from prose, or where start-up ends — or would only repeat what other guidelines already report. Each has its reason in [`undetected_reasons.inc`](Development/cli/Source/catalog/undetected_reasons.inc), and `envy-ast rules` lists exactly what an installation detects.
 
@@ -183,7 +220,7 @@ Every capability is reachable from the command line, because the command line is
 <tr>
 <td width="50%" valign="top">
 
-**GitHub Actions**
+**GitHub Actions, Windows runner**
 
 ```yaml
 - uses: ragjarik/envy-ast@v1
@@ -201,18 +238,25 @@ Every capability is reachable from the command line, because the command line is
     path: reports/envy-ast.sarif
 ```
 
-Use a Windows runner such as `windows-latest`. The Action downloads the selected release, verifies its SHA-256, and returns the analyser's own exit code. `version` selects the `v<version>` release; `args` accepts any additional `analyse` flags. The `report-dir` and `exit-code` outputs are available to later steps.
+The Action runs on a Windows runner such as `windows-latest`. It downloads the selected release, verifies its SHA-256, and returns the analyser's own exit code. `version` selects the `v<version>` release; `args` accepts any additional `analyse` flags. The `report-dir` and `exit-code` outputs are available to later steps.
 
 </td>
 <td width="50%" valign="top">
 
-**GitLab CI**
+**GitLab CI, or any Linux container**
 
 ```yaml
 compliance:
+  image: ubuntu:24.04   # or your build image: glibc 2.38+
+  variables:
+    P: envy-ast-1.1.0-linux-x64
+    U: https://github.com/ragjarik/envy-ast/releases/download/v1.1.0
   script:
+    - apt-get update -qq && apt-get install -y -qq curl ca-certificates
+    - curl -fsSL -O $U/$P.tar.gz -O $U/$P.tar.gz.sha256
+    - sha256sum -c $P.tar.gz.sha256 && tar -xzf $P.tar.gz
     - >
-      envy-ast analyse
+      $P/envy-ast analyse
       --compile-db=compile_commands.json
       --format=sarif --out=reports
   artifacts:
@@ -220,11 +264,13 @@ compliance:
     paths: [ reports/envy-ast.sarif ]
 ```
 
+The same `curl`, `sha256sum` and `analyse` lines work as a `run:` step on a GitHub `ubuntu-latest` runner, in Jenkins, or in a dev container.
+
 </td>
 </tr>
 </table>
 
-The analyser needs no service, daemon, licence server or network call; the GitHub Action's only download is the selected release archive. Add `--incremental` on a branch build to reuse every unit whose source, headers, command, catalog and plan are unchanged, and `--jobs=<n>` to take less of a shared runner.
+The analyser needs no service, daemon, licence server or network call; the only download is the release archive itself, and a job that caches the unpacked folder or bakes it into its image needs none at all. Add `--incremental` on a branch build to reuse every unit whose source, headers, command, catalog and plan are unchanged, and `--jobs=<n>` to take less of a shared runner.
 
 <br>
 
@@ -233,7 +279,7 @@ The analyser needs no service, daemon, licence server or network call; the GitHu
 
 ## Speed, measured rather than claimed.
 
-Each project on its own compilation database, the public build, one machine with six cores and twelve threads, the median of three runs. Lines are counted by envy-ast's own metrics, headers included.
+Each project on its own compilation database, the public Windows build, one machine with six cores and twelve threads, the median of three runs. Lines are counted by envy-ast's own metrics, headers included.
 
 | Project | Units | Files | Lines | Findings | Time |
 |---|--:|--:|--:|--:|--:|
@@ -247,6 +293,35 @@ Every unit of all five parsed. Cost tracks translation units and header re-parsi
 
 A second run with `--incremental` caches the whole-program facts as well as the findings, so the result is identical to a fresh run: **3.2× faster on Lua, 10.1× on spdlog**, and 1.4× on musl, where the whole-program phase over 1 315 units dominates.
 
+The Linux package keeps the same pace on a different machine, an 8-core Ryzen 7 7730U laptop at twelve jobs: the FreeRTOS kernel in 0.10 s, musl in 5.93 s, with a peak of 1.2 GiB of memory on musl — the number to size a CI container by.
+
+<br>
+
+<a id="benchmarks"></a>
+<img src=".github/media/label-benchmarks.png" height="24" alt="Scored">
+
+## Scored against an answer key, not only timed.
+
+Speed is easy to measure; being right is not, because most code has no list of its own violations. FreeRTOS has one: its kernel claims MISRA C:2012 conformance checked with Coverity, and marks every violation it accepts with a comment on the line before the statement. On a Cortex-M4F build, 53 of those marks are on compiled code — 33 real violations and 20 on code that is compliant after all. envy-ast 1.1.0 and the open-source Cppcheck 2.22.0 with its MISRA addon read the same compile commands.
+
+| | envy-ast 1.1.0 | Cppcheck 2.22.0 + misra.py |
+|---|--:|--:|
+| FreeRTOS: real violations found at the statement, of 33 | **32** | 23 |
+| FreeRTOS: compliant marks reported anyway, of 20 | **0** | 2 |
+| FreeRTOS: findings beyond the marks that are real on reading | **12 of 12** | 27 of 216 |
+| Time, FreeRTOS kernel | 0.11 s | 4.02 s |
+| Time, musl libc, 1 315 units | 4.93 s | 88.00 s |
+| Time, SQLite 3.53.3 | 2.93 s | no report in 17 min |
+| Units not analysed, or analyser errors | none | 20 in musl |
+| Findings that differ between the Windows and Linux builds | **0 of 126 299** | not measured |
+
+The one real violation envy-ast misses, Rule 14.3 at `tasks.c:3599`, depends on configuration values, where the guideline is undecidable. Every finding no mark explains was read against the MISRA text and given a verdict with its reason.
+
+What it does not show is written down beside it: only FreeRTOS has an answer key, Cppcheck's addon checks MISRA C:2012 where envy-ast checks C:2025, no commercial tool was run, and the author of envy-ast ran it. Every input is public, so all of it can be repeated.
+
+- [`envy-ast-four-codebases-benchmark.pdf`](Benchmark/envy-ast-four-codebases-benchmark.pdf) — 1.1.0 on FreeRTOS, SQLite, musl and spdlog, on Windows and on Linux
+- [`envy-ast-freertos-benchmark.pdf`](Benchmark/envy-ast-freertos-benchmark.pdf) — the FreeRTOS method in full, every mark and every verdict
+
 <br>
 
 <a id="the-viewer"></a>
@@ -254,7 +329,7 @@ A second run with `--incremental` caches the whole-program facts as well as the 
 
 ## It starts where a project does: drop one in.
 
-`envy-ast-ui.exe` is a native window over the command line, and computes nothing itself: it runs `envy-ast.exe` as a separate process and reads back the reports it wrote. Drop a folder, a `.sln`, a `.vcxproj` or a `compile_commands.json` on it, choose a plan, and read the findings by file, rule or text.
+`envy-ast-ui` (`envy-ast-ui.exe` on Windows) is a native window over the command line, and computes nothing itself: it runs the `envy-ast` beside it as a separate process and reads back the reports it wrote. Drop a folder, a `.sln`, a `.vcxproj` or a `compile_commands.json` on it, choose a plan, and read the findings by file, rule or text. It is the same window on both systems — GLFW and Vulkan — running under X11 or XWayland on Linux.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/media/project-dark.png">
@@ -295,6 +370,8 @@ The document records the evidence; a compliance claim is still made by the proje
 The front end is Clang, a cross-compiler: firmware for a Cortex-M, Linux x86-64 and Windows code are all read from the same executable. The target is stated per unit by the compilation database — with `--target=`, or by the compiler's own name, as `arm-none-eabi-gcc` states `arm-none-eabi` — or once with `--target=`, and never guessed; a unit whose command line contradicts itself, such as an option its target does not have, is refused rather than analysed.
 
 The release packages are **Windows x64** and **Linux x86-64**. The Linux package is built on Ubuntu 26.04 with the C++ runtime linked in, so it asks only for glibc: 2.38 or later for the analyser (Ubuntu 24.04, Debian 13), 2.43 or later for the viewer (Ubuntu 26.04). On an older system, build the viewer from source, tried on Ubuntu 24.04. The platform code is confined to one file per system in each component, and the viewer's graphics stack — GLFW and Vulkan — is the same on both.
+
+**The host does not change the verdict.** Given the same compile commands and the same target, the Windows and Linux packages report the same findings, compared by guideline, file, line, column and message: 0 of 126 299 differ across FreeRTOS, SQLite, musl and spdlog in the [four-codebase benchmark](Benchmark/envy-ast-four-codebases-benchmark.pdf). A database that names no target is read as a program for the host, and that is a different program: `long` changes width, `_WIN32` branches come and go, another C++ library is instantiated. State `--target=` when the two systems must agree.
 
 <br>
 
@@ -343,7 +420,7 @@ cmake -S Development/gui -B Development/gui/out
 cmake --build Development/gui/out --config RelWithDebInfo
 ```
 
-Build `RelWithDebInfo` or `Release`, never `Debug`: the configure refuses it, because on Windows the prebuilt Clang libraries use the release static C runtime (`/MT`) and a Debug build cannot link against them. The test suite is the rule corpus — 1 340 cases, each a C or C++ file marking the findings it expects on the lines they belong to. [`CLAUDE.md`](CLAUDE.md) describes the layout and how a rule is added.
+Build `RelWithDebInfo` or `Release`, never `Debug`: the configure refuses it, because on Windows the prebuilt Clang libraries use the release static C runtime (`/MT`) and a Debug build cannot link against them. The test suite is the rule corpus — 1 340 cases, each a C or C++ file marking the findings it expects on the lines they belong to, and it runs green on both systems.
 
 ### Packaging a release
 
